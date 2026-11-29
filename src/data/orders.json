@@ -69,28 +69,28 @@
           "productId": "alitas-8",
           "name": "Alitas 8 pzas",
           "quantity": 1,
-          "unitPrice": 240,
+          "unitPrice": 125,
           "variants": {
             "sabor": "Mango Habanero",
             "dip": "Ranch",
             "totopos": "Con totopos"
           },
-          "subtotal": 240
+          "subtotal": 125
         },
         {
           "productId": "refresco",
           "name": "Refresco",
           "quantity": 2,
-          "unitPrice": 25,
+          "unitPrice": 30,
           "variants": {
             "drink_size": "Chico (355 ml)"
           },
-          "subtotal": 50
+          "subtotal": 60
         }
       ],
-      "subtotal": 290,
+      "subtotal": 185,
       "deliveryFee": 45,
-      "total": 335
+      "total": 230
     },
     {
       "id": "ORD-0042",
@@ -109,26 +109,26 @@
           "productId": "tostilocos",
           "name": "Tostilocos",
           "quantity": 1,
-          "unitPrice": 80,
+          "unitPrice": 55,
           "variants": {
             "ingredientes": "Con todo ✨"
           },
-          "subtotal": 80
+          "subtotal": 55
         },
         {
           "productId": "banderilla-crunch-queso",
           "name": "Banderilla Crunch con Queso",
           "quantity": 2,
-          "unitPrice": 85,
+          "unitPrice": 50,
           "variants": {
             "salsas": "Catsup"
           },
-          "subtotal": 170
+          "subtotal": 100
         }
       ],
-      "subtotal": 250,
+      "subtotal": 155,
       "deliveryFee": 0,
-      "total": 250
+      "total": 155
     },
     {
       "id": "ORD-0041",
@@ -146,13 +146,13 @@
           "productId": "boneless-10",
           "name": "Boneless 10 pzas",
           "quantity": 1,
-          "unitPrice": 190,
+          "unitPrice": 90,
           "variants": {
             "sabor": "BBQ",
             "dip": "Chipotle",
             "totopos": "Con totopos"
           },
-          "subtotal": 190
+          "subtotal": 90
         },
         {
           "productId": "punio-papas-gajo",
@@ -163,9 +163,9 @@
           "subtotal": 35
         }
       ],
-      "subtotal": 225,
+      "subtotal": 125,
       "deliveryFee": 0,
-      "total": 225
+      "total": 125
     },
     {
       "id": "ORD-0040",
@@ -183,9 +183,9 @@
           "productId": "dedos-queso-5",
           "name": "Dedos de Queso 5 pzas",
           "quantity": 1,
-          "unitPrice": 170,
+          "unitPrice": 100,
           "variants": {},
-          "subtotal": 170
+          "subtotal": 100
         },
         {
           "productId": "agua",
@@ -196,9 +196,9 @@
           "subtotal": 15
         }
       ],
-      "subtotal": 185,
+      "subtotal": 115,
       "deliveryFee": 0,
-      "total": 185
+      "total": 115
     }
   ],
   "_comment": "createdAt/updatedAt '-N' = hace N minutos; se resuelven al cargar (src/lib/orders/seed.ts)"
