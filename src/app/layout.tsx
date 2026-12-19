@@ -3,6 +3,8 @@ import { Big_Shoulders, Instrument_Sans } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/context/CartContext'
 import { HostBadgeInset } from '@/components/layout/HostBadgeInset'
+import { DemoBanner } from '@/components/layout/DemoBanner'
+import { IS_DEMO } from '@/lib/demo'
 
 const display = Big_Shoulders({ variable: '--font-big-shoulders', subsets: ['latin'], weight: ['600', '700', '800'] })
 const sans    = Instrument_Sans({ variable: '--font-instrument-sans', subsets: ['latin'] })
@@ -10,6 +12,8 @@ const sans    = Instrument_Sans({ variable: '--font-instrument-sans', subsets: [
 export const metadata: Metadata = {
   title: "Vaquero's — Menú Digital",
   description: 'Ordena tus tacos favoritos.',
+  // El demo no debe indexarse ni competir con el sitio real
+  ...(IS_DEMO ? { robots: { index: false, follow: false } } : {}),
 }
 
 export const viewport: Viewport = {
@@ -23,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* pb: el final de la página nunca queda bajo la insignia del hosting */}
       <body className="min-h-full flex flex-col bg-background text-foreground pb-[var(--host-badge-inset,0px)]">
         <HostBadgeInset />
+        <DemoBanner />
         <CartProvider>
           {children}
         </CartProvider>

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { getBrowserSupabase } from '@/lib/supabase/browser'
+import { DEMO_ACCOUNTS, IS_DEMO } from '@/lib/demo'
 
 const MESSAGES: Record<string, string> = {
   'sin-acceso': 'Tu usuario no tiene acceso al panel. Pide al administrador que te agregue al equipo.',
@@ -32,26 +33,40 @@ export function LoginForm() {
     )
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const form = new FormData(e.currentTarget)
+  async function signIn(email: string, password: string, destination = '/admin') {
     setPending(true)
     setError(null)
-    const { error } = await getBrowserSupabase().auth.signInWithPassword({
-      email: String(form.get('email') ?? '').trim(),
-      password: String(form.get('password') ?? ''),
-    })
+    const { error } = await getBrowserSupabase().auth.signInWithPassword({ email, password })
     if (error) {
       setError(error.status === 400 ? 'Correo o contraseña incorrectos.' : 'No se pudo entrar. Revisa tu conexión e intenta de nuevo.')
       setPending(false)
       return
     }
     // Navegación completa (no del router) para que el proxy lea la sesión nueva
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign('/admin')
+    window.location.assign(destination)
   }
 
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    void signIn(String(form.get('email') ?? '').trim(), String(form.get('password') ?? ''))
+  }
+
+  // Demo: un clic entra sin escribir credenciales
+  const demoButtons = IS_DEMO && (
+    <div className="space-y-2 mb-5">
+      {([['admin', 'Entrar como administrador', '/admin'], ['rider', 'Entrar como repartidor', '/repartidor']] as const).map(([role, label, to]) => (
+        <Button key={role} type="button" fullWidth disabled={pending || !DEMO_ACCOUNTS[role].email}
+          onClick={() => void signIn(DEMO_ACCOUNTS[role].email, DEMO_ACCOUNTS[role].password, to)}>
+          {label}
+        </Button>
+      ))}
+    </div>
+  )
+
   return (
+    <>
+    {demoButtons}
     <form onSubmit={handleSubmit} className="space-y-4">
       <Input label="Correo" name="email" type="email" autoComplete="username" required autoFocus />
       <Input
@@ -70,5 +85,6 @@ export function LoginForm() {
         {pending ? 'Entrando…' : 'Entrar'}
       </Button>
     </form>
+    </>
   )
 }

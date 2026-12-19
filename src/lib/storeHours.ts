@@ -35,7 +35,7 @@ function toMin(time: string): number {
 
 const schedule = hoursData.schedule as DaySchedule[]
 /** Pruebas: abierto 24 h hasta tener horarios oficiales (hours.json) */
-export const ALWAYS_OPEN = hoursData.alwaysOpen === true
+export const ALWAYS_OPEN = hoursData.alwaysOpen === true || process.env.NEXT_PUBLIC_DEMO_MODE === '1'
 
 // ─── Public API ───────────────────────────────────────────
 export function isStoreOpen(): boolean {

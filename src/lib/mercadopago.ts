@@ -12,7 +12,10 @@ import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 const API = 'https://api.mercadopago.com/v1/payments'
 
 export function isMercadoPagoConfigured(): boolean {
-  return Boolean(process.env.MERCADOPAGO_ACCESS_TOKEN)
+  const token = process.env.MERCADOPAGO_ACCESS_TOKEN
+  // Candado del demo: jamás se cobra con credenciales reales (APP_USR-…)
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === '1' && !token?.startsWith('TEST-')) return false
+  return Boolean(token)
 }
 
 /** Lo mínimo del pago que usa la app */
