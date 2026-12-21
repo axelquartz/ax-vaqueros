@@ -116,7 +116,7 @@ describe('ruta /d/<clave> (solo en el sitio de demos)', () => {
   it('demo vigente: guarda la clave en una cookie de la visita, cuenta la apertura y manda al inicio', async () => {
     fetchMock.mockImplementation(async (_u: string, init?: { method?: string }) => ({ ok: true, json: async () => (init?.method === 'PATCH' ? null : [{ paquete: bueno(), abierto_veces: 0 }]) }))
     const res = await abrir(CLAVE)
-    expect(res.status).toBe(307); expect(res.headers.get('location')).toBe('http://localhost/')
+    expect(res.status).toBe(307); expect(res.headers.get('location')).toBe('/') // relativa: conserva el sitio en el que está el visitante
     const cookie = res.headers.get('set-cookie')!
     expect(cookie).toContain(`ax_demo=${CLAVE}`); expect(cookie.toLowerCase()).toContain('httponly'); expect(cookie.toLowerCase()).toContain('samesite=lax')
     expect(fetchMock.mock.calls.some(c => c[1]?.method === 'PATCH')).toBe(true)

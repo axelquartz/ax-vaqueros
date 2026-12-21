@@ -13,7 +13,7 @@ function pagina(titulo: string, texto: string, status: number) {
   return new NextResponse(html, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
 }
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ clave: string }> }) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ clave: string }> }) {
   if (!IS_DEMO) return new NextResponse('No encontrado', { status: 404 })
   const { clave } = await params
   if (!claveValida(clave)) return pagina('Este demo no está disponible', 'La liga no es válida o ya venció. Pídele a AX Robles una nueva.', 404)
@@ -23,7 +23,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ clav
   if (lectura.estado !== 'ok') return pagina('Este demo no está disponible', 'La liga no es válida o ya venció. Pídele a AX Robles una nueva.', 404)
 
   await registrarApertura(clave, lectura.abiertoVeces)
-  const res = NextResponse.redirect(new URL('/', req.url))
+  // Redirección RELATIVA: detrás de Netlify `req.url` trae la dirección interna del despliegue, y la cookie no viajaría a ese otro sitio.
+  const res = new NextResponse(null, { status: 307, headers: { location: '/' } })
   res.cookies.set(COOKIE_DEMO, clave, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 8, secure: process.env.NODE_ENV === 'production' })
   res.headers.set('cache-control', 'no-store')
   return res
