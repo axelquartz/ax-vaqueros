@@ -8,9 +8,14 @@ visitante), direcciones de ejemplo, GPS del repartidor simulado, panel y reparti
 pedidos de ejemplo para que las estadísticas tengan datos. El menú usa **fotos de muestra generadas con IA** (`public/images/muestra`,
 ver `CREDITOS.md`) con la etiqueta "Foto de muestra" y el aviso "Menú y fotos de muestra".
 
-## Pieles por giro (solo en local o en un sitio aparte)
-`DEMO_SKIN=vaquero|brasa|grano|dulce` (en tiempo de build) cambia marca, menú y pedidos de ejemplo (`src/data/skins/<piel>`).
-Por defecto (`vaquero`) solo cambia el menú: fotos de muestra. En local: `scripts/demo.sh all` (puertos 3100-3103).
+## Giros (hamburguesas, café, postres) en el mismo sitio
+`DEMO_SKIN=brasa|grano|dulce` (en tiempo de build) cambia marca, menú y pedidos de ejemplo (`src/data/skins/<giro>`); por defecto (`vaquero`)
+solo cambia el menú: fotos de muestra. Cada giro se compila con su prefijo (`DEMO_BASEPATH=/g/<giro>`) y el sitio de demos lo sirve bajo
+`/g/<giro>` (reenvío a un deploy con alias del mismo sitio). La cinta del demo trae el selector de giro. Los pedidos de cada giro se guardan
+por separado en el navegador (llaves `ax_orders_v4:<giro>`).
+
+- Local: `scripts/demo.sh all` → http://localhost:3100 (alitas) y `/g/brasa`, `/g/grano`, `/g/dulce`.
+- Publicar: `scripts/deploy-demos.sh` (clon limpio, deploys con alias, borrador de prueba y producción con confirmación).
 
 # Sitio de demos por prospecto (ruta `/d/<clave>`)
 

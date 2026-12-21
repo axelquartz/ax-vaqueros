@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { SampleTag } from '@/components/menu/SampleTag'
 import dynamic from 'next/dynamic'
 import { useNegocio } from '@/lib/demoCliente'
@@ -218,7 +219,7 @@ export default function NosotrosPage() {
         )}
 
         <p className="px-1 text-xs text-muted">
-          <a href="/privacidad" className="hover:text-foreground underline underline-offset-2">Aviso de privacidad</a>
+          <a href={withBase('/privacidad')} className="hover:text-foreground underline underline-offset-2">Aviso de privacidad</a>
         </p>
 
       </div>

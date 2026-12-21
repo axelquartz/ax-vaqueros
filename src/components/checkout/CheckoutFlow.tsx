@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { CardPayment, initMercadoPago } from '@mercadopago/sdk-react'
@@ -307,7 +308,7 @@ function StepCustomer({ form, errors, deliveryMethod, onChange, onAddressChange,
       </div>
       <p className="text-muted text-xs">
         Al continuar aceptas nuestro{' '}
-        <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">Aviso de privacidad</a>.
+        <a href={withBase('/privacidad')} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">Aviso de privacidad</a>.
       </p>
       <div className="flex gap-3">
         <Button variant="ghost" onClick={onBack} className="flex-1">Atrás</Button>
@@ -431,7 +432,7 @@ function PaymentForm({ total, discount, promoName, deliveryFee, folio, accessTok
   // que el pago falló para que el cliente pueda corregir y reintentar.
   const handleSubmit = async (form: unknown) => {
     setError(null)
-    const res = await fetch('/api/checkout/pay', {
+    const res = await fetch(withBase('/api/checkout/pay'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', [ORDER_TOKEN_HEADER]: accessToken ?? '' },
       body: JSON.stringify({ folio, form }),
@@ -515,7 +516,7 @@ export function CheckoutFlow() {
   useEffect(() => {
     if (items.length === 0 || leaving) return
     const ctrl = new AbortController()
-    fetch('/api/checkout/quote', {
+    fetch(withBase('/api/checkout/quote'), {
       method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         deliveryMethod, coupon: coupon || undefined,
@@ -616,7 +617,7 @@ export function CheckoutFlow() {
   /** Crea (o actualiza) el pedido guardado con el carrito y datos actuales */
   async function requestIntent(draft: { folio: string; accessToken: string } | undefined, expectedAmount: number): Promise<IntentResult> {
       // Solo se envía QUÉ se pidió; el servidor calcula el total con el menú
-      const res = await fetch('/api/checkout/order', {
+      const res = await fetch(withBase('/api/checkout/order'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -686,7 +687,7 @@ export function CheckoutFlow() {
       // (con Mercado Pago, o directo en modo demo). Si no responde, la
       // pantalla de estatus lo vuelve a intentar sola.
       try {
-        const res = await fetch(`/api/orders/${encodeURIComponent(folio)}`, {
+        const res = await fetch(withBase(`/api/orders/${encodeURIComponent(folio)}`), {
           method: 'POST',
           headers: { [ORDER_TOKEN_HEADER]: accessToken },
         })

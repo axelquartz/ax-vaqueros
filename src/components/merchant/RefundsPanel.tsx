@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
@@ -28,7 +29,7 @@ export function RefundsPanel() {
     setBusy(id); setError(null)
     try {
       const note = action === 'reject' ? (window.prompt('Motivo del rechazo (opcional, lo verá el cliente)') ?? '') : ''
-      const res = await fetch(`/api/admin/refunds/${encodeURIComponent(id)}`, {
+      const res = await fetch(withBase(`/api/admin/refunds/${encodeURIComponent(id)}`), {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, note }),
       })
       if (!res.ok) throw new Error((await res.json()).error ?? 'Error')

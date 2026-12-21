@@ -1,3 +1,4 @@
+import { withBase } from '@/lib/basePath'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Order } from '@/types/order'
 import { canTransition, type OrderStatusId } from './status'
@@ -132,7 +133,7 @@ export function createSupabaseOrderRepository(
           }
           upsert(rowToOrder(data as OrderRow))
           // Avisa al cliente (push); sirve igual para panel y repartidor
-          void fetch('/api/push/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: id }) }).catch(() => {})
+          void fetch(withBase('/api/push/notify'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: id }) }).catch(() => {})
         })
       return optimistic
     },

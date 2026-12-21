@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useNegocio } from '@/lib/demoCliente'
 import { Button } from '@/components/ui/Button'
@@ -24,7 +25,7 @@ export function ReviewCard({ folio }: { folio: string }) {
   useEffect(() => {
     if (!headers) return
     let cancelled = false
-    fetch(`/api/orders/${encodeURIComponent(folio)}/review`, { headers, cache: 'no-store' })
+    fetch(withBase(`/api/orders/${encodeURIComponent(folio)}/review`), { headers, cache: 'no-store' })
       .then(r => (r.ok ? r.json() : null))
       .then(d => {
         if (cancelled) return
@@ -41,7 +42,7 @@ export function ReviewCard({ folio }: { folio: string }) {
   async function submit(nextRating: number, nextComment: string) {
     setBusy(true); setError(null)
     try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(folio)}/review`, {
+      const res = await fetch(withBase(`/api/orders/${encodeURIComponent(folio)}/review`), {
         method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' },
         body: JSON.stringify({ rating: nextRating, comment: nextComment }),
       })

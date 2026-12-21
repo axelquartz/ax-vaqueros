@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
  */
 // En modo demo la piel por defecto es "vaquero" (menú con fotos de muestra); el sitio real nunca entra aquí.
 const SKIN = process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? (process.env.DEMO_SKIN || "vaquero") : undefined;
+// Giros bajo un prefijo (p. ej. DEMO_BASEPATH=/g/brasa): así varios giros conviven en el mismo sitio de demos.
+const BASE_PATH = process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? process.env.DEMO_BASEPATH || "" : "";
 const SKIN_FILES = ["menu", "business", "orders", "upsell", "topBanner", "announcements", "brand"];
 // "vaquero" (el demo de alitas) solo cambia el menú: fotos de muestra; el resto son los datos reales del local
 const aliasFiles = SKIN === "vaquero" ? ["menu"] : SKIN_FILES;
@@ -15,6 +17,9 @@ const skinAliases: Record<string, string> = SKIN
   : {};
 
 const nextConfig: NextConfig = {
+  ...(BASE_PATH ? { basePath: BASE_PATH } : {}),
+  // Lo que el código del navegador necesita saber del giro y del prefijo (ver src/lib/basePath.ts)
+  env: { NEXT_PUBLIC_BASE_PATH: BASE_PATH, NEXT_PUBLIC_DEMO_SKIN: SKIN && SKIN !== "vaquero" ? SKIN : "" },
   // Solo para correr varios demos en local a la vez (cada uno con su carpeta de build)
   ...(process.env.DEMO_DISTDIR ? { distDir: process.env.DEMO_DISTDIR } : {}),
   /* config options here */

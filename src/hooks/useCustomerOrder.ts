@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { findOrderToken } from '@/lib/orderHistory'
 import { ORDER_TOKEN_HEADER, type CustomerOrderResponse } from '@/lib/orders/customerApi'
@@ -39,7 +40,7 @@ export function useCustomerOrder(folio: string, enabled: boolean): CustomerOrder
 
     const poll = async () => {
       try {
-        const res = await fetch(`/api/orders/${encodeURIComponent(folio)}`, {
+        const res = await fetch(withBase(`/api/orders/${encodeURIComponent(folio)}`), {
           headers: { [ORDER_TOKEN_HEADER]: token },
           cache: 'no-store',
         })

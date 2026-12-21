@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -48,7 +49,7 @@ export function LoginForm() {
     }
     // Navegación completa (no del router) para que el proxy lea la sesión nueva
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign('/admin')
+    window.location.assign(withBase('/admin'))
   }
 
   return (

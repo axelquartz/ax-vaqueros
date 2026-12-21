@@ -1,3 +1,4 @@
+import { storageKey } from '@/lib/basePath'
 import type { Order } from '@/types/order'
 import { canTransition, type OrderStatusId } from './status'
 import { seedActiveOrders } from './seed'
@@ -29,7 +30,7 @@ export class OrderTransitionError extends Error {}
 
 // v4: re-siembra a los visitantes con datos viejos (el demo ahora trae historial diario).
 // El historial no se guarda (se genera en memoria); las versiones anteriores se re-siembran.
-export const STORAGE_KEY = 'ax_orders_v4'
+export const STORAGE_KEY = storageKey('ax_orders_v4')
 
 export interface LocalRepositoryOptions {
   /** Agregar el historial de ejemplo para el dashboard (demo). Default: true */

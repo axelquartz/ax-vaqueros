@@ -1,5 +1,6 @@
 'use client'
 
+import { withBase } from '@/lib/basePath'
 import { useState } from 'react'
 import { getBrowserSupabase } from '@/lib/supabase/browser'
 
@@ -15,7 +16,7 @@ export function LogoutButton() {
         await getBrowserSupabase().auth.signOut()
         // Navegación completa: descarta el panel y sus datos en memoria
         // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-        window.location.assign('/admin/login')
+        window.location.assign(withBase('/admin/login'))
       }}
       className="min-h-10 px-2.5 sm:px-3 inline-flex items-center gap-1.5 rounded-lg border border-rose-400/30 bg-rose-500/10 text-sm font-medium text-rose-300 hover:bg-rose-500/20 transition-colors disabled:opacity-50"
     >

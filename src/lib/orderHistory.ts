@@ -1,4 +1,5 @@
-const STORAGE_KEY = 'ax_orders'
+import { storageKey } from '@/lib/basePath'
+const STORAGE_KEY = storageKey('ax_orders')
 const MAX_ORDERS  = 30
 
 export interface SavedOrderItem {
@@ -44,7 +45,7 @@ export function readOrders(): SavedOrder[] {
 // ── Llaves de pedidos aún sin pagar ──
 // Se guardan antes de pagar: si el pago queda en revisión o el cliente
 // cierra la página, la pantalla de estatus todavía puede consultar el pedido.
-const TOKENS_KEY = 'ax_order_tokens'
+const TOKENS_KEY = storageKey('ax_order_tokens')
 const MAX_TOKENS = 10
 
 function readTokens(): Record<string, string> {

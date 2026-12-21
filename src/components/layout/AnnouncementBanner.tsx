@@ -1,5 +1,6 @@
 'use client'
 
+import { storageKey } from '@/lib/basePath'
 import { useState, useEffect } from 'react'
 import announcementsData from '@/data/announcements.json'
 
@@ -11,7 +12,7 @@ const styles: Record<BannerType, string> = {
   promo:   'bg-brand/10    border-brand/30     text-brand',
 }
 
-const DISMISS_KEY = 'ax_banner_dismissed'
+const DISMISS_KEY = storageKey('ax_banner_dismissed')
 
 export function AnnouncementBanner() {
   const [visible, setVisible] = useState(false)
