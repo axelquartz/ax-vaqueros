@@ -6,7 +6,6 @@ import { ProductSheet } from '@/components/menu/ProductSheet'
 import { CartDrawer } from '@/components/cart/CartDrawer'
 import { AnnouncementBanner } from '@/components/layout/AnnouncementBanner'
 import { TopBanner } from '@/components/layout/TopBanner'
-import { SampleMenuNotice } from '@/components/layout/SampleMenuNotice'
 import { useCart } from '@/context/CartContext'
 import { isStoreOpen, getStoreStatusText } from '@/lib/storeHours'
 import menuData from '@/data/menu.json'
@@ -49,7 +48,6 @@ export default function MenuPage() {
       )}
       <TopBanner />
       <AnnouncementBanner />
-      <SampleMenuNotice />
 
       {/* Categorías */}
       <div className="sticky top-14 z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">

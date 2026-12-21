@@ -6,7 +6,7 @@ Mismo código que el sitio real; se comporta como demo solo con `NEXT_PUBLIC_DEM
 El demo es **autocontenido y simulado**: sin Mercado Pago (pago simulado), sin Supabase (los pedidos viven en el navegador de cada
 visitante), direcciones de ejemplo, GPS del repartidor simulado, panel y repartidor abiertos desde la cinta superior y un historial de
 pedidos de ejemplo para que las estadísticas tengan datos. El menú usa **fotos de muestra generadas con IA** (`public/images/muestra`,
-ver `CREDITOS.md`) con la etiqueta "Foto de muestra" y el aviso "Menú y fotos de muestra".
+ver `CREDITOS.md`) con la etiqueta "Foto de muestra" sobre cada una.
 
 ## Giros (hamburguesas, café, postres) en el mismo sitio
 `DEMO_SKIN=brasa|grano|dulce` (en tiempo de build) cambia marca, menú y pedidos de ejemplo (`src/data/skins/<giro>`); por defecto (`vaquero`)
