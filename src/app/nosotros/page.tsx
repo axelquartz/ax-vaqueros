@@ -55,7 +55,7 @@ export default function NosotrosPage() {
 
       <SiteHeader />
 
-      <div className="max-w-[90vw] mx-auto w-full px-0 pb-16 space-y-8 mt-6">
+      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pb-16 space-y-8 mt-6">
 
         {/* Hero: fotos del local (la fachada primero) */}
         <div className="relative max-w-3xl mx-auto w-full">
@@ -89,7 +89,7 @@ export default function NosotrosPage() {
         {/* Descripción */}
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>
-          <p className="text-secondary text-sm leading-relaxed">{businessData.description}</p>
+          <p className="text-secondary text-sm sm:text-base leading-relaxed max-w-xl">{businessData.description}</p>
           {businessData.founded && <p className="text-muted text-xs">Fundado en {businessData.founded}</p>}
         </div>
 
