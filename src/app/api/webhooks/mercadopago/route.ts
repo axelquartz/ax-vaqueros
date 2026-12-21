@@ -26,8 +26,9 @@ export async function POST(req: NextRequest) {
   if (type !== 'payment' || !/^\d+$/.test(dataId)) return NextResponse.json({ received: true })
 
   const secret = process.env.MERCADOPAGO_WEBHOOK_SECRET
-  // En producción la firma es obligatoria: sin secreto no se acepta ningún aviso
-  if (!secret && !allowsUnpaidMode()) return NextResponse.json({ error: 'Webhook sin secreto de firma' }, { status: 503 })
+  // Sin secreto no se puede verificar la firma: se avisa en el log, pero el aviso nunca se
+  // toma como verdad (el pago se consulta a Mercado Pago). Configura MERCADOPAGO_WEBHOOK_SECRET.
+  if (!secret && !allowsUnpaidMode()) console.warn('MERCADOPAGO_WEBHOOK_SECRET no está definido: avisos sin verificar firma')
   if (secret && !verifyWebhookSignature({
     signature: req.headers.get('x-signature'),
     requestId: req.headers.get('x-request-id'),
