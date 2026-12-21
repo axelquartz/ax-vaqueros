@@ -9,6 +9,7 @@
  * El archivo no importa nada en tiempo de ejecución (solo tipos), para que el
  * script `npm run alta` lo pueda correr con Node sin instalar dependencias.
  */
+import { hexValido, paletaDesde, type Marca } from '../brand.ts'
 import type { Category, MenuData, Product, VariantGroup, VariantOption } from '../../types/menu'
 
 export interface ErrorAlta {
@@ -41,6 +42,10 @@ export interface SolicitudAlta {
   menuCsv: string
   /** Si el restaurante aceptó recibir mensajes por WhatsApp (casilla sin marcar por defecto). */
   aceptaWhatsapp?: boolean | string
+  /** Dirección https del logo que subió (el formulario de Netlify guarda el archivo y da su URL). */
+  logo?: string
+  /** Color principal (#RRGGBB). El formulario lo propone solo a partir del logo y el restaurante lo puede cambiar. */
+  color?: string
 }
 
 export interface Horario {
@@ -64,6 +69,10 @@ export interface Negocio {
 }
 
 export interface ResultadoAlta {
+  /** Capa de marca para src/data/brand.json. logo.src apunta al archivo que el script descarga. */
+  marca: Marca
+  /** URL original del logo, para descargarlo. */
+  logoUrl: string | null
   slug: string
   subdominio: string
   plan: PlanId | null
@@ -456,6 +465,20 @@ export function provisionar(s: SolicitudAlta): ResultadoAlta {
     gallery: menu.products.filter(p => p.image).slice(0, 3).map(p => p.image as string),
   }
 
+  const logoUrl = /^https:\/\//i.test((s.logo || '').trim()) ? (s.logo as string).trim() : null
+  if (s.logo && !logoUrl) avisos.push('El logo no llegó como dirección https; se dejó fuera.')
+  const extension = logoUrl ? (/\.(png|jpe?g|webp|svg)(\?|$)/i.exec(logoUrl)?.[1]?.toLowerCase().replace('jpeg', 'jpg') ?? 'png') : null
+  const color = hexValido(s.color)
+  if (s.color && !color) avisos.push(`El color "${s.color}" no es un hex válido; se usa la paleta original.`)
+  if (color && paletaDesde(color).ajustado) avisos.push(`El color ${color} se aclaró un poco para que se lea sobre el fondo oscuro.`)
+  const marca: Marca = {
+    logo: logoUrl ? { src: `/images/brand/logo.${extension}`, alt: negocioNombre } : null,
+    color,
+    titulo: negocioNombre ? `${negocioNombre} — Pide en línea` : null,
+    kit: { cupon: { codigo: 'PIDEDIRECTO', descuentoPct: 10 } },
+  }
+  if (!logoUrl) pendientes.push('Logo del restaurante (mientras tanto se muestra su nombre en el cartel y el de Vaquero en el menú)')
+
   if (!negocio.legalName) pendientes.push('Razón social para el aviso de privacidad')
   if (!negocio.description) pendientes.push('Descripción del negocio para la página Nosotros')
   if (!negocio.gallery.length) pendientes.push('Fotos del local o de los productos')
@@ -464,6 +487,8 @@ export function provisionar(s: SolicitudAlta): ResultadoAlta {
   pendientes.push('Cuenta de Mercado Pago del restaurante conectada para cobrar en línea')
 
   return {
+    marca,
+    logoUrl,
     slug,
     subdominio: `${slug}.axrobles.com`,
     plan,
@@ -490,6 +515,9 @@ export function solicitudDesdeJson(json: unknown): SolicitudAlta {
     instagram: str('instagram'), facebook: str('facebook'), tiktok: str('tiktok'),
     horario: str('horario'), menuCsv: str('menuCsv'),
     aceptaWhatsapp: typeof d.aceptaWhatsapp === 'boolean' ? (d.aceptaWhatsapp as boolean) : str('aceptaWhatsapp'),
+    // Netlify entrega los archivos como { url, filename, ... }; también se acepta la URL directa.
+    logo: str('logo') || (d.logo && typeof d.logo === 'object' && typeof (d.logo as { url?: unknown }).url === 'string' ? (d.logo as { url: string }).url : ''),
+    color: str('color'),
   }
 }
 

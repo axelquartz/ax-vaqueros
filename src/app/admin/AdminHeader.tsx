@@ -11,6 +11,7 @@ const LINKS = [
   { href: '/admin/promos', label: 'Promos' },
   { href: '/admin/envio', label: 'Envío' },
   { href: '/admin/qr', label: 'QR' },
+  { href: '/admin/kit', label: 'Kit' },
 ]
 
 /** Barra común del panel: las tres secciones siempre a un toque, sin botón de regreso */
@@ -23,7 +24,7 @@ export function AdminHeader({ online = true }: { online?: boolean }) {
           <Logo variant="small" className="h-7 shrink-0" />
           {online && <span className="h-6 w-px bg-border hidden sm:block" aria-hidden />}
           {online && (
-            <nav aria-label="Secciones del panel" className="flex items-center">
+            <nav aria-label="Secciones del panel" className="flex items-center overflow-x-auto">
               {LINKS.map(l => {
                 const active = pathname === l.href
                 return (
