@@ -3,6 +3,7 @@ import hoursData from '@/data/hours.json'
 import { priceOrder, type OrderLineInput } from '@/lib/pricing'
 import type { Product, VariantGroup } from '@/types/menu'
 import type { Order } from '@/types/order'
+import { IS_DEMO } from '@/lib/demo'
 
 /**
  * Historial de ejemplo para el dashboard de desempeño (solo demo).
@@ -29,7 +30,7 @@ const EXTRAS = ['refresco', 'agua', 'punio-papas-francesa', 'punio-papas-gajo', 
 
 /** Peso de cada hora del día (más pedidos a la hora de la cena) */
 const HOUR_WEIGHT: Record<number, number> = {
-  12: 2, 13: 4, 14: 5, 15: 3, 16: 2, 17: 3, 18: 5, 19: 8, 20: 9, 21: 7, 22: 3,
+  10: 2, 11: 3, 12: 2, 13: 4, 14: 5, 15: 3, 16: 2, 17: 3, 18: 5, 19: 8, 20: 9, 21: 7, 22: 3,
 }
 
 const METHODS: [string, number][] = [['pickup', 40], ['table', 35], ['delivery', 25]]
@@ -72,7 +73,11 @@ function toMinutes(hhmm: string) {
 
 /** Pedidos de un día. `until` limita el día actual a lo que ya pasó. */
 function ordersForDay(day: Date, until: number, folioStart: number, scale: number): Order[] {
-  const schedule = hoursData.schedule.find(s => s.day === day.getDay())
+  // Demo: el negocio "abre" todos los días para que el dashboard tenga datos cada día;
+  // el sitio real usa su horario (solo se genera historial en días de servicio)
+  const schedule = IS_DEMO
+    ? { open: '10:00', close: '22:30' }
+    : hoursData.schedule.find(s => s.day === day.getDay())
   if (!schedule?.open || !schedule.close) return []
 
   const seed = day.getFullYear() * 10_000 + (day.getMonth() + 1) * 100 + day.getDate()

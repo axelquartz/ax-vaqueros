@@ -41,3 +41,22 @@ describe('modo demo', () => {
     expect(repo.get(delivery.id)!.rider).toMatchObject({ lat: 20.7, lng: -103.4 })
   })
 })
+
+describe('historial del demo', () => {
+  afterEach(() => { vi.unstubAllEnvs(); vi.resetModules() })
+
+  it('trae pedidos entregados cada uno de los últimos 7 días, a domicilio y para recoger', async () => {
+    vi.stubEnv('NEXT_PUBLIC_DEMO_MODE', '1')
+    const { generateHistory } = await import('@/lib/orders/history')
+    const now = new Date(2026, 11, 21, 12, 0).getTime() // lunes: el negocio real cierra ese día
+    const orders = generateHistory(now)
+    for (let d = 1; d <= 7; d++) {
+      const day = new Date(now - d * 86_400_000).toDateString()
+      const ofDay = orders.filter(o => new Date(o.createdAt).toDateString() === day && o.status === 'delivered')
+      expect(ofDay.length, `día -${d}`).toBeGreaterThan(5)
+    }
+    const week = orders.filter(o => now - new Date(o.createdAt).getTime() < 7 * 86_400_000)
+    expect(new Set(week.map(o => o.deliveryMethod))).toEqual(new Set(['pickup', 'table', 'delivery']))
+    expect(new Set(week.flatMap(o => o.items.map(i => i.productId))).size).toBeGreaterThan(8)
+  })
+})
