@@ -29,8 +29,26 @@ const SocialIcon = {
   ),
 }
 
+interface GalleryPhoto {
+  src: string
+  srcSet?: string
+  width?: number
+  height?: number
+  alt: string
+}
+
+/** Fotos del local: usa galleryPhotos (con tamaños y alt) y si no hay, la lista simple de gallery. */
+function galleryPhotos(): GalleryPhoto[] {
+  const data = businessData as { name: string; gallery: string[]; galleryPhotos?: GalleryPhoto[] }
+  if (data.galleryPhotos?.length) return data.galleryPhotos
+  return data.gallery.map((src, i) => ({ src, alt: `${data.name} ${i + 1}` }))
+}
+
 export default function NosotrosPage() {
   const { coords } = businessData
+  const photos = galleryPhotos()
+  const heroPhotos = photos.slice(0, 2)
+  const morePhotos = photos.slice(2)
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -39,16 +57,30 @@ export default function NosotrosPage() {
 
       <div className="max-w-[90vw] mx-auto w-full px-0 pb-16 space-y-8 mt-6">
 
-        {/* Hero */}
-        <div className="relative rounded-2xl overflow-hidden h-52 sm:h-72 bg-elevated">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={businessData.gallery[0]}
-            alt={businessData.name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent" />
-          <div className="absolute bottom-0 left-0 p-6">
+        {/* Hero: fotos del local (la fachada primero) */}
+        <div className="relative max-w-3xl mx-auto w-full">
+          <div className={['grid gap-2', heroPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'].join(' ')}>
+            {heroPhotos.map((photo, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={photo.src}
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes={heroPhotos.length > 1 ? '(min-width: 768px) 384px, 45vw' : '(min-width: 768px) 768px, 90vw'}
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+                className={[
+                  'w-full object-cover rounded-2xl bg-elevated',
+                  heroPhotos.length > 1 ? 'aspect-[3/4]' : 'aspect-[16/9]',
+                ].join(' ')}
+              />
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-2xl bg-gradient-to-t from-background/90 via-background/40 to-transparent" />
+          <div className="absolute bottom-0 left-0 p-5 sm:p-6">
             <h1 className="font-display text-[2.125rem] font-bold leading-none text-foreground">{businessData.name}</h1>
             <p className="text-brand text-sm font-medium mt-1">{businessData.tagline}</p>
           </div>
@@ -62,20 +94,28 @@ export default function NosotrosPage() {
         </div>
 
         {/* Galería */}
-        <div className="grid grid-cols-3 gap-2">
-          {businessData.gallery.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={i}
-              src={src}
-              alt={`${businessData.name} ${i + 1}`}
-              className={[
-                'w-full object-cover rounded-xl',
-                i === 0 ? 'col-span-2 aspect-[4/3]' : 'aspect-square',
-              ].join(' ')}
-            />
-          ))}
-        </div>
+        {morePhotos.length > 0 && (
+          <div className="grid grid-cols-3 gap-2 max-w-3xl mx-auto w-full">
+            {morePhotos.map((photo, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={photo.src}
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes={i === 0 ? '(min-width: 768px) 512px, 60vw' : '(min-width: 768px) 256px, 30vw'}
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                className={[
+                  'w-full h-full object-cover rounded-xl bg-elevated',
+                  i === 0 ? 'col-span-2 aspect-[4/3]' : '',
+                ].join(' ')}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Contacto + Horario */}
         <div className="grid sm:grid-cols-2 gap-4 px-1">
