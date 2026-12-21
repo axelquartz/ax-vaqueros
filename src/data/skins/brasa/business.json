@@ -1,0 +1,22 @@
+{
+  "name": "Brasa Burger",
+  "tagline": "Hamburguesas a la parrilla",
+  "description": "Brasa Burger es un negocio de ejemplo para mostrar cómo se vería un menú de hamburguesas con pedidos en línea. Todo lo que ves (productos, precios y pedidos) es de demostración.",
+  "founded": "",
+  "address": "Calle Ejemplo 123, Colonia Centro, Zapopan, Jalisco (dirección de ejemplo)",
+  "phone": "+52 33 0000 0000",
+  "legalName": "Brasa Burger (negocio de ejemplo)",
+  "privacyPhone": "33 0000 0000",
+  "whatsapp": "523300000000",
+  "googleReviewUrl": "",
+  "coords": {
+    "lat": 20.7313,
+    "lng": -103.4079
+  },
+  "social": {},
+  "gallery": [
+    "/images/skins/brasa/hero-1.svg",
+    "/images/skins/brasa/hero-2.svg",
+    "/images/skins/brasa/hero-3.svg"
+  ]
+}

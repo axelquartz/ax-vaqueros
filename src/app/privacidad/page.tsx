@@ -2,7 +2,7 @@ import Link from 'next/link'
 import businessData from '@/data/business.json'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 
-export const metadata = { title: "Aviso de privacidad — Vaquero's" }
+export const metadata = { title: `Aviso de privacidad — ${businessData.name}` }
 
 const UPDATED = '23 de noviembre de 2026'
 

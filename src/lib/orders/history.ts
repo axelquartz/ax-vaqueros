@@ -91,8 +91,16 @@ function ordersForDay(day: Date, until: number, folioStart: number, scale: numbe
     .map(([h, w]) => [Number(h), w] as [number, number])
     .filter(([h]) => h * 60 >= openMin - 59 && h * 60 < closeMin)
 
-  const mains = products.filter(p => WEIGHT[p.id]).map(p => [p, WEIGHT[p.id]] as [Product, number])
-  const extras = products.filter(p => EXTRAS.includes(p.id))
+  // Vaquero Wings usa sus pesos propios; otros menús (pieles del demo) reparten por igual,
+  // con las categorías de acompañamientos y bebidas como extras.
+  const hasWeights = products.some(p => WEIGHT[p.id])
+  const isSide = (p: Product) => ['extras', 'bebidas', 'lados'].includes(p.categoryId)
+  const mains = hasWeights
+    ? products.filter(p => WEIGHT[p.id]).map(p => [p, WEIGHT[p.id]] as [Product, number])
+    : products.filter(p => !isSide(p)).map(p => [p, p.featured ? 6 : 3] as [Product, number])
+  let extras = hasWeights ? products.filter(p => EXTRAS.includes(p.id)) : products.filter(isSide)
+  // Menús sin categoría de acompañamientos (p. ej. una cafetería): los 4 productos más baratos
+  if (extras.length === 0) extras = [...products].sort((a, b) => a.price - b.price).slice(0, 4)
 
   const orders: Order[] = []
   for (let i = 0; i < count; i++) {

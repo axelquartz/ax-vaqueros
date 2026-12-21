@@ -1,0 +1,290 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🧁"
+    },
+    {
+      "id": "pasteles",
+      "label": "Pasteles",
+      "emoji": "🍰"
+    },
+    {
+      "id": "cupcakes",
+      "label": "Cupcakes",
+      "emoji": "🧁"
+    },
+    {
+      "id": "galletas",
+      "label": "Galletas y donas",
+      "emoji": "🍪"
+    },
+    {
+      "id": "bebidas",
+      "label": "Bebidas",
+      "emoji": "🥛"
+    }
+  ],
+  "variants": {
+    "sabor_cupcake": {
+      "label": "Sabor",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "vainilla",
+          "label": "Vainilla",
+          "price": 0
+        },
+        {
+          "id": "chocolate",
+          "label": "Chocolate",
+          "price": 0
+        },
+        {
+          "id": "red_velvet",
+          "label": "Red velvet",
+          "price": 0
+        },
+        {
+          "id": "zanahoria",
+          "label": "Zanahoria",
+          "price": 0
+        }
+      ]
+    },
+    "sabor_pastel": {
+      "label": "Sabor",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chocolate",
+          "label": "Chocolate",
+          "price": 0
+        },
+        {
+          "id": "red_velvet",
+          "label": "Red velvet",
+          "price": 0
+        },
+        {
+          "id": "tres_leches",
+          "label": "Tres leches",
+          "price": 0
+        },
+        {
+          "id": "fresa",
+          "label": "Fresa",
+          "price": 0
+        }
+      ]
+    },
+    "porcion": {
+      "label": "Presentación",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "rebanada",
+          "label": "Rebanada",
+          "price": 0
+        },
+        {
+          "id": "mediano",
+          "label": "Pastel mediano (10 porciones)",
+          "price": 330
+        }
+      ]
+    },
+    "toppings": {
+      "label": "Extras",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "chispas",
+          "label": "Chispas de colores",
+          "price": 8
+        },
+        {
+          "id": "fresa",
+          "label": "Fresas frescas",
+          "price": 15
+        },
+        {
+          "id": "nutella",
+          "label": "Cobertura de avellana",
+          "price": 15
+        }
+      ]
+    },
+    "tam_bebida": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chico",
+          "label": "Chico",
+          "price": 0
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "price": 12
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "pastel",
+      "categoryId": "pasteles",
+      "name": "Pastel de la casa",
+      "description": "Bizcocho esponjoso con betún suave, por rebanada o pastel mediano.",
+      "price": 68,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "sabor_pastel",
+        "porcion",
+        "toppings"
+      ]
+    },
+    {
+      "id": "cheesecake-fresa",
+      "categoryId": "pasteles",
+      "name": "Cheesecake de fresa",
+      "description": "Base de galleta y mermelada de fresa.",
+      "price": 75,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "toppings"
+      ]
+    },
+    {
+      "id": "pay-limon",
+      "categoryId": "pasteles",
+      "name": "Pay de limón",
+      "description": "Con merengue ligeramente tostado.",
+      "price": 65,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "cupcake",
+      "categoryId": "cupcakes",
+      "name": "Cupcake",
+      "description": "Betún de mantequilla decorado a mano.",
+      "price": 38,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "sabor_cupcake",
+        "toppings"
+      ]
+    },
+    {
+      "id": "caja-cupcakes",
+      "categoryId": "cupcakes",
+      "name": "Caja de 6 cupcakes",
+      "description": "Surtido de sabores, lista para regalar.",
+      "price": 210,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "mini-cupcakes",
+      "categoryId": "cupcakes",
+      "name": "Mini cupcakes 12 pzas",
+      "description": "Ideales para fiestas y eventos.",
+      "price": 190,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "galletas-chispas",
+      "categoryId": "galletas",
+      "name": "Galletas de chispas (6)",
+      "description": "Suaves por dentro, doradas por fuera.",
+      "price": 95,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "donas",
+      "categoryId": "galletas",
+      "name": "Donas (3)",
+      "description": "Glaseadas con coberturas surtidas.",
+      "price": 80,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "toppings"
+      ]
+    },
+    {
+      "id": "cake-pops",
+      "categoryId": "galletas",
+      "name": "Cake pops (3)",
+      "description": "Bolitas de pastel cubiertas de chocolate.",
+      "price": 75,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "brownie",
+      "categoryId": "galletas",
+      "name": "Brownie",
+      "description": "Chocolate intenso con nuez.",
+      "price": 48,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "chocolate-caliente",
+      "categoryId": "bebidas",
+      "name": "Chocolate caliente",
+      "description": "Con malvaviscos.",
+      "price": 52,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ]
+    },
+    {
+      "id": "malteada",
+      "categoryId": "bebidas",
+      "name": "Malteada",
+      "description": "Vainilla, chocolate o fresa.",
+      "price": 72,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ]
+    },
+    {
+      "id": "agua-fresca",
+      "categoryId": "bebidas",
+      "name": "Agua fresca",
+      "description": "Sabor del día.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ]
+    }
+  ]
+}

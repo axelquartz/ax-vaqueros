@@ -1,0 +1,310 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "☕"
+    },
+    {
+      "id": "calientes",
+      "label": "Café caliente",
+      "emoji": "☕"
+    },
+    {
+      "id": "frios",
+      "label": "Café frío",
+      "emoji": "🧊"
+    },
+    {
+      "id": "alimentos",
+      "label": "Alimentos",
+      "emoji": "🥪"
+    },
+    {
+      "id": "panaderia",
+      "label": "Panadería y postres",
+      "emoji": "🥐"
+    }
+  ],
+  "variants": {
+    "tam_cafe": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chico",
+          "label": "Chico (8 oz)",
+          "price": 0
+        },
+        {
+          "id": "mediano",
+          "label": "Mediano (12 oz)",
+          "price": 8
+        },
+        {
+          "id": "grande",
+          "label": "Grande (16 oz)",
+          "price": 15
+        }
+      ]
+    },
+    "leche": {
+      "label": "Leche",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "entera",
+          "label": "Entera",
+          "price": 0
+        },
+        {
+          "id": "deslactosada",
+          "label": "Deslactosada",
+          "price": 0
+        },
+        {
+          "id": "avena",
+          "label": "Avena",
+          "price": 10
+        },
+        {
+          "id": "almendra",
+          "label": "Almendra",
+          "price": 10
+        }
+      ]
+    },
+    "extras_cafe": {
+      "label": "Extras",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "shot",
+          "label": "Shot extra de espresso",
+          "price": 15
+        },
+        {
+          "id": "vainilla",
+          "label": "Jarabe de vainilla",
+          "price": 10
+        },
+        {
+          "id": "caramelo",
+          "label": "Jarabe de caramelo",
+          "price": 10
+        },
+        {
+          "id": "crema",
+          "label": "Crema batida",
+          "price": 10
+        }
+      ]
+    },
+    "pan": {
+      "label": "Pan",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "baguette",
+          "label": "Baguette",
+          "price": 0
+        },
+        {
+          "id": "integral",
+          "label": "Integral",
+          "price": 0
+        },
+        {
+          "id": "croissant",
+          "label": "Croissant",
+          "price": 10
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "espresso",
+      "categoryId": "calientes",
+      "name": "Espresso",
+      "description": "Doble shot de espresso de tueste medio.",
+      "price": 38,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "americano",
+      "categoryId": "calientes",
+      "name": "Americano",
+      "description": "Espresso con agua caliente.",
+      "price": 45,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_cafe",
+        "extras_cafe"
+      ]
+    },
+    {
+      "id": "capuchino",
+      "categoryId": "calientes",
+      "name": "Capuchino",
+      "description": "Espresso con leche vaporizada y espuma.",
+      "price": 58,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "tam_cafe",
+        "leche",
+        "extras_cafe"
+      ]
+    },
+    {
+      "id": "latte",
+      "categoryId": "calientes",
+      "name": "Latte",
+      "description": "Espresso con mucha leche cremosa.",
+      "price": 60,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "tam_cafe",
+        "leche",
+        "extras_cafe"
+      ]
+    },
+    {
+      "id": "mocha",
+      "categoryId": "calientes",
+      "name": "Moka",
+      "description": "Espresso, chocolate y leche vaporizada.",
+      "price": 68,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_cafe",
+        "leche",
+        "extras_cafe"
+      ]
+    },
+    {
+      "id": "chai",
+      "categoryId": "calientes",
+      "name": "Chai latte",
+      "description": "Té especiado con leche vaporizada.",
+      "price": 62,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_cafe",
+        "leche"
+      ]
+    },
+    {
+      "id": "cold-brew",
+      "categoryId": "frios",
+      "name": "Cold brew",
+      "description": "Café extraído en frío por 18 horas.",
+      "price": 62,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "tam_cafe"
+      ]
+    },
+    {
+      "id": "latte-frio",
+      "categoryId": "frios",
+      "name": "Latte frío",
+      "description": "Espresso con leche sobre hielo.",
+      "price": 64,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_cafe",
+        "leche",
+        "extras_cafe"
+      ]
+    },
+    {
+      "id": "frappe",
+      "categoryId": "frios",
+      "name": "Frappé de moka",
+      "description": "Café, chocolate y hielo licuado con crema.",
+      "price": 78,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_cafe",
+        "extras_cafe"
+      ]
+    },
+    {
+      "id": "sandwich-pollo",
+      "categoryId": "alimentos",
+      "name": "Sándwich de pollo",
+      "description": "Pollo desmenuzado, queso panela y pesto en pan artesanal.",
+      "price": 98,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "pan"
+      ]
+    },
+    {
+      "id": "tostada-aguacate",
+      "categoryId": "alimentos",
+      "name": "Tostada de aguacate",
+      "description": "Pan de masa madre, aguacate, limón y semillas.",
+      "price": 88,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "croissant-jq",
+      "categoryId": "alimentos",
+      "name": "Croissant de jamón y queso",
+      "description": "Horneado al momento.",
+      "price": 78,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "rol-canela",
+      "categoryId": "panaderia",
+      "name": "Rol de canela",
+      "description": "Glaseado de queso crema.",
+      "price": 58,
+      "available": true,
+      "featured": true,
+      "variantGroups": []
+    },
+    {
+      "id": "cheesecake",
+      "categoryId": "panaderia",
+      "name": "Rebanada de cheesecake",
+      "description": "Con salsa de frutos rojos.",
+      "price": 72,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "galleta",
+      "categoryId": "panaderia",
+      "name": "Galleta de chispas",
+      "description": "Grande, suave y con chocolate.",
+      "price": 32,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    }
+  ]
+}

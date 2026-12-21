@@ -1,0 +1,200 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "pickup",
+      "label": "Recoger en mostrador",
+      "price": 0,
+      "eta": "15–20 min"
+    },
+    {
+      "id": "table",
+      "label": "Mesa",
+      "price": 0,
+      "eta": "10–15 min"
+    },
+    {
+      "id": "delivery",
+      "label": "Domicilio",
+      "price": 45,
+      "eta": "35–50 min"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-D100",
+      "createdAt": "-7",
+      "updatedAt": "-7",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Es sorpresa: no tocar el timbre",
+        "address": "Calle Ejemplo 303, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "caja-cupcakes",
+          "name": "Caja de 6 cupcakes",
+          "quantity": 1,
+          "unitPrice": 210,
+          "variants": {},
+          "subtotal": 210
+        },
+        {
+          "productId": "brownie",
+          "name": "Brownie",
+          "quantity": 2,
+          "unitPrice": 48,
+          "variants": {},
+          "subtotal": 96
+        }
+      ],
+      "subtotal": 306,
+      "deliveryFee": 45,
+      "total": 351
+    },
+    {
+      "id": "ORD-D101",
+      "createdAt": "-11",
+      "updatedAt": "-11",
+      "status": "confirmed",
+      "deliveryMethod": "table",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "5"
+      },
+      "items": [
+        {
+          "productId": "cupcake",
+          "name": "Cupcake",
+          "quantity": 2,
+          "unitPrice": 38,
+          "variants": {
+            "sabor_cupcake": "Red velvet"
+          },
+          "subtotal": 76
+        },
+        {
+          "productId": "malteada",
+          "name": "Malteada",
+          "quantity": 1,
+          "unitPrice": 84,
+          "variants": {
+            "tam_bebida": "Grande"
+          },
+          "subtotal": 84
+        }
+      ],
+      "subtotal": 160,
+      "deliveryFee": 0,
+      "total": 160
+    },
+    {
+      "id": "ORD-D102",
+      "createdAt": "-16",
+      "updatedAt": "-16",
+      "status": "preparing",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "pastel",
+          "name": "Pastel de la casa",
+          "quantity": 1,
+          "unitPrice": 68,
+          "variants": {
+            "sabor_pastel": "Chocolate",
+            "porcion": "Rebanada"
+          },
+          "subtotal": 68
+        },
+        {
+          "productId": "chocolate-caliente",
+          "name": "Chocolate caliente",
+          "quantity": 1,
+          "unitPrice": 52,
+          "variants": {
+            "tam_bebida": "Chico"
+          },
+          "subtotal": 52
+        }
+      ],
+      "subtotal": 120,
+      "deliveryFee": 0,
+      "total": 120
+    },
+    {
+      "id": "ORD-D103",
+      "createdAt": "-50",
+      "updatedAt": "-50",
+      "status": "delivered",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "cheesecake-fresa",
+          "name": "Cheesecake de fresa",
+          "quantity": 1,
+          "unitPrice": 75,
+          "variants": {},
+          "subtotal": 75
+        },
+        {
+          "productId": "galletas-chispas",
+          "name": "Galletas de chispas (6)",
+          "quantity": 1,
+          "unitPrice": 95,
+          "variants": {},
+          "subtotal": 95
+        }
+      ],
+      "subtotal": 170,
+      "deliveryFee": 0,
+      "total": 170
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}

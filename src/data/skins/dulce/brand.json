@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "src": "/images/skins/dulce/logo.svg",
+    "alt": "Dulce Nube"
+  },
+  "color": "#F29CB7",
+  "titulo": "Dulce Nube — Demo",
+  "kit": {
+    "cupon": {
+      "codigo": "PIDEDIRECTO",
+      "descuentoPct": 10
+    }
+  }
+}

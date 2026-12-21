@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "src": "/images/skins/grano/logo.svg",
+    "alt": "Café Grano"
+  },
+  "color": "#8DB580",
+  "titulo": "Café Grano — Demo",
+  "kit": {
+    "cupon": {
+      "codigo": "PIDEDIRECTO",
+      "descuentoPct": 10
+    }
+  }
+}

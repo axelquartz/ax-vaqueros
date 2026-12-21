@@ -1,9 +1,10 @@
+import business from '@/data/business.json'
 import { Logo } from '@/components/brand/Logo'
 import { redirect } from 'next/navigation'
 import { LoginForm } from './LoginForm'
 import { IS_DEMO } from '@/lib/demo'
 
-export const metadata = { title: "Entrar — Vaquero's", robots: { index: false } }
+export const metadata = { title: `Entrar — ${business.name}`, robots: { index: false } }
 
 export default function AdminLoginPage() {
   if (IS_DEMO) redirect('/admin') // el demo no pide acceso

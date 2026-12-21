@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
+/**
+ * Pieles del demo (solo con NEXT_PUBLIC_DEMO_MODE=1 y DEMO_SKIN=brasa|grano|dulce): reemplazan en
+ * tiempo de build los datos del negocio por los de src/data/skins/<piel>/. Sin DEMO_SKIN (o con
+ * "vaquero") el sitio usa los datos de src/data. El sitio real nunca define estas variables.
+ */
+const SKIN = process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? process.env.DEMO_SKIN : undefined;
+const SKIN_FILES = ["menu", "business", "orders", "upsell", "topBanner", "announcements", "brand"];
+const skinAliases: Record<string, string> =
+  SKIN && SKIN !== "vaquero"
+    ? Object.fromEntries(SKIN_FILES.map(f => [`@/data/${f}.json`, `./src/data/skins/${SKIN}/${f}.json`]))
+    : {};
+
 const nextConfig: NextConfig = {
+  // Solo para correr varios demos en local a la vez (cada uno con su carpeta de build)
+  ...(process.env.DEMO_DISTDIR ? { distDir: process.env.DEMO_DISTDIR } : {}),
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
@@ -17,6 +31,7 @@ const nextConfig: NextConfig = {
     }]
   },
   turbopack: {
+    resolveAlias: skinAliases,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

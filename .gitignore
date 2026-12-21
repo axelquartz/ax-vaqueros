@@ -43,3 +43,7 @@ next-env.d.ts
 # Local Netlify folder
 .netlify
 /tenants/
+
+# demo local
+.next-demo-*/
+.demo-logs/

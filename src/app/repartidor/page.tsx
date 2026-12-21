@@ -1,9 +1,10 @@
+import business from '@/data/business.json'
 import { Logo } from '@/components/brand/Logo'
 import { LogoutButton } from '@/app/admin/LogoutButton'
 import { IS_DEMO } from '@/lib/demo'
 import { RiderOrders } from '@/components/rider/RiderOrders'
 
-export const metadata = { title: "Repartidor — Vaquero's", robots: { index: false } }
+export const metadata = { title: `Repartidor — ${business.name}`, robots: { index: false } }
 
 export default function RiderPage() {
   // El acceso (rol repartidor o admin) se valida en src/proxy.ts

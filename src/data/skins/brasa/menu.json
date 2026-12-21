@@ -1,0 +1,326 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🍔"
+    },
+    {
+      "id": "hamburguesas",
+      "label": "Hamburguesas",
+      "emoji": "🍔"
+    },
+    {
+      "id": "pollo",
+      "label": "Pollo",
+      "emoji": "🍗"
+    },
+    {
+      "id": "lados",
+      "label": "Acompañamientos",
+      "emoji": "🍟"
+    },
+    {
+      "id": "bebidas",
+      "label": "Bebidas",
+      "emoji": "🥤"
+    },
+    {
+      "id": "postres",
+      "label": "Postres",
+      "emoji": "🍫"
+    }
+  ],
+  "variants": {
+    "termino": {
+      "label": "Término de la carne",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "medio",
+          "label": "Término medio",
+          "price": 0
+        },
+        {
+          "id": "tres_cuartos",
+          "label": "Tres cuartos",
+          "price": 0
+        },
+        {
+          "id": "bien",
+          "label": "Bien cocida",
+          "price": 0
+        }
+      ]
+    },
+    "extras_burger": {
+      "label": "Extras",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "queso",
+          "label": "Queso extra",
+          "price": 20
+        },
+        {
+          "id": "tocino",
+          "label": "Tocino",
+          "price": 25
+        },
+        {
+          "id": "aguacate",
+          "label": "Aguacate",
+          "price": 25
+        },
+        {
+          "id": "jalapeno",
+          "label": "Jalapeños",
+          "price": 10
+        }
+      ]
+    },
+    "dip": {
+      "label": "Dip",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "bbq",
+          "label": "BBQ",
+          "price": 0
+        },
+        {
+          "id": "ranch",
+          "label": "Ranch",
+          "price": 0
+        },
+        {
+          "id": "chipotle",
+          "label": "Chipotle",
+          "price": 0
+        }
+      ]
+    },
+    "sabor_malteada": {
+      "label": "Sabor",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "vainilla",
+          "label": "Vainilla",
+          "price": 0
+        },
+        {
+          "id": "chocolate",
+          "label": "Chocolate",
+          "price": 0
+        },
+        {
+          "id": "fresa",
+          "label": "Fresa",
+          "price": 0
+        }
+      ]
+    },
+    "tam_bebida": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chico",
+          "label": "Chico (355 ml)",
+          "price": 0
+        },
+        {
+          "id": "grande",
+          "label": "Grande (600 ml)",
+          "price": 10
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "clasica",
+      "categoryId": "hamburguesas",
+      "name": "Clásica",
+      "description": "Carne de res a la parrilla, queso, lechuga, jitomate y cebolla en pan de la casa.",
+      "price": 120,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "termino",
+        "extras_burger"
+      ]
+    },
+    {
+      "id": "doble-brasa",
+      "categoryId": "hamburguesas",
+      "name": "Doble Brasa",
+      "description": "Doble carne, doble queso y salsa de la casa. Para los de buen diente.",
+      "price": 165,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "termino",
+        "extras_burger"
+      ]
+    },
+    {
+      "id": "bbq-bacon",
+      "categoryId": "hamburguesas",
+      "name": "BBQ Bacon",
+      "description": "Carne, tocino, aros de cebolla y salsa BBQ ahumada.",
+      "price": 155,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "termino",
+        "extras_burger"
+      ]
+    },
+    {
+      "id": "picosa",
+      "categoryId": "hamburguesas",
+      "name": "Picosa",
+      "description": "Carne con jalapeños, queso pepper jack y salsa chipotle.",
+      "price": 145,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "termino",
+        "extras_burger"
+      ]
+    },
+    {
+      "id": "veggie",
+      "categoryId": "hamburguesas",
+      "name": "Veggie",
+      "description": "Hamburguesa de lentejas y verduras con aguacate y aderezo de ajo.",
+      "price": 135,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "extras_burger"
+      ]
+    },
+    {
+      "id": "pollo-crispy",
+      "categoryId": "pollo",
+      "name": "Pollo Crispy",
+      "description": "Pechuga empanizada crujiente con col, pepinillos y mayonesa.",
+      "price": 130,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "extras_burger"
+      ]
+    },
+    {
+      "id": "nuggets-8",
+      "categoryId": "pollo",
+      "name": "Nuggets 8 pzas",
+      "description": "Nuggets de pollo con el dip que elijas.",
+      "price": 85,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "dip"
+      ]
+    },
+    {
+      "id": "tiras-pollo",
+      "categoryId": "pollo",
+      "name": "Tiras de pollo",
+      "description": "Tiras empanizadas con papas y dip.",
+      "price": 105,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "dip"
+      ]
+    },
+    {
+      "id": "papas",
+      "categoryId": "lados",
+      "name": "Papas fritas",
+      "description": "Porción de papas fritas con sal de mar.",
+      "price": 50,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "aros",
+      "categoryId": "lados",
+      "name": "Aros de cebolla",
+      "description": "Aros de cebolla empanizados con dip.",
+      "price": 60,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "dip"
+      ]
+    },
+    {
+      "id": "papas-queso",
+      "categoryId": "lados",
+      "name": "Papas con queso",
+      "description": "Papas fritas con salsa de queso y tocino.",
+      "price": 75,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    },
+    {
+      "id": "refresco",
+      "categoryId": "bebidas",
+      "name": "Refresco",
+      "description": "Refresco bien frío.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ]
+    },
+    {
+      "id": "limonada",
+      "categoryId": "bebidas",
+      "name": "Limonada",
+      "description": "Limonada natural.",
+      "price": 40,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ]
+    },
+    {
+      "id": "malteada",
+      "categoryId": "bebidas",
+      "name": "Malteada",
+      "description": "Malteada cremosa con helado.",
+      "price": 75,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "sabor_malteada"
+      ]
+    },
+    {
+      "id": "brownie",
+      "categoryId": "postres",
+      "name": "Brownie",
+      "description": "Brownie de chocolate tibio.",
+      "price": 55,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    }
+  ]
+}
