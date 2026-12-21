@@ -1,0 +1,11 @@
+{
+  "negocio": "Brasa Burger",
+  "plan": "entrega",
+  "giro": "Hamburguesas",
+  "direccion": "Av. Ejemplo 123, Col. Centro, Guadalajara, Jal.",
+  "whatsapp": "33 1234 5678",
+  "correo": "hola@ejemplo.com",
+  "horario": "Mar-Vie 13:00-22:00; Sáb y Dom 12:00-23:00; Lun cerrado",
+  "aceptaWhatsapp": true,
+  "menuCsv": "categoria,producto,descripcion,precio,opciones,foto\nHamburguesas,Clásica,Carne 150 g con queso,$119,\"Término*: Medio, Tres cuartos, Bien cocida | Extras (varios): Tocino +20, Queso extra +15\",\nHamburguesas,Doble,Dos carnes y doble queso,159,\"Término*: Medio, Tres cuartos, Bien cocida | Extras (varios): Tocino +20, Queso extra +15\",\nPapas,Papas a la francesa,,49,\"Tamaño*: Chica, Grande +20\",\nBebidas,Refresco,Lata 355 ml,30,\"Sabor*: Cola, Limón, Naranja\",\n"
+}

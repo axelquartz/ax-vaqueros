@@ -11,7 +11,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "alta": "node --experimental-strip-types --no-warnings scripts/alta.mjs",
+    "test:alta": "node --experimental-strip-types --no-warnings --test scripts/alta.test.mjs scripts/marca.test.mjs"
   },
   "dependencies": {
     "@mercadopago/sdk-react": "1.0.7",

@@ -1,7 +1,7 @@
 {
-  "name": "Vaquero's",
-  "tagline": "Las mejores alitas de Zapopan",
-  "description": "Somos un restaurante familiar dedicado a ofrecerte la experiencia de sabores auténticos en cada visita. Desde nuestras alitas y boneless en más de 10 sabores, hasta nuestras banderillas y tostilocos, todo está hecho con ingredientes frescos y mucho amor. Nos enorgullece ser el lugar favorito de familias y amigos que buscan un ambiente relajado y una comida que nunca decepciona.",
+  "name": "Vaquero Wings",
+  "tagline": "Alitas y boneless en Zapopan",
+  "description": "Vaquero Wings es un local de alitas y boneless en Zapopan, Jalisco. En el menú puedes elegir entre 10 sabores de alitas y boneless, y también hay dedos de queso, combinados, banderillas, tostilocos, papas y bebidas. Estamos en Avenida Santa Margarita 81, Colonia Santa Margarita. Abrimos de jueves a sábado, de 6:30 pm a 11:00 pm. Puedes pedir en línea para recoger, en mesa o a domicilio, y seguirnos en Instagram como @vaquero_wings.",
   "founded": "",
   "address": "Avenida Santa Margarita 81, Colonia Santa Margarita, Zapopan, Jalisco",
   "phone": "+52 33 2831 9483",
@@ -18,8 +18,39 @@
     "facebook": "https://www.facebook.com/people/Vaquero-Wings/61565209192171/"
   },
   "gallery": [
-    "/images/products/alitas-large.jpeg",
-    "/images/products/boneless-sauced.jpeg",
-    "/images/products/combinado-grande.jpeg"
+    "/images/local/fachada-noche-747.webp",
+    "/images/local/fachada-letrero-660.webp",
+    "/images/local/interior-1200.webp",
+    "/images/local/alitas-747.webp"
+  ],
+  "galleryPhotos": [
+    {
+      "src": "/images/local/fachada-noche-747.webp",
+      "srcSet": "/images/local/fachada-noche-400.webp 400w, /images/local/fachada-noche-747.webp 747w",
+      "width": 747,
+      "height": 992,
+      "alt": "Fachada de Vaquero Wings de noche: la entrada con el menú y la lista de sabores"
+    },
+    {
+      "src": "/images/local/fachada-letrero-660.webp",
+      "srcSet": "/images/local/fachada-letrero-400.webp 400w, /images/local/fachada-letrero-660.webp 660w",
+      "width": 660,
+      "height": 992,
+      "alt": "Frente de Vaquero Wings con el letrero de alitas, papas y elotes y las mesas de afuera"
+    },
+    {
+      "src": "/images/local/interior-1200.webp",
+      "srcSet": "/images/local/interior-640.webp 640w, /images/local/interior-1200.webp 1200w",
+      "width": 1200,
+      "height": 904,
+      "alt": "Interior de Vaquero Wings: mesas, sillón, plantas y pantalla"
+    },
+    {
+      "src": "/images/local/alitas-747.webp",
+      "srcSet": "/images/local/alitas-400.webp 400w, /images/local/alitas-747.webp 747w",
+      "width": 747,
+      "height": 992,
+      "alt": "Orden de alitas bañadas en salsa con zanahoria y pepino"
+    }
   ]
 }
