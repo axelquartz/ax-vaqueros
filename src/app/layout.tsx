@@ -10,8 +10,8 @@ const display = Big_Shoulders({ variable: '--font-big-shoulders', subsets: ['lat
 const sans    = Instrument_Sans({ variable: '--font-instrument-sans', subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: "Vaquero's — Menú Digital",
-  description: 'Ordena tus tacos favoritos.',
+  title: "Vaquero Wings — Pide en línea",
+  description: 'Pide en línea las alitas, boneless y banderillas de Vaquero Wings en Zapopan: recoge, en mesa o a domicilio.',
   // El demo no debe indexarse ni competir con el sitio real
   ...(IS_DEMO ? { robots: { index: false, follow: false } } : {}),
 }

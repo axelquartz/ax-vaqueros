@@ -1,4 +1,5 @@
 import { notifyStaff } from '@/lib/push'
+import { allowsUnpaidMode } from '@/lib/demo'
 import { getServerSupabase } from '@/lib/supabase/server'
 import type { PricedOrder } from '@/lib/pricing'
 import type { Customer, Order } from '@/types/order'
@@ -31,9 +32,9 @@ export interface Draft {
 
 const MAX_FOLIO_ATTEMPTS = 5
 
-/** Folio legible de 5 dígitos; la llave primaria evita duplicados */
+/** Folio legible de 6 dígitos (900 000 posibles); la llave primaria evita duplicados */
 function randomFolio(): string {
-  return `ORD-${Math.floor(10000 + Math.random() * 90000)}`
+  return `ORD-${Math.floor(100000 + Math.random() * 900000)}`
 }
 
 function draftFields({ deliveryMethod, customer, priced }: DraftInput) {
@@ -57,8 +58,22 @@ function draftFields({ deliveryMethod, customer, priced }: DraftInput) {
   }
 }
 
+/** Tope global de borradores sin pagar por hora (frena el llenado de la base) */
+export const MAX_UNPAID_PER_HOUR = 300
+export class DraftLimitError extends Error {}
+
+/** Borra borradores abandonados: sin pagar, sin intento de cobro y de más de 3 días */
+async function purgeStaleDrafts(db: ReturnType<typeof getServerSupabase>): Promise<void> {
+  const cutoff = new Date(Date.now() - 3 * 24 * 3_600_000).toISOString()
+  await db.from('orders').delete().is('paid_at', null).is('payment_intent_id', null).lt('created_at', cutoff)
+}
+
 export async function createDraft(input: DraftInput): Promise<Draft> {
   const db = getServerSupabase()
+  const since = new Date(Date.now() - 3_600_000).toISOString()
+  const { count } = await db.from('orders').select('id', { count: 'exact', head: true }).is('paid_at', null).gte('created_at', since)
+  if ((count ?? 0) >= MAX_UNPAID_PER_HOUR) throw new DraftLimitError('Demasiados pedidos sin pagar')
+  if (Math.random() < 0.05) await purgeStaleDrafts(db).catch(err => console.error('purge', err))
   for (let attempt = 0; attempt < MAX_FOLIO_ATTEMPTS; attempt++) {
     const folio = randomFolio()
     const { data, error } = await db
@@ -122,7 +137,8 @@ export async function setPaid(folio: string): Promise<void> {
     .is('paid_at', null)
     .select('id')
   if (error) throw new Error(`No se pudo marcar pagado: ${error.message}`)
-  if (data?.length) void notifyStaff({ title: 'Pedido nuevo', body: folio })
+  // await: en serverless el aviso se pierde si la función termina antes
+  if (data?.length) await notifyStaff({ title: 'Pedido nuevo', body: folio })
 }
 
 export type CustomerOrderResult =
@@ -152,7 +168,7 @@ export async function getCustomerOrder(
         paid = true
       }
     }
-  } else if (!paid && opts.confirmDemo) {
+  } else if (!paid && opts.confirmDemo && allowsUnpaidMode()) {
     await setPaid(row.id)
     paid = true
   }
@@ -178,5 +194,29 @@ export async function markPaidByPayment(payment: MpPayment): Promise<string | nu
     return null
   }
   await setPaid(data.id)
+  return data.id
+}
+
+/**
+ * Aviso de Mercado Pago de un pago reembolsado o con contracargo (ya consultado
+ * con su API): marca el pedido como reembolsado para que no cuente como venta y
+ * avisa al equipo. Idempotente. Devuelve el folio o null.
+ */
+export async function markRefundedByPayment(payment: MpPayment): Promise<string | null> {
+  if (payment.status !== 'refunded' && payment.status !== 'charged_back') return null
+  const { data, error } = await getServerSupabase()
+    .from('orders')
+    .select('id, refunded_at')
+    .eq('payment_intent_id', String(payment.id))
+    .maybeSingle()
+  if (error) throw new Error(`No se pudo leer el pedido: ${error.message}`)
+  if (!data) return null
+  if (data.refunded_at) return data.id
+  const { error: upErr } = await getServerSupabase()
+    .from('orders').update({ refunded_at: new Date().toISOString() }).eq('id', data.id).is('refunded_at', null)
+  if (upErr) throw new Error(`No se pudo marcar reembolsado: ${upErr.message}`)
+  await getServerSupabase().from('refunds').update({ status: 'approved', resolved_at: new Date().toISOString() })
+    .eq('order_id', data.id).in('status', ['requested', 'processing', 'failed'])
+  if (payment.status === 'charged_back') await notifyStaff({ title: 'Contracargo', body: `${data.id}: el banco revirtió el pago`, url: '/admin' })
   return data.id
 }

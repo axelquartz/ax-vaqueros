@@ -86,12 +86,12 @@ describe('analytics', () => {
     expect(change(5, 0)).toBeNull()
   })
 
-  it('ventas por hora solo en horario del sábado (12–23)', () => {
+  it('ventas por hora solo en horario del sábado (18–23)', () => {
     const buckets = salesByHour(ORDERS.slice(0, 4), NOW)
-    expect(buckets[0].label).toBe('12:00')
-    expect(buckets).toHaveLength(11)
+    expect(buckets[0].label).toBe('18:00')
+    expect(buckets).toHaveLength(5)
     expect(buckets.find(b => b.key === '20')).toMatchObject({ revenue: 280, orders: 2 })
-    expect(buckets.find(b => b.key === '14')?.revenue).toBe(0) // el cancelado no cuenta
+    expect(buckets.find(b => b.key === '14')).toBeUndefined() // fuera de horario
   })
 
   it('ventas por día incluye días en cero', () => {

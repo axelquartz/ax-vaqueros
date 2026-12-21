@@ -20,7 +20,7 @@ function fakeDb(respond: (call: Call) => Result) {
     const call: Call = { table, ops: [] }
     calls.push(call)
     const chain: Record<string, unknown> = {}
-    for (const op of ['select', 'insert', 'update', 'eq', 'is', 'not', 'order', 'single', 'maybeSingle']) {
+    for (const op of ['select', 'insert', 'update', 'delete', 'eq', 'is', 'not', 'gte', 'lt', 'order', 'single', 'maybeSingle']) {
       chain[op] = (...args: unknown[]) => { call.ops.push([op, args]); return chain }
     }
     chain.then = (resolve: (r: Result) => void, reject: (e: unknown) => void) => {
@@ -328,7 +328,7 @@ describe('API con Supabase', () => {
     const res = await post({ ...body, amount: 1 })
     const data = await res.json()
     expect(data).toMatchObject({ folio: 'ORD-12345', accessToken: TOKEN, demo: true })
-    const insert = f.calls[0].ops.find(([o]) => o === 'insert')![1][0] as Record<string, unknown>
+    const insert = f.calls.find(c => c.ops.some(([o]) => o === 'insert'))!.ops.find(([o]) => o === 'insert')![1][0] as Record<string, unknown>
     expect(insert.total).toBe(data.amount)
     expect((insert.customer as { address?: string }).address).toBeUndefined() // solo domicilio guarda dirección
   })
@@ -339,7 +339,7 @@ describe('API con Supabase', () => {
       const f = fakeDb(() => ({ data: { id: 'ORD-12345', access_token: TOKEN }, error: null }))
       server.db = f.db
       await post({ ...body, deliveryMethod: 'delivery', customer: { ...body.customer, ...customer } })
-      return (f.calls[0].ops.find(([o]) => o === 'insert')![1][0] as { customer: Record<string, unknown> }).customer
+      return (f.calls.find(c => c.ops.some(([o]) => o === 'insert'))!.ops.find(([o]) => o === 'insert')![1][0] as { customer: Record<string, unknown> }).customer
     }
     expect(await insertOf({ lat: 20.7302, lng: -103.4222 })).toMatchObject({ lat: 20.7302, lng: -103.4222 })
     // Sin punto válido en México no hay forma de calcular el envío: se rechaza y no se guarda nada

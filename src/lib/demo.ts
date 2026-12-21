@@ -22,3 +22,11 @@ export const DEMO_ACCOUNTS = {
   admin: { email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL ?? '', password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD ?? '' },
   rider: { email: process.env.NEXT_PUBLIC_DEMO_RIDER_EMAIL ?? '', password: process.env.NEXT_PUBLIC_DEMO_RIDER_PASSWORD ?? '' },
 }
+
+/**
+ * ¿Se permite operar sin pasarela de pago / sin firma de webhook?
+ * Solo en desarrollo y en el demo; en producción del sitio real, nunca.
+ */
+export function allowsUnpaidMode(): boolean {
+  return IS_DEMO || process.env.NODE_ENV !== 'production'
+}

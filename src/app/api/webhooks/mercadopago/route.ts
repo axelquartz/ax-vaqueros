@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isServerSupabaseConfigured } from '@/lib/supabase/config'
-import { markPaidByPayment } from '@/lib/orders/serverOrders'
+import { allowsUnpaidMode } from '@/lib/demo'
+import { markPaidByPayment, markRefundedByPayment } from '@/lib/orders/serverOrders'
 import { getPayment, isMercadoPagoConfigured, verifyWebhookSignature } from '@/lib/mercadopago'
 
 /**
@@ -25,6 +26,8 @@ export async function POST(req: NextRequest) {
   if (type !== 'payment' || !/^\d+$/.test(dataId)) return NextResponse.json({ received: true })
 
   const secret = process.env.MERCADOPAGO_WEBHOOK_SECRET
+  // En producción la firma es obligatoria: sin secreto no se acepta ningún aviso
+  if (!secret && !allowsUnpaidMode()) return NextResponse.json({ error: 'Webhook sin secreto de firma' }, { status: 503 })
   if (secret && !verifyWebhookSignature({
     signature: req.headers.get('x-signature'),
     requestId: req.headers.get('x-request-id'),
@@ -36,7 +39,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const payment = await getPayment(dataId)
-    const folio = await markPaidByPayment(payment)
+    const folio = (await markRefundedByPayment(payment)) ?? (await markPaidByPayment(payment))
     console.log(`Aviso de Mercado Pago: pago ${payment.id} (${payment.status}) → ${folio ?? 'sin pedido'}`)
     return NextResponse.json({ received: true })
   } catch (err) {

@@ -8,12 +8,21 @@ export function isPushConfigured(): boolean {
   return Boolean(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY)
 }
 
+/** Solo servicios push de los navegadores (evita que el servidor llame a URLs arbitrarias) */
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)notify\.windows\.com$/, /(^|\.)push\.apple\.com$/]
+export function isPushServiceUrl(endpoint: string): boolean {
+  try {
+    const u = new URL(endpoint)
+    return u.protocol === 'https:' && PUSH_HOSTS.some(re => re.test(u.hostname))
+  } catch { return false }
+}
+
 export interface SubscriptionInput { endpoint: string; keys: { p256dh: string; auth: string } }
 
 /** Valida lo que manda el navegador (PushSubscription.toJSON) */
 export function parseSubscription(body: unknown): SubscriptionInput | null {
   const s = (body as { subscription?: SubscriptionInput } | null)?.subscription
-  if (!s || typeof s.endpoint !== 'string' || !s.endpoint.startsWith('https://') || s.endpoint.length > 1000) return null
+  if (!s || typeof s.endpoint !== 'string' || s.endpoint.length > 1000 || !isPushServiceUrl(s.endpoint)) return null
   if (typeof s.keys?.p256dh !== 'string' || typeof s.keys?.auth !== 'string') return null
   return { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } }
 }

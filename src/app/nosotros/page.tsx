@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import businessData from '@/data/business.json'
 import hoursData from '@/data/hours.json'
+import { ALWAYS_OPEN } from '@/lib/storeHours'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 
 const LocationMap = dynamic(
@@ -57,7 +58,7 @@ export default function NosotrosPage() {
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>
           <p className="text-secondary text-sm leading-relaxed">{businessData.description}</p>
-          <p className="text-muted text-xs">Fundado en {businessData.founded}</p>
+          {businessData.founded && <p className="text-muted text-xs">Fundado en {businessData.founded}</p>}
         </div>
 
         {/* Galería */}
@@ -67,7 +68,7 @@ export default function NosotrosPage() {
             <img
               key={i}
               src={src}
-              alt={`Vaquero's ${i + 1}`}
+              alt={`${businessData.name} ${i + 1}`}
               className={[
                 'w-full object-cover rounded-xl',
                 i === 0 ? 'col-span-2 aspect-[4/3]' : 'aspect-square',
@@ -101,7 +102,7 @@ export default function NosotrosPage() {
 
           <div className="bg-surface border border-border rounded-2xl px-4 py-4 space-y-3">
             <h3 className="text-foreground font-semibold text-sm">Horario</h3>
-            {hoursData.alwaysOpen ? (
+            {ALWAYS_OPEN ? (
               <p className="text-xs text-foreground">Abierto 24 horas</p>
             ) : (
             <div className="space-y-1.5">

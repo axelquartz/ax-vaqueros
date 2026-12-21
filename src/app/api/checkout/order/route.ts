@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { rateLimit, TOO_MANY } from '@/lib/rateLimit'
 import { PricingError, type OrderLineInput, type PricedOrder } from '@/lib/pricing'
 import { CouponError } from '@/lib/promotions'
 import { DeliveryZoneError, quoteOrder } from '@/lib/quote'
 import { validPoint } from '@/lib/deliveryZones'
 import { getStoreStatusText, isStoreOpen } from '@/lib/storeHours'
 import { isServerSupabaseConfigured } from '@/lib/supabase/config'
-import { createDraft, updateDraft, type Draft } from '@/lib/orders/serverOrders'
+import { createDraft, updateDraft, DraftLimitError, type Draft } from '@/lib/orders/serverOrders'
 import { fetchMenuState } from '@/lib/menuStateServer'
 import { isMercadoPagoConfigured } from '@/lib/mercadopago'
+import { allowsUnpaidMode } from '@/lib/demo'
 import type { Customer } from '@/types/order'
 
 /**
@@ -82,11 +84,17 @@ function isDraft(value: unknown): value is Draft {
 const demoFolio = () => `ORD-${Math.floor(10000 + Math.random() * 90000)}`
 
 export async function POST(req: NextRequest) {
+  if (!rateLimit(req, 'order', 12, 600000)) return NextResponse.json(TOO_MANY, { status: 429 })
   let body: CheckoutOrderRequest
   try {
     body = await req.json()
   } catch {
     return badRequest('Solicitud inválida')
+  }
+
+  // Candado de "sin cobro": en producción nunca se acepta un pedido si no hay pasarela de pago
+  if (!allowsUnpaidMode() && !isMercadoPagoConfigured()) {
+    return NextResponse.json({ error: 'Los pagos en línea no están disponibles por ahora.' }, { status: 503 })
   }
 
   // El checkout ya bloquea pedidos fuera de horario, pero el servidor es quien manda
@@ -131,6 +139,7 @@ export async function POST(req: NextRequest) {
       if (isDraft(draft) && (await updateDraft(draft, input))) saved = draft
       else saved = await createDraft(input)
     } catch (err) {
+      if (err instanceof DraftLimitError) return NextResponse.json({ error: 'Estamos recibiendo muchas solicitudes. Intenta de nuevo en unos minutos.' }, { status: 429 })
       console.error('Supabase error:', err)
       return NextResponse.json({ error: 'No se pudo registrar el pedido. Intenta de nuevo.' }, { status: 500 })
     }

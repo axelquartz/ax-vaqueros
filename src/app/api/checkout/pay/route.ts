@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { rateLimit, TOO_MANY } from '@/lib/rateLimit'
 import { getStoreStatusText, isStoreOpen } from '@/lib/storeHours'
 import { isServerSupabaseConfigured } from '@/lib/supabase/config'
 import { attachPayment, findForCustomer, setPaid } from '@/lib/orders/serverOrders'
@@ -26,6 +27,7 @@ export interface PayResponse {
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status })
 
 export async function POST(req: NextRequest) {
+  if (!rateLimit(req, 'pay', 12, 600000)) return NextResponse.json(TOO_MANY, { status: 429 })
   if (!isServerSupabaseConfigured() || !isMercadoPagoConfigured()) {
     return fail('Pagos en línea no disponibles', 503)
   }

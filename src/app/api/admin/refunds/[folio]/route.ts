@@ -30,7 +30,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fol
       .update({ status: 'rejected', admin_note: decision.note, resolved_at: now() })
       .eq('order_id', folio).in('status', ['requested', 'failed']).select('order_id')
     if (!data?.length) return json({ error: 'La solicitud ya fue resuelta' }, 409)
-    void notifyOrder(folio, { title: 'Solicitud de reembolso', body: 'Revisamos tu solicitud y no pudimos aprobarla. Entra a tu pedido para ver el detalle.' })
+    await notifyOrder(folio, { title: 'Solicitud de reembolso', body: 'Revisamos tu solicitud y no pudimos aprobarla. Entra a tu pedido para ver el detalle.' })
     return json({ status: 'rejected' })
   }
 
@@ -39,8 +39,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fol
   // Se "reclama" la solicitud antes de llamar a Mercado Pago: un doble clic no cobra dos veces
   const { data: claimed } = await db.from('refunds')
     .update({ status: 'processing' })
-    .eq('order_id', folio).in('status', ['requested', 'failed']).select('order_id')
-  if (!claimed?.length) return json({ error: 'La solicitud ya fue resuelta o se está procesando' }, 409)
+    .eq('order_id', folio).in('status', ['requested', 'failed', 'processing']).select('order_id')
+  // 'processing' se puede reintentar: la llave de idempotencia de Mercado Pago evita devolver dos veces
+  if (!claimed?.length) return json({ error: 'La solicitud ya fue resuelta' }, 409)
 
   const { data: order } = await db.from('orders').select('payment_intent_id').eq('id', folio).maybeSingle()
   if (!order?.payment_intent_id) {
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ fol
     const refund = await refundPayment(order.payment_intent_id)
     await db.from('orders').update({ refunded_at: now() }).eq('id', folio)
     await db.from('refunds').update({ status: 'approved', mp_refund_id: String(refund.id), admin_note: decision.note, resolved_at: now() }).eq('order_id', folio)
-    void notifyOrder(folio, { title: 'Reembolso aprobado', body: 'Te devolvimos el pago. Tu banco puede tardar unos días en reflejarlo.' })
+    await notifyOrder(folio, { title: 'Reembolso aprobado', body: 'Te devolvimos el pago. Tu banco puede tardar unos días en reflejarlo.' })
     return json({ status: 'approved' })
   } catch (err) {
     const message = err instanceof MercadoPagoError ? err.message : 'Error al contactar a Mercado Pago'

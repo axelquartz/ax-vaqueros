@@ -2,25 +2,24 @@
   "name": "Vaquero's",
   "tagline": "Las mejores alitas de Zapopan",
   "description": "Somos un restaurante familiar dedicado a ofrecerte la experiencia de sabores auténticos en cada visita. Desde nuestras alitas y boneless en más de 10 sabores, hasta nuestras banderillas y tostilocos, todo está hecho con ingredientes frescos y mucho amor. Nos enorgullece ser el lugar favorito de familias y amigos que buscan un ambiente relajado y una comida que nunca decepciona.",
-  "founded": "2018",
-  "address": "Av. Santa Margarita 81, Col. Santa Margarita, Zapopan, Jal.",
-  "phone": "+52 81 1234 5678",
+  "founded": "",
+  "address": "Avenida Santa Margarita 81, Colonia Santa Margarita, Zapopan, Jalisco",
+  "phone": "+52 33 2831 9483",
   "legalName": "Axel Alejandro Robles Guerrero",
   "privacyPhone": "33 2831 9483",
-  "whatsapp": "528112345678",
+  "whatsapp": "523328319483",
   "googleReviewUrl": "https://g.page/r/CeW_PkQTlpj0EAE/review",
   "coords": {
     "lat": 20.7313,
     "lng": -103.4079
   },
   "social": {
-    "instagram": "https://instagram.com/vaqueros_mty",
-    "facebook": "https://facebook.com/vaquerosmty",
-    "tiktok": "https://tiktok.com/@vaqueros_mty"
+    "instagram": "https://www.instagram.com/vaquero_wings/",
+    "facebook": "https://www.facebook.com/people/Vaquero-Wings/61565209192171/"
   },
   "gallery": [
-    "https://placehold.co/600x400/1a1a1a/C9A96E?text=Alitas",
-    "https://placehold.co/600x400/1a1a1a/C9A96E?text=Boneless",
-    "https://placehold.co/600x400/1a1a1a/C9A96E?text=Local"
+    "/images/products/alitas-large.jpeg",
+    "/images/products/boneless-sauced.jpeg",
+    "/images/products/combinado-grande.jpeg"
   ]
 }

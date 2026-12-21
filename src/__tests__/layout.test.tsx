@@ -20,6 +20,6 @@ describe('RootLayout', () => {
   })
 
   it('mantiene el título', () => {
-    expect(String(metadata.title)).toContain("Vaquero's")
+    expect(String(metadata.title)).toContain('Vaquero Wings')
   })
 })
