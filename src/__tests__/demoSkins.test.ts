@@ -40,3 +40,19 @@ describe.each(SKINS)('piel del demo: %s', skin => {
     expect(read(skin, 'business').name).toBeTruthy()
   })
 })
+
+describe('etiqueta de foto de muestra', () => {
+  it('solo aparece en el demo y solo sobre fotos de muestra', async () => {
+    const { vi } = await import('vitest')
+    const { render } = await import('@testing-library/react')
+    const { createElement } = await import('react')
+    vi.stubEnv('NEXT_PUBLIC_DEMO_MODE', '1'); vi.resetModules()
+    const demo = await import('@/components/menu/SampleTag')
+    const wrap = (src: string) => render(createElement('div', null, createElement(demo.SampleTag, { src })))
+    expect(wrap('/images/muestra/espresso.webp').container.textContent).toBe('Foto de muestra')
+    expect(wrap('/images/products/alitas-small.jpeg').container.textContent).toBe('')
+    vi.unstubAllEnvs(); vi.resetModules()
+    const real = await import('@/components/menu/SampleTag')
+    expect(render(createElement('div', null, createElement(real.SampleTag, { src: '/images/muestra/espresso.webp' }))).container.textContent).toBe('')
+  })
+})

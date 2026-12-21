@@ -2,6 +2,7 @@
 
 import menuData from '@/data/menu.json'
 import type { Product } from '@/types/menu'
+import { SampleTag } from './SampleTag'
 
 interface ProductCardProps {
   product: Product
@@ -37,6 +38,8 @@ export function ProductCard({ product, onSelect, paused = false }: ProductCardPr
             <span className="text-4xl opacity-20">{menuData.categories.find(c => c.id === product.categoryId)?.emoji ?? '🍽️'}</span>
           </div>
         )}
+
+        <SampleTag src={product.image} />
 
         {/* Badge destacado */}
         {product.featured && (
