@@ -86,6 +86,10 @@ export default function NosotrosPage() {
           </div>
         </div>
 
+        {(businessData as { galleryIsSample?: boolean }).galleryIsSample && (
+          <p className="text-muted text-xs text-center -mt-4">Imágenes de ejemplo generadas con IA.</p>
+        )}
+
         {/* Descripción */}
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>

@@ -3,8 +3,8 @@
   "subtitle": "Agrégalo antes de pagar",
   "maxItems": 4,
   "productIds": [
-    "rol-canela",
-    "galleta",
+    "croissant",
+    "galletas",
     "cheesecake",
     "espresso"
   ]

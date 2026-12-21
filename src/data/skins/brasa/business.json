@@ -15,8 +15,9 @@
   },
   "social": {},
   "gallery": [
-    "/images/skins/brasa/hero-1.svg",
-    "/images/skins/brasa/hero-2.svg",
-    "/images/skins/brasa/hero-3.svg"
-  ]
+    "/images/muestra/hamburguesa-doble-tocino.webp",
+    "/images/muestra/hamburguesa-clasica.webp",
+    "/images/muestra/aros-de-cebolla.webp"
+  ],
+  "galleryIsSample": true
 }

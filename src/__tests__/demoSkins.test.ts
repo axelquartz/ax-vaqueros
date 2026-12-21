@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { existsSync } from 'node:fs'
 import { hexValido } from '@/lib/brand'
 
 const SKINS = ['brasa', 'grano', 'dulce']
@@ -19,6 +20,12 @@ describe.each(SKINS)('piel del demo: %s', skin => {
       expect(Number.isInteger(p.price) && p.price > 0, `${p.id} precio`).toBe(true)
       for (const g of p.variantGroups) expect(menu.variants[g], `${p.id} grupo ${g}`).toBeTruthy()
     }
+  })
+
+  it('cada foto de muestra referenciada existe en public/', () => {
+    const imgs = [...menu.products.map((p: { image?: string }) => p.image), ...read(skin, 'business').gallery].filter(Boolean)
+    expect(imgs.length).toBeGreaterThan(5)
+    for (const f of imgs) expect(existsSync(join(process.cwd(), 'public', f)), f).toBe(true)
   })
 
   it('pedidos de ejemplo, upsell y marca apuntan a cosas que existen', () => {

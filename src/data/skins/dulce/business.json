@@ -1,6 +1,6 @@
 {
   "name": "Dulce Nube",
-  "tagline": "Pasteles, cupcakes y galletas",
+  "tagline": "Pasteles, pays y galletas",
   "description": "Dulce Nube es un negocio de ejemplo para mostrar cómo se vería una pastelería con pedidos en línea. Todo lo que ves (productos, precios y pedidos) es de demostración.",
   "founded": "",
   "address": "Calle Ejemplo 123, Colonia Centro, Zapopan, Jalisco (dirección de ejemplo)",
@@ -15,8 +15,9 @@
   },
   "social": {},
   "gallery": [
-    "/images/skins/dulce/hero-1.svg",
-    "/images/skins/dulce/hero-2.svg",
-    "/images/skins/dulce/hero-3.svg"
-  ]
+    "/images/muestra/cheesecake-fresa.webp",
+    "/images/muestra/pastel-chocolate.webp",
+    "/images/muestra/pay-de-limon.webp"
+  ],
+  "galleryIsSample": true
 }

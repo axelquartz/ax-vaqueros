@@ -77,8 +77,8 @@
           "subtotal": 152
         },
         {
-          "productId": "rol-canela",
-          "name": "Rol de canela",
+          "productId": "croissant",
+          "name": "Croissant de mantequilla",
           "quantity": 2,
           "unitPrice": 58,
           "variants": {},
@@ -114,17 +114,17 @@
           "subtotal": 75
         },
         {
-          "productId": "tostada-aguacate",
-          "name": "Tostada de aguacate",
+          "productId": "cheesecake",
+          "name": "Rebanada de cheesecake",
           "quantity": 1,
-          "unitPrice": 88,
+          "unitPrice": 72,
           "variants": {},
-          "subtotal": 88
+          "subtotal": 72
         }
       ],
-      "subtotal": 163,
+      "subtotal": 147,
       "deliveryFee": 0,
-      "total": 163
+      "total": 147
     },
     {
       "id": "ORD-G102",
@@ -139,27 +139,27 @@
       },
       "items": [
         {
-          "productId": "cold-brew",
-          "name": "Cold brew",
+          "productId": "frappe",
+          "name": "Frappé de caramelo",
           "quantity": 1,
-          "unitPrice": 70,
+          "unitPrice": 78,
           "variants": {
-            "tam_cafe": "Mediano (12 oz)"
+            "tam_frio": "Mediano (12 oz)"
           },
-          "subtotal": 70
+          "subtotal": 78
         },
         {
-          "productId": "galleta",
-          "name": "Galleta de chispas",
+          "productId": "galletas",
+          "name": "Galletas de chispas",
           "quantity": 2,
-          "unitPrice": 32,
+          "unitPrice": 45,
           "variants": {},
-          "subtotal": 64
+          "subtotal": 90
         }
       ],
-      "subtotal": 134,
+      "subtotal": 168,
       "deliveryFee": 0,
-      "total": 134
+      "total": 168
     },
     {
       "id": "ORD-G103",
@@ -184,17 +184,17 @@
           "subtotal": 45
         },
         {
-          "productId": "croissant-jq",
-          "name": "Croissant de jamón y queso",
+          "productId": "pay-limon",
+          "name": "Pay de limón",
           "quantity": 1,
-          "unitPrice": 78,
+          "unitPrice": 65,
           "variants": {},
-          "subtotal": 78
+          "subtotal": 65
         }
       ],
-      "subtotal": 123,
+      "subtotal": 110,
       "deliveryFee": 0,
-      "total": 123
+      "total": 110
     }
   ],
   "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."

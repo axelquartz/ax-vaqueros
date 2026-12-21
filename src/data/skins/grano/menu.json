@@ -12,18 +12,18 @@
     },
     {
       "id": "frios",
-      "label": "Café frío",
+      "label": "Fríos",
       "emoji": "🧊"
     },
     {
       "id": "alimentos",
       "label": "Alimentos",
-      "emoji": "🥪"
+      "emoji": "🥐"
     },
     {
-      "id": "panaderia",
-      "label": "Panadería y postres",
-      "emoji": "🥐"
+      "id": "postres",
+      "label": "Postres",
+      "emoji": "🍰"
     }
   ],
   "variants": {
@@ -103,25 +103,20 @@
         }
       ]
     },
-    "pan": {
-      "label": "Pan",
+    "tam_frio": {
+      "label": "Tamaño",
       "required": true,
       "multi": false,
       "options": [
         {
-          "id": "baguette",
-          "label": "Baguette",
+          "id": "mediano",
+          "label": "Mediano (12 oz)",
           "price": 0
         },
         {
-          "id": "integral",
-          "label": "Integral",
-          "price": 0
-        },
-        {
-          "id": "croissant",
-          "label": "Croissant",
-          "price": 10
+          "id": "grande",
+          "label": "Grande (16 oz)",
+          "price": 12
         }
       ]
     }
@@ -135,7 +130,8 @@
       "price": 38,
       "available": true,
       "featured": false,
-      "variantGroups": []
+      "variantGroups": [],
+      "image": "/images/muestra/espresso.webp"
     },
     {
       "id": "americano",
@@ -148,7 +144,8 @@
       "variantGroups": [
         "tam_cafe",
         "extras_cafe"
-      ]
+      ],
+      "image": "/images/muestra/espresso.webp"
     },
     {
       "id": "capuchino",
@@ -162,13 +159,14 @@
         "tam_cafe",
         "leche",
         "extras_cafe"
-      ]
+      ],
+      "image": "/images/muestra/capuchino.webp"
     },
     {
       "id": "latte",
       "categoryId": "calientes",
       "name": "Latte",
-      "description": "Espresso con mucha leche cremosa.",
+      "description": "Espresso con mucha leche cremosa y arte latte.",
       "price": 60,
       "available": true,
       "featured": true,
@@ -176,135 +174,114 @@
         "tam_cafe",
         "leche",
         "extras_cafe"
-      ]
-    },
-    {
-      "id": "mocha",
-      "categoryId": "calientes",
-      "name": "Moka",
-      "description": "Espresso, chocolate y leche vaporizada.",
-      "price": 68,
-      "available": true,
-      "featured": false,
-      "variantGroups": [
-        "tam_cafe",
-        "leche",
-        "extras_cafe"
-      ]
-    },
-    {
-      "id": "chai",
-      "categoryId": "calientes",
-      "name": "Chai latte",
-      "description": "Té especiado con leche vaporizada.",
-      "price": 62,
-      "available": true,
-      "featured": false,
-      "variantGroups": [
-        "tam_cafe",
-        "leche"
-      ]
-    },
-    {
-      "id": "cold-brew",
-      "categoryId": "frios",
-      "name": "Cold brew",
-      "description": "Café extraído en frío por 18 horas.",
-      "price": 62,
-      "available": true,
-      "featured": true,
-      "variantGroups": [
-        "tam_cafe"
-      ]
-    },
-    {
-      "id": "latte-frio",
-      "categoryId": "frios",
-      "name": "Latte frío",
-      "description": "Espresso con leche sobre hielo.",
-      "price": 64,
-      "available": true,
-      "featured": false,
-      "variantGroups": [
-        "tam_cafe",
-        "leche",
-        "extras_cafe"
-      ]
+      ],
+      "image": "/images/muestra/capuchino.webp"
     },
     {
       "id": "frappe",
       "categoryId": "frios",
-      "name": "Frappé de moka",
-      "description": "Café, chocolate y hielo licuado con crema.",
+      "name": "Frappé de caramelo",
+      "description": "Café, caramelo y hielo licuado con crema.",
       "price": 78,
       "available": true,
-      "featured": false,
+      "featured": true,
       "variantGroups": [
-        "tam_cafe",
+        "tam_frio",
         "extras_cafe"
-      ]
+      ],
+      "image": "/images/muestra/frappe-caramelo.webp"
     },
     {
-      "id": "sandwich-pollo",
-      "categoryId": "alimentos",
-      "name": "Sándwich de pollo",
-      "description": "Pollo desmenuzado, queso panela y pesto en pan artesanal.",
-      "price": 98,
+      "id": "horchata",
+      "categoryId": "frios",
+      "name": "Horchata fría",
+      "description": "Horchata con canela sobre hielo.",
+      "price": 45,
       "available": true,
       "featured": false,
       "variantGroups": [
-        "pan"
-      ]
+        "tam_frio"
+      ],
+      "image": "/images/muestra/horchata.webp"
     },
     {
-      "id": "tostada-aguacate",
-      "categoryId": "alimentos",
-      "name": "Tostada de aguacate",
-      "description": "Pan de masa madre, aguacate, limón y semillas.",
-      "price": 88,
+      "id": "agua-jamaica",
+      "categoryId": "frios",
+      "name": "Agua de jamaica",
+      "description": "Agua fresca de jamaica con limón.",
+      "price": 38,
       "available": true,
       "featured": false,
-      "variantGroups": []
+      "variantGroups": [
+        "tam_frio"
+      ],
+      "image": "/images/muestra/agua-jamaica.webp"
     },
     {
-      "id": "croissant-jq",
+      "id": "croissant",
       "categoryId": "alimentos",
-      "name": "Croissant de jamón y queso",
+      "name": "Croissant de mantequilla",
       "description": "Horneado al momento.",
-      "price": 78,
-      "available": true,
-      "featured": false,
-      "variantGroups": []
-    },
-    {
-      "id": "rol-canela",
-      "categoryId": "panaderia",
-      "name": "Rol de canela",
-      "description": "Glaseado de queso crema.",
       "price": 58,
       "available": true,
       "featured": true,
-      "variantGroups": []
+      "variantGroups": [],
+      "image": "/images/muestra/croissant.webp"
+    },
+    {
+      "id": "pan-ajo",
+      "categoryId": "alimentos",
+      "name": "Pan de ajo con queso",
+      "description": "Pan artesanal gratinado con queso y perejil.",
+      "price": 68,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/pan-de-ajo-queso.webp"
     },
     {
       "id": "cheesecake",
-      "categoryId": "panaderia",
+      "categoryId": "postres",
       "name": "Rebanada de cheesecake",
-      "description": "Con salsa de frutos rojos.",
+      "description": "Con fresas y crema.",
       "price": 72,
       "available": true,
-      "featured": false,
-      "variantGroups": []
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/cheesecake-fresa.webp"
     },
     {
-      "id": "galleta",
-      "categoryId": "panaderia",
-      "name": "Galleta de chispas",
-      "description": "Grande, suave y con chocolate.",
-      "price": 32,
+      "id": "pastel-chocolate",
+      "categoryId": "postres",
+      "name": "Pastel de chocolate",
+      "description": "Rebanada de pastel de chocolate.",
+      "price": 68,
       "available": true,
       "featured": false,
-      "variantGroups": []
+      "variantGroups": [],
+      "image": "/images/muestra/pastel-chocolate.webp"
+    },
+    {
+      "id": "galletas",
+      "categoryId": "postres",
+      "name": "Galletas de chispas",
+      "description": "Grandes, suaves y con chocolate.",
+      "price": 45,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/galletas-chispas.webp"
+    },
+    {
+      "id": "pay-limon",
+      "categoryId": "postres",
+      "name": "Pay de limón",
+      "description": "Con merengue ligeramente tostado.",
+      "price": 65,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/pay-de-limon.webp"
     }
   ]
 }

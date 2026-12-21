@@ -3,21 +3,16 @@
     {
       "id": "todos",
       "label": "Todos",
-      "emoji": "🧁"
-    },
-    {
-      "id": "pasteles",
-      "label": "Pasteles",
       "emoji": "🍰"
     },
     {
-      "id": "cupcakes",
-      "label": "Cupcakes",
-      "emoji": "🧁"
+      "id": "pasteles",
+      "label": "Pasteles y pays",
+      "emoji": "🍰"
     },
     {
       "id": "galletas",
-      "label": "Galletas y donas",
+      "label": "Galletas y más",
       "emoji": "🍪"
     },
     {
@@ -27,60 +22,6 @@
     }
   ],
   "variants": {
-    "sabor_cupcake": {
-      "label": "Sabor",
-      "required": true,
-      "multi": false,
-      "options": [
-        {
-          "id": "vainilla",
-          "label": "Vainilla",
-          "price": 0
-        },
-        {
-          "id": "chocolate",
-          "label": "Chocolate",
-          "price": 0
-        },
-        {
-          "id": "red_velvet",
-          "label": "Red velvet",
-          "price": 0
-        },
-        {
-          "id": "zanahoria",
-          "label": "Zanahoria",
-          "price": 0
-        }
-      ]
-    },
-    "sabor_pastel": {
-      "label": "Sabor",
-      "required": true,
-      "multi": false,
-      "options": [
-        {
-          "id": "chocolate",
-          "label": "Chocolate",
-          "price": 0
-        },
-        {
-          "id": "red_velvet",
-          "label": "Red velvet",
-          "price": 0
-        },
-        {
-          "id": "tres_leches",
-          "label": "Tres leches",
-          "price": 0
-        },
-        {
-          "id": "fresa",
-          "label": "Fresa",
-          "price": 0
-        }
-      ]
-    },
     "porcion": {
       "label": "Presentación",
       "required": true,
@@ -92,9 +33,9 @@
           "price": 0
         },
         {
-          "id": "mediano",
-          "label": "Pastel mediano (10 porciones)",
-          "price": 330
+          "id": "entero",
+          "label": "Pastel entero (8 porciones)",
+          "price": 290
         }
       ]
     },
@@ -104,19 +45,19 @@
       "multi": true,
       "options": [
         {
-          "id": "chispas",
-          "label": "Chispas de colores",
-          "price": 8
-        },
-        {
           "id": "fresa",
           "label": "Fresas frescas",
           "price": 15
         },
         {
-          "id": "nutella",
-          "label": "Cobertura de avellana",
-          "price": 15
+          "id": "crema",
+          "label": "Crema batida",
+          "price": 10
+        },
+        {
+          "id": "caramelo",
+          "label": "Salsa de caramelo",
+          "price": 10
         }
       ]
     },
@@ -140,30 +81,31 @@
   },
   "products": [
     {
-      "id": "pastel",
+      "id": "pastel-chocolate",
       "categoryId": "pasteles",
-      "name": "Pastel de la casa",
-      "description": "Bizcocho esponjoso con betún suave, por rebanada o pastel mediano.",
+      "name": "Pastel de chocolate",
+      "description": "Bizcocho húmedo de chocolate con betún cremoso, por rebanada o entero.",
       "price": 68,
       "available": true,
       "featured": true,
       "variantGroups": [
-        "sabor_pastel",
         "porcion",
         "toppings"
-      ]
+      ],
+      "image": "/images/muestra/pastel-chocolate.webp"
     },
     {
       "id": "cheesecake-fresa",
       "categoryId": "pasteles",
       "name": "Cheesecake de fresa",
-      "description": "Base de galleta y mermelada de fresa.",
+      "description": "Base de galleta, queso crema y fresas.",
       "price": 75,
       "available": true,
       "featured": true,
       "variantGroups": [
         "toppings"
-      ]
+      ],
+      "image": "/images/muestra/cheesecake-fresa.webp"
     },
     {
       "id": "pay-limon",
@@ -173,118 +115,82 @@
       "price": 65,
       "available": true,
       "featured": false,
-      "variantGroups": []
+      "variantGroups": [],
+      "image": "/images/muestra/pay-de-limon.webp"
     },
     {
-      "id": "cupcake",
-      "categoryId": "cupcakes",
-      "name": "Cupcake",
-      "description": "Betún de mantequilla decorado a mano.",
-      "price": 38,
-      "available": true,
-      "featured": true,
-      "variantGroups": [
-        "sabor_cupcake",
-        "toppings"
-      ]
-    },
-    {
-      "id": "caja-cupcakes",
-      "categoryId": "cupcakes",
-      "name": "Caja de 6 cupcakes",
-      "description": "Surtido de sabores, lista para regalar.",
-      "price": 210,
+      "id": "flan",
+      "categoryId": "pasteles",
+      "name": "Flan napolitano",
+      "description": "Flan cremoso con caramelo.",
+      "price": 55,
       "available": true,
       "featured": false,
-      "variantGroups": []
-    },
-    {
-      "id": "mini-cupcakes",
-      "categoryId": "cupcakes",
-      "name": "Mini cupcakes 12 pzas",
-      "description": "Ideales para fiestas y eventos.",
-      "price": 190,
-      "available": true,
-      "featured": false,
-      "variantGroups": []
+      "variantGroups": [],
+      "image": "/images/muestra/flan.webp"
     },
     {
       "id": "galletas-chispas",
       "categoryId": "galletas",
-      "name": "Galletas de chispas (6)",
+      "name": "Galletas de chispas (3)",
       "description": "Suaves por dentro, doradas por fuera.",
-      "price": 95,
+      "price": 75,
       "available": true,
-      "featured": false,
-      "variantGroups": []
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/galletas-chispas.webp"
     },
     {
-      "id": "donas",
+      "id": "churros",
       "categoryId": "galletas",
-      "name": "Donas (3)",
-      "description": "Glaseadas con coberturas surtidas.",
-      "price": 80,
+      "name": "Churros con azúcar y canela",
+      "description": "Recién hechos, crujientes por fuera.",
+      "price": 60,
       "available": true,
       "featured": false,
       "variantGroups": [
         "toppings"
-      ]
-    },
-    {
-      "id": "cake-pops",
-      "categoryId": "galletas",
-      "name": "Cake pops (3)",
-      "description": "Bolitas de pastel cubiertas de chocolate.",
-      "price": 75,
-      "available": true,
-      "featured": false,
-      "variantGroups": []
-    },
-    {
-      "id": "brownie",
-      "categoryId": "galletas",
-      "name": "Brownie",
-      "description": "Chocolate intenso con nuez.",
-      "price": 48,
-      "available": true,
-      "featured": false,
-      "variantGroups": []
-    },
-    {
-      "id": "chocolate-caliente",
-      "categoryId": "bebidas",
-      "name": "Chocolate caliente",
-      "description": "Con malvaviscos.",
-      "price": 52,
-      "available": true,
-      "featured": false,
-      "variantGroups": [
-        "tam_bebida"
-      ]
+      ],
+      "image": "/images/muestra/churros.webp"
     },
     {
       "id": "malteada",
       "categoryId": "bebidas",
-      "name": "Malteada",
-      "description": "Vainilla, chocolate o fresa.",
+      "name": "Malteada de vainilla",
+      "description": "Con crema batida.",
       "price": 72,
       "available": true,
       "featured": false,
       "variantGroups": [
         "tam_bebida"
-      ]
+      ],
+      "image": "/images/muestra/malteada-vainilla.webp"
     },
     {
-      "id": "agua-fresca",
+      "id": "horchata",
       "categoryId": "bebidas",
-      "name": "Agua fresca",
-      "description": "Sabor del día.",
+      "name": "Horchata",
+      "description": "Con canela, bien fría.",
+      "price": 38,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ],
+      "image": "/images/muestra/horchata.webp"
+    },
+    {
+      "id": "agua-jamaica",
+      "categoryId": "bebidas",
+      "name": "Agua de jamaica",
+      "description": "Agua fresca de jamaica con limón.",
       "price": 35,
       "available": true,
       "featured": false,
       "variantGroups": [
         "tam_bebida"
-      ]
+      ],
+      "image": "/images/muestra/agua-jamaica.webp"
     }
   ]
 }

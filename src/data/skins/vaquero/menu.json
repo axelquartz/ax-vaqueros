@@ -1,0 +1,560 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🤠"
+    },
+    {
+      "id": "alitas",
+      "label": "Alitas",
+      "emoji": "🍗"
+    },
+    {
+      "id": "boneless",
+      "label": "Boneless",
+      "emoji": "🍗"
+    },
+    {
+      "id": "dedos",
+      "label": "Dedos",
+      "emoji": "🧀"
+    },
+    {
+      "id": "combinados",
+      "label": "Combinados",
+      "emoji": "🌭"
+    },
+    {
+      "id": "banderillas",
+      "label": "Banderillas",
+      "emoji": "🌭"
+    },
+    {
+      "id": "tostilocos",
+      "label": "Tostilocos",
+      "emoji": "🌶️"
+    },
+    {
+      "id": "extras",
+      "label": "Extras",
+      "emoji": "🍟"
+    },
+    {
+      "id": "bebidas",
+      "label": "Bebidas",
+      "emoji": "🥤"
+    }
+  ],
+  "variants": {
+    "sabor": {
+      "label": "Sabor",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "bbq",
+          "label": "BBQ",
+          "price": 0
+        },
+        {
+          "id": "mango_hab",
+          "label": "Mango Habanero",
+          "price": 0
+        },
+        {
+          "id": "bufalo",
+          "label": "Búfalo",
+          "price": 0
+        },
+        {
+          "id": "lemon_pepper",
+          "label": "Lemon Pepper",
+          "price": 0
+        },
+        {
+          "id": "hot_bull",
+          "label": "Hot Bull",
+          "price": 0
+        },
+        {
+          "id": "ajo_parm",
+          "label": "Ajo Parmesano",
+          "price": 0
+        },
+        {
+          "id": "pina_hot",
+          "label": "Piña Hot",
+          "price": 0
+        },
+        {
+          "id": "tamarindo",
+          "label": "Tamarindo",
+          "price": 0
+        },
+        {
+          "id": "cajun",
+          "label": "Cajún",
+          "price": 0
+        },
+        {
+          "id": "extremo",
+          "label": "Extremo 🔥",
+          "price": 0
+        }
+      ]
+    },
+    "dip": {
+      "label": "Dip",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "ranch",
+          "label": "Ranch",
+          "price": 0
+        },
+        {
+          "id": "chipotle",
+          "label": "Chipotle",
+          "price": 0
+        }
+      ]
+    },
+    "totopos": {
+      "label": "Totopos",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "con_totopos",
+          "label": "Con totopos",
+          "price": 0
+        },
+        {
+          "id": "sin_totopos",
+          "label": "Sin totopos",
+          "price": 0
+        }
+      ]
+    },
+    "salsas": {
+      "label": "Salsas",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "catsup",
+          "label": "Catsup",
+          "price": 0
+        },
+        {
+          "id": "crema",
+          "label": "Crema",
+          "price": 0
+        },
+        {
+          "id": "mostaza",
+          "label": "Mostaza",
+          "price": 0
+        },
+        {
+          "id": "mayonesa",
+          "label": "Mayonesa",
+          "price": 0
+        },
+        {
+          "id": "ranch",
+          "label": "Ranch",
+          "price": 0
+        },
+        {
+          "id": "chipotle",
+          "label": "Chipotle",
+          "price": 0
+        },
+        {
+          "id": "costa_brava",
+          "label": "Costa Brava",
+          "price": 0
+        },
+        {
+          "id": "porky",
+          "label": "Porky",
+          "price": 0
+        }
+      ]
+    },
+    "ingredientes": {
+      "label": "Ingredientes",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "con_todo",
+          "label": "Con todo ✨",
+          "price": 0
+        },
+        {
+          "id": "jicama",
+          "label": "Jícama",
+          "price": 0
+        },
+        {
+          "id": "pepino",
+          "label": "Pepino",
+          "price": 0
+        },
+        {
+          "id": "rielitos",
+          "label": "Rielitos",
+          "price": 0
+        },
+        {
+          "id": "cueritos",
+          "label": "Cueritos",
+          "price": 0
+        },
+        {
+          "id": "maggy",
+          "label": "Salsa Maggy",
+          "price": 0
+        },
+        {
+          "id": "inglesa",
+          "label": "Salsa Inglesa",
+          "price": 0
+        },
+        {
+          "id": "salchicha",
+          "label": "Salchicha Picada",
+          "price": 0
+        },
+        {
+          "id": "cacahuate",
+          "label": "Cacahuates Japoneses",
+          "price": 0
+        },
+        {
+          "id": "chamoy",
+          "label": "Chamoy",
+          "price": 0
+        },
+        {
+          "id": "chile",
+          "label": "Chile",
+          "price": 0
+        },
+        {
+          "id": "tajin",
+          "label": "Tajín",
+          "price": 0
+        }
+      ]
+    },
+    "drink_size": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chico",
+          "label": "Chico (355 ml)",
+          "price": 0
+        },
+        {
+          "id": "grande",
+          "label": "Grande (600 ml)",
+          "price": 10
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "alitas-5",
+      "categoryId": "alitas",
+      "name": "Alitas 5 pzas",
+      "description": "Perfectas para antojarte. 5 alitas crujientes bañadas en el sabor que elijas, con dip y totopos.",
+      "price": 90,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "sabor",
+        "dip",
+        "totopos"
+      ],
+      "image": "/images/muestra/alitas-bufalo.webp"
+    },
+    {
+      "id": "alitas-8",
+      "categoryId": "alitas",
+      "name": "Alitas 8 pzas",
+      "description": "La porción ideal para ti solo. Alitas jugosas con piel bien crocante, tu sabor favorito y dip incluido.",
+      "price": 125,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "sabor",
+        "dip",
+        "totopos"
+      ],
+      "image": "/images/muestra/alitas-bufalo.webp"
+    },
+    {
+      "id": "alitas-10",
+      "categoryId": "alitas",
+      "name": "Alitas 10 pzas",
+      "description": "Para los que no se quedan con las ganas. 10 alitas rebosantes de sabor, con dip y totopos al gusto.",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "sabor",
+        "dip",
+        "totopos"
+      ],
+      "image": "/images/muestra/alitas-bufalo.webp"
+    },
+    {
+      "id": "boneless-10",
+      "categoryId": "boneless",
+      "name": "Boneless 10 pzas",
+      "description": "Sin hueso, puro sabor. 10 trozos de pechuga empanizada, bañados en tu salsa y acompañados de dip.",
+      "price": 90,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "sabor",
+        "dip",
+        "totopos"
+      ],
+      "image": "/images/muestra/boneless-bbq.webp"
+    },
+    {
+      "id": "boneless-16",
+      "categoryId": "boneless",
+      "name": "Boneless 16 pzas",
+      "description": "Para compartir o para quedarte callado. 16 piezas empanizadas con tu sabor y dip elegidos.",
+      "price": 125,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "sabor",
+        "dip",
+        "totopos"
+      ],
+      "image": "/images/muestra/boneless-bbq.webp"
+    },
+    {
+      "id": "boneless-20",
+      "categoryId": "boneless",
+      "name": "Boneless 20 pzas",
+      "description": "El paquete para los hambrientos de verdad. 20 boneless dorados con el sabor que más te gusta.",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "sabor",
+        "dip",
+        "totopos"
+      ],
+      "image": "/images/muestra/boneless-bbq.webp"
+    },
+    {
+      "id": "dedos-queso-5",
+      "categoryId": "dedos",
+      "name": "Dedos de Queso 5 pzas",
+      "description": "Crujientes por fuera, derretidos por dentro. 5 dedos de queso que no puedes resistir.",
+      "price": 100,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/dedos-de-queso.webp"
+    },
+    {
+      "id": "dedos-queso-8",
+      "categoryId": "dedos",
+      "name": "Dedos de Queso 8 pzas",
+      "description": "Para cuando 5 no son suficientes. 8 dedos de queso estirado con la cobertura perfectamente dorada.",
+      "price": 135,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/dedos-de-queso.webp"
+    },
+    {
+      "id": "dedos-queso-10",
+      "categoryId": "dedos",
+      "name": "Dedos de Queso 10 pzas",
+      "description": "El favorito de la mesa. 10 dedos con queso que se estira en cada mordida.",
+      "price": 150,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/dedos-de-queso.webp"
+    },
+    {
+      "id": "combinado-chico",
+      "categoryId": "combinados",
+      "name": "Combinado Chico",
+      "description": "Un poco de todo para abrir el apetito. Combinado con las salsas que tú elijas.",
+      "price": 55,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/papas-gajo-nueva.jpeg"
+    },
+    {
+      "id": "combinado-mediano",
+      "categoryId": "combinados",
+      "name": "Combinado Mediano",
+      "description": "El equilibrio perfecto entre hambre y antojo. Combinado mediano con salsas a tu elección.",
+      "price": 70,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/combinado-mediano.jpeg"
+    },
+    {
+      "id": "combinado-grande",
+      "categoryId": "combinados",
+      "name": "Combinado Grande",
+      "description": "El rey de los combinados. Porción generosa con todas las salsas que se te antojen.",
+      "price": 85,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/combinado.jpeg"
+    },
+    {
+      "id": "banderilla-normal-queso",
+      "categoryId": "banderillas",
+      "name": "Banderilla Normal con Queso",
+      "description": "Clásica y confiable. Salchicha en palito con queso fundido y las salsas que más te gusten.",
+      "price": 45,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/banderilla-normal-queso.jpeg",
+      "imagePosition": "top"
+    },
+    {
+      "id": "banderilla-normal-sin",
+      "categoryId": "banderillas",
+      "name": "Banderilla Normal sin Queso",
+      "description": "Sin queso pero con todo el sabor. Banderilla clásica lista para bañar en tus salsas favoritas.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/banderilla-normal.jpg",
+      "imagePosition": "top"
+    },
+    {
+      "id": "banderilla-crunch-queso",
+      "categoryId": "banderillas",
+      "name": "Banderilla Crunch con Queso",
+      "description": "El crujido que enamora. Banderilla empanizada con cobertura extra crocante, queso y tus salsas.",
+      "price": 50,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/banderilla-crunch.jpg"
+    },
+    {
+      "id": "banderilla-crunch-sin",
+      "categoryId": "banderillas",
+      "name": "Banderilla Crunch sin Queso",
+      "description": "Toda la textura crocante de la Crunch, sin queso. Personalízala con las salsas que quieras.",
+      "price": 40,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsas"
+      ],
+      "image": "/images/products/banderilla-crunch-hero.jpg"
+    },
+    {
+      "id": "tostilocos",
+      "categoryId": "tostilocos",
+      "name": "Tostilocos",
+      "description": "El antojo más completo. Tostitos preparados con jícama, pepino, chamoy, chile y todo lo que se te antoje.",
+      "price": 55,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "ingredientes"
+      ],
+      "image": "/images/products/tostilocos.jpg"
+    },
+    {
+      "id": "punio-papas-francesa",
+      "categoryId": "extras",
+      "name": "Puño de Papas a la Francesa",
+      "description": "Papas fritas doradas y saladas, perfectas para acompañar cualquier orden.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/papas-fritas.webp"
+    },
+    {
+      "id": "punio-papas-gajo",
+      "categoryId": "extras",
+      "name": "Puño de Papas Gajo",
+      "description": "Papas en gajo con todo el sabor. Crujientes por fuera, suaves por dentro.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/products/papas-gajo.jpeg"
+    },
+    {
+      "id": "punio-salchipulpos",
+      "categoryId": "extras",
+      "name": "Puño de Salchipulpos",
+      "description": "Salchichas en forma de pulpo, fritas hasta quedar perfectamente doradas. Un clásico irresistible.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/products/salchipulpos.webp"
+    },
+    {
+      "id": "refresco",
+      "categoryId": "bebidas",
+      "name": "Refresco",
+      "description": "Coca-Cola, Sprite o Fanta bien fría. Elige el tamaño que más te convenza.",
+      "price": 30,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "drink_size"
+      ],
+      "image": "/images/muestra/refresco-cola.webp"
+    },
+    {
+      "id": "agua",
+      "categoryId": "bebidas",
+      "name": "Agua Natural",
+      "description": "Agua embotellada fría para refrescarte entre mordida y mordida.",
+      "price": 15,
+      "available": true,
+      "featured": false,
+      "variantGroups": []
+    }
+  ]
+}

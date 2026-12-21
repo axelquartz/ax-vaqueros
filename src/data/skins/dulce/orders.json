@@ -66,25 +66,27 @@
       },
       "items": [
         {
-          "productId": "caja-cupcakes",
-          "name": "Caja de 6 cupcakes",
+          "productId": "pastel-chocolate",
+          "name": "Pastel de chocolate",
           "quantity": 1,
-          "unitPrice": 210,
-          "variants": {},
-          "subtotal": 210
+          "unitPrice": 358,
+          "variants": {
+            "porcion": "Pastel entero (8 porciones)"
+          },
+          "subtotal": 358
         },
         {
-          "productId": "brownie",
-          "name": "Brownie",
-          "quantity": 2,
-          "unitPrice": 48,
+          "productId": "galletas-chispas",
+          "name": "Galletas de chispas (3)",
+          "quantity": 1,
+          "unitPrice": 75,
           "variants": {},
-          "subtotal": 96
+          "subtotal": 75
         }
       ],
-      "subtotal": 306,
+      "subtotal": 433,
       "deliveryFee": 45,
-      "total": 351
+      "total": 478
     },
     {
       "id": "ORD-D101",
@@ -100,18 +102,16 @@
       },
       "items": [
         {
-          "productId": "cupcake",
-          "name": "Cupcake",
+          "productId": "churros",
+          "name": "Churros con azúcar y canela",
           "quantity": 2,
-          "unitPrice": 38,
-          "variants": {
-            "sabor_cupcake": "Red velvet"
-          },
-          "subtotal": 76
+          "unitPrice": 60,
+          "variants": {},
+          "subtotal": 120
         },
         {
           "productId": "malteada",
-          "name": "Malteada",
+          "name": "Malteada de vainilla",
           "quantity": 1,
           "unitPrice": 84,
           "variants": {
@@ -120,9 +120,9 @@
           "subtotal": 84
         }
       ],
-      "subtotal": 160,
+      "subtotal": 204,
       "deliveryFee": 0,
-      "total": 160
+      "total": 204
     },
     {
       "id": "ORD-D102",
@@ -137,30 +137,27 @@
       },
       "items": [
         {
-          "productId": "pastel",
-          "name": "Pastel de la casa",
+          "productId": "cheesecake-fresa",
+          "name": "Cheesecake de fresa",
           "quantity": 1,
-          "unitPrice": 68,
-          "variants": {
-            "sabor_pastel": "Chocolate",
-            "porcion": "Rebanada"
-          },
-          "subtotal": 68
+          "unitPrice": 75,
+          "variants": {},
+          "subtotal": 75
         },
         {
-          "productId": "chocolate-caliente",
-          "name": "Chocolate caliente",
+          "productId": "horchata",
+          "name": "Horchata",
           "quantity": 1,
-          "unitPrice": 52,
+          "unitPrice": 38,
           "variants": {
             "tam_bebida": "Chico"
           },
-          "subtotal": 52
+          "subtotal": 38
         }
       ],
-      "subtotal": 120,
+      "subtotal": 113,
       "deliveryFee": 0,
-      "total": 120
+      "total": 113
     },
     {
       "id": "ORD-D103",
@@ -175,25 +172,25 @@
       },
       "items": [
         {
-          "productId": "cheesecake-fresa",
-          "name": "Cheesecake de fresa",
+          "productId": "pay-limon",
+          "name": "Pay de limón",
           "quantity": 1,
-          "unitPrice": 75,
+          "unitPrice": 65,
           "variants": {},
-          "subtotal": 75
+          "subtotal": 65
         },
         {
-          "productId": "galletas-chispas",
-          "name": "Galletas de chispas (6)",
+          "productId": "flan",
+          "name": "Flan napolitano",
           "quantity": 1,
-          "unitPrice": 95,
+          "unitPrice": 55,
           "variants": {},
-          "subtotal": 95
+          "subtotal": 55
         }
       ],
-      "subtotal": 170,
+      "subtotal": 120,
       "deliveryFee": 0,
-      "total": 170
+      "total": 120
     }
   ],
   "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."

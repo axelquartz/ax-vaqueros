@@ -7,10 +7,11 @@ import type { NextConfig } from "next";
  */
 const SKIN = process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? process.env.DEMO_SKIN : undefined;
 const SKIN_FILES = ["menu", "business", "orders", "upsell", "topBanner", "announcements", "brand"];
-const skinAliases: Record<string, string> =
-  SKIN && SKIN !== "vaquero"
-    ? Object.fromEntries(SKIN_FILES.map(f => [`@/data/${f}.json`, `./src/data/skins/${SKIN}/${f}.json`]))
-    : {};
+// "vaquero" (el demo de alitas) solo cambia el menú: fotos de muestra; el resto son los datos reales del local
+const aliasFiles = SKIN === "vaquero" ? ["menu"] : SKIN_FILES;
+const skinAliases: Record<string, string> = SKIN
+  ? Object.fromEntries(aliasFiles.map(f => [`@/data/${f}.json`, `./src/data/skins/${SKIN}/${f}.json`]))
+  : {};
 
 const nextConfig: NextConfig = {
   // Solo para correr varios demos en local a la vez (cada uno con su carpeta de build)

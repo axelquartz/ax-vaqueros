@@ -15,8 +15,9 @@
   },
   "social": {},
   "gallery": [
-    "/images/skins/grano/hero-1.svg",
-    "/images/skins/grano/hero-2.svg",
-    "/images/skins/grano/hero-3.svg"
-  ]
+    "/images/muestra/capuchino.webp",
+    "/images/muestra/croissant.webp",
+    "/images/muestra/frappe-caramelo.webp"
+  ],
+  "galleryIsSample": true
 }

@@ -140,16 +140,18 @@
       },
       "items": [
         {
-          "productId": "pollo-crispy",
-          "name": "Pollo Crispy",
+          "productId": "alitas-bufalo",
+          "name": "Alitas búfalo 8 pzas",
           "quantity": 1,
-          "unitPrice": 130,
-          "variants": {},
-          "subtotal": 130
+          "unitPrice": 125,
+          "variants": {
+            "dip": "Ranch"
+          },
+          "subtotal": 125
         },
         {
           "productId": "refresco",
-          "name": "Refresco",
+          "name": "Refresco de cola",
           "quantity": 1,
           "unitPrice": 35,
           "variants": {
@@ -158,9 +160,9 @@
           "subtotal": 35
         }
       ],
-      "subtotal": 165,
+      "subtotal": 160,
       "deliveryFee": 0,
-      "total": 165
+      "total": 160
     },
     {
       "id": "ORD-B103",
@@ -175,25 +177,27 @@
       },
       "items": [
         {
-          "productId": "veggie",
-          "name": "Veggie",
+          "productId": "boneless-bbq",
+          "name": "Boneless BBQ",
           "quantity": 1,
-          "unitPrice": 135,
-          "variants": {},
-          "subtotal": 135
+          "unitPrice": 115,
+          "variants": {
+            "dip": "BBQ"
+          },
+          "subtotal": 115
         },
         {
-          "productId": "brownie",
-          "name": "Brownie",
+          "productId": "pastel-chocolate",
+          "name": "Pastel de chocolate",
           "quantity": 1,
-          "unitPrice": 55,
+          "unitPrice": 65,
           "variants": {},
-          "subtotal": 55
+          "subtotal": 65
         }
       ],
-      "subtotal": 190,
+      "subtotal": 180,
       "deliveryFee": 0,
-      "total": 190
+      "total": 180
     }
   ],
   "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
