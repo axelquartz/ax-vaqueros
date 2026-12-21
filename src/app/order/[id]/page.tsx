@@ -1,3 +1,4 @@
+import business from '@/data/business.json'
 import { OrderStatus } from '@/components/order/OrderStatus'
 import ordersData from '@/data/orders.json'
 import type { Order } from '@/types/order'
@@ -5,7 +6,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader'
 import { connection } from 'next/server'
 
 export const instant = false
-export const metadata = { title: "Estado del pedido — Vaquero's" }
+export const metadata = { title: `Estado del pedido — ${business.name}` }
 
 interface PageProps {
   params: Promise<{ id: string }>

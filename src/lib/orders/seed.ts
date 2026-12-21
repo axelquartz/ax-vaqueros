@@ -1,6 +1,7 @@
 import ordersData from '@/data/orders.json'
 import type { Order } from '@/types/order'
 import { generateHistory } from './history'
+import { DEMO_RIDER, IS_DEMO } from '@/lib/demo'
 
 /**
  * Los pedidos de ejemplo guardan fechas relativas ("-12" = hace 12 minutos)
@@ -17,6 +18,8 @@ export function seedActiveOrders(now = Date.now()): Order[] {
     ...o,
     createdAt: resolveTimestamp(o.createdAt, now),
     updatedAt: resolveTimestamp(o.updatedAt, now),
+    // Demo: los envíos de ejemplo ya vienen asignados al repartidor demo
+    ...(IS_DEMO && o.deliveryMethod === 'delivery' ? { riderId: DEMO_RIDER.userId } : {}),
   }))
 }
 

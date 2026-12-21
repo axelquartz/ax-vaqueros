@@ -1,5 +1,6 @@
 'use client'
 
+import { IS_DEMO } from '@/lib/demo'
 import { useMemo, useState } from 'react'
 import { useOrders } from '@/hooks/useOrders'
 import { useNow } from '@/hooks/useNow'
@@ -235,7 +236,7 @@ function RankedList({ title, rows, empty }: {
 export function PerformanceDashboard() {
   const orders = useOrders()
   const now = useNow()
-  const [period, setPeriod] = useState<Period>('today')
+  const [period, setPeriod] = useState<Period>(IS_DEMO ? '7d' : 'today') // demo: arranca con la semana, que siempre trae datos
   const meta = PERIODS.find(p => p.id === period)!
 
   const first = useMemo(() => firstOrderAt(orders), [orders])

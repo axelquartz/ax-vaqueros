@@ -1,5 +1,6 @@
 'use client'
 
+import { SampleTag } from '@/components/menu/SampleTag'
 import dynamic from 'next/dynamic'
 import { useNegocio } from '@/lib/demoCliente'
 import hoursData from '@/data/hours.json'
@@ -55,15 +56,15 @@ export default function NosotrosPage() {
 
       <SiteHeader />
 
-      <div className="max-w-[90vw] mx-auto w-full px-0 pb-16 space-y-8 mt-6">
+      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pb-16 space-y-8 mt-6">
 
         {/* Hero: fotos del local (la fachada primero) */}
         <div className={['relative max-w-3xl mx-auto w-full', heroPhotos.length ? '' : 'min-h-[8rem] rounded-2xl border border-border bg-surface'].join(' ')}>
           <div className={['grid gap-2', heroPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'].join(' ')}>
             {heroPhotos.map((photo, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
+              <div key={photo.src} className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                key={photo.src}
                 src={photo.src}
                 srcSet={photo.srcSet}
                 sizes={heroPhotos.length > 1 ? '(min-width: 768px) 384px, 45vw' : '(min-width: 768px) 768px, 90vw'}
@@ -77,6 +78,8 @@ export default function NosotrosPage() {
                   heroPhotos.length > 1 ? 'aspect-[3/4]' : 'aspect-[16/9]',
                 ].join(' ')}
               />
+              <SampleTag src={photo.src} className="bottom-auto top-2 left-2" />
+              </div>
             ))}
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-2xl bg-gradient-to-t from-background/90 via-background/40 to-transparent" />
@@ -86,11 +89,15 @@ export default function NosotrosPage() {
           </div>
         </div>
 
+        {(businessData as { galleryIsSample?: boolean }).galleryIsSample && (
+          <p className="text-muted text-xs text-center -mt-4">Imágenes de ejemplo generadas con IA.</p>
+        )}
+
         {/* Descripción (en el demo, solo si hay historia verificable) */}
         {businessData.description && (
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>
-          <p className="text-secondary text-sm leading-relaxed">{businessData.description}</p>
+          <p className="text-secondary text-sm sm:text-base leading-relaxed max-w-xl">{businessData.description}</p>
           {businessData.founded && <p className="text-muted text-xs">Fundado en {businessData.founded}</p>}
         </div>
         )}
@@ -99,9 +106,9 @@ export default function NosotrosPage() {
         {morePhotos.length > 0 && (
           <div className="grid grid-cols-3 gap-2 max-w-3xl mx-auto w-full">
             {morePhotos.map((photo, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
+              <div key={photo.src} className={['relative', i === 0 ? 'col-span-2' : ''].join(' ')}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                key={photo.src}
                 src={photo.src}
                 srcSet={photo.srcSet}
                 sizes={i === 0 ? '(min-width: 768px) 512px, 60vw' : '(min-width: 768px) 256px, 30vw'}
@@ -112,9 +119,11 @@ export default function NosotrosPage() {
                 decoding="async"
                 className={[
                   'w-full h-full object-cover rounded-xl bg-elevated',
-                  i === 0 ? 'col-span-2 aspect-[4/3]' : '',
+                  i === 0 ? 'aspect-[4/3]' : '',
                 ].join(' ')}
               />
+              <SampleTag src={photo.src} />
+              </div>
             ))}
           </div>
         )}

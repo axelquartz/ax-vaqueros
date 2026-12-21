@@ -8,6 +8,7 @@ import { DemoBanner } from '@/components/layout/DemoBanner'
 import { DemoShell } from '@/components/layout/DemoShell'
 import { IS_DEMO } from '@/lib/demo'
 import marcaJson from '@/data/brand.json'
+import business from '@/data/business.json'
 import { cssDeMarca, type Marca } from '@/lib/brand'
 
 const display = Big_Shoulders({ variable: '--font-big-shoulders', subsets: ['latin'], weight: ['600', '700', '800'] })
@@ -17,8 +18,8 @@ const marca = marcaJson as Marca
 const cssMarca = cssDeMarca(marca)
 
 export const metadata: Metadata = {
-  title: marca.titulo ?? "Vaquero Wings — Pide en línea",
-  description: 'Pide en línea las alitas, boneless y banderillas de Vaquero Wings en Zapopan: recoge, en mesa o a domicilio.',
+  title: marca.titulo ?? `${business.name} — Pide en línea`,
+  description: `${business.name} — ${business.tagline}. Pide en línea: recoge, en mesa o a domicilio.`,
   // El demo no debe indexarse ni competir con el sitio real
   ...(IS_DEMO ? { robots: { index: false, follow: false } } : {}),
 }

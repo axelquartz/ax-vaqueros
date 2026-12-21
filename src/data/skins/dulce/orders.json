@@ -1,0 +1,197 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "pickup",
+      "label": "Recoger en mostrador",
+      "price": 0,
+      "eta": "15–20 min"
+    },
+    {
+      "id": "table",
+      "label": "Mesa",
+      "price": 0,
+      "eta": "10–15 min"
+    },
+    {
+      "id": "delivery",
+      "label": "Domicilio",
+      "price": 45,
+      "eta": "35–50 min"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-D100",
+      "createdAt": "-7",
+      "updatedAt": "-7",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Es sorpresa: no tocar el timbre",
+        "address": "Calle Ejemplo 303, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "pastel-chocolate",
+          "name": "Pastel de chocolate",
+          "quantity": 1,
+          "unitPrice": 358,
+          "variants": {
+            "porcion": "Pastel entero (8 porciones)"
+          },
+          "subtotal": 358
+        },
+        {
+          "productId": "galletas-chispas",
+          "name": "Galletas de chispas (3)",
+          "quantity": 1,
+          "unitPrice": 75,
+          "variants": {},
+          "subtotal": 75
+        }
+      ],
+      "subtotal": 433,
+      "deliveryFee": 45,
+      "total": 478
+    },
+    {
+      "id": "ORD-D101",
+      "createdAt": "-11",
+      "updatedAt": "-11",
+      "status": "confirmed",
+      "deliveryMethod": "table",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "5"
+      },
+      "items": [
+        {
+          "productId": "churros",
+          "name": "Churros con azúcar y canela",
+          "quantity": 2,
+          "unitPrice": 60,
+          "variants": {},
+          "subtotal": 120
+        },
+        {
+          "productId": "malteada",
+          "name": "Malteada de vainilla",
+          "quantity": 1,
+          "unitPrice": 84,
+          "variants": {
+            "tam_bebida": "Grande"
+          },
+          "subtotal": 84
+        }
+      ],
+      "subtotal": 204,
+      "deliveryFee": 0,
+      "total": 204
+    },
+    {
+      "id": "ORD-D102",
+      "createdAt": "-16",
+      "updatedAt": "-16",
+      "status": "preparing",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "cheesecake-fresa",
+          "name": "Cheesecake de fresa",
+          "quantity": 1,
+          "unitPrice": 75,
+          "variants": {},
+          "subtotal": 75
+        },
+        {
+          "productId": "horchata",
+          "name": "Horchata",
+          "quantity": 1,
+          "unitPrice": 38,
+          "variants": {
+            "tam_bebida": "Chico"
+          },
+          "subtotal": 38
+        }
+      ],
+      "subtotal": 113,
+      "deliveryFee": 0,
+      "total": 113
+    },
+    {
+      "id": "ORD-D103",
+      "createdAt": "-50",
+      "updatedAt": "-50",
+      "status": "delivered",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "pay-limon",
+          "name": "Pay de limón",
+          "quantity": 1,
+          "unitPrice": 65,
+          "variants": {},
+          "subtotal": 65
+        },
+        {
+          "productId": "flan",
+          "name": "Flan napolitano",
+          "quantity": 1,
+          "unitPrice": 55,
+          "variants": {},
+          "subtotal": 55
+        }
+      ],
+      "subtotal": 120,
+      "deliveryFee": 0,
+      "total": 120
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}

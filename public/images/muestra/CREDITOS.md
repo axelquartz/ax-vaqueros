@@ -1,0 +1,8 @@
+# Fotos de muestra (demos)
+
+Imágenes **generadas con inteligencia artificial** (Gemini / "Nano Banana") por Axel Robles el 2026-12-21,
+solo como fotos de ejemplo de platillos para los demos de Boutique AX y el demo express de AxOps.
+No son fotos de ningún restaurante real ni se copiaron de Google, Unsplash o Pexels: no hay terceros
+con derechos sobre ellas. Se deben mostrar siempre con el aviso "Menú y fotos de muestra".
+
+Optimizadas a WebP, 720 px máximo. Nombre del archivo = platillo (ver `src/data/muestra.json`).

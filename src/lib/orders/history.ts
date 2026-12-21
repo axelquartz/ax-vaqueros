@@ -3,6 +3,7 @@ import hoursData from '@/data/hours.json'
 import { priceOrder, type OrderLineInput } from '@/lib/pricing'
 import type { Product, VariantGroup } from '@/types/menu'
 import type { Order } from '@/types/order'
+import { IS_DEMO } from '@/lib/demo'
 
 /**
  * Historial de ejemplo para el dashboard de desempeño (solo demo).
@@ -29,7 +30,7 @@ const EXTRAS = ['refresco', 'agua', 'punio-papas-francesa', 'punio-papas-gajo', 
 
 /** Peso de cada hora del día (más pedidos a la hora de la cena) */
 const HOUR_WEIGHT: Record<number, number> = {
-  12: 2, 13: 4, 14: 5, 15: 3, 16: 2, 17: 3, 18: 5, 19: 8, 20: 9, 21: 7, 22: 3,
+  10: 2, 11: 3, 12: 2, 13: 4, 14: 5, 15: 3, 16: 2, 17: 3, 18: 5, 19: 8, 20: 9, 21: 7, 22: 3,
 }
 
 const METHODS: [string, number][] = [['pickup', 40], ['table', 35], ['delivery', 25]]
@@ -72,7 +73,11 @@ function toMinutes(hhmm: string) {
 
 /** Pedidos de un día. `until` limita el día actual a lo que ya pasó. */
 function ordersForDay(day: Date, until: number, folioStart: number, scale: number): Order[] {
-  const schedule = hoursData.schedule.find(s => s.day === day.getDay())
+  // Demo: el negocio "abre" todos los días para que el dashboard tenga datos cada día;
+  // el sitio real usa su horario (solo se genera historial en días de servicio)
+  const schedule = IS_DEMO
+    ? { open: '10:00', close: '22:30' }
+    : hoursData.schedule.find(s => s.day === day.getDay())
   if (!schedule?.open || !schedule.close) return []
 
   const seed = day.getFullYear() * 10_000 + (day.getMonth() + 1) * 100 + day.getDate()
@@ -86,8 +91,16 @@ function ordersForDay(day: Date, until: number, folioStart: number, scale: numbe
     .map(([h, w]) => [Number(h), w] as [number, number])
     .filter(([h]) => h * 60 >= openMin - 59 && h * 60 < closeMin)
 
-  const mains = products.filter(p => WEIGHT[p.id]).map(p => [p, WEIGHT[p.id]] as [Product, number])
-  const extras = products.filter(p => EXTRAS.includes(p.id))
+  // Vaquero Wings usa sus pesos propios; otros menús (pieles del demo) reparten por igual,
+  // con las categorías de acompañamientos y bebidas como extras.
+  const hasWeights = products.some(p => WEIGHT[p.id])
+  const isSide = (p: Product) => ['extras', 'bebidas', 'lados'].includes(p.categoryId)
+  const mains = hasWeights
+    ? products.filter(p => WEIGHT[p.id]).map(p => [p, WEIGHT[p.id]] as [Product, number])
+    : products.filter(p => !isSide(p)).map(p => [p, p.featured ? 6 : 3] as [Product, number])
+  let extras = hasWeights ? products.filter(p => EXTRAS.includes(p.id)) : products.filter(isSide)
+  // Menús sin categoría de acompañamientos (p. ej. una cafetería): los 4 productos más baratos
+  if (extras.length === 0) extras = [...products].sort((a, b) => a.price - b.price).slice(0, 4)
 
   const orders: Order[] = []
   for (let i = 0; i < count; i++) {

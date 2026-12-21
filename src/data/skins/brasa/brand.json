@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "src": "/images/skins/brasa/logo.svg",
+    "alt": "Brasa Burger"
+  },
+  "color": "#E4572E",
+  "titulo": "Brasa Burger — Demo",
+  "kit": {
+    "cupon": {
+      "codigo": "PIDEDIRECTO",
+      "descuentoPct": 10
+    }
+  }
+}

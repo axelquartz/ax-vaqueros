@@ -1,0 +1,23 @@
+{
+  "name": "Café Grano",
+  "tagline": "Café de especialidad y panadería",
+  "description": "Café Grano es un negocio de ejemplo para mostrar cómo se vería una cafetería con pedidos en línea. Todo lo que ves (productos, precios y pedidos) es de demostración.",
+  "founded": "",
+  "address": "Calle Ejemplo 123, Colonia Centro, Zapopan, Jalisco (dirección de ejemplo)",
+  "phone": "+52 33 0000 0000",
+  "legalName": "Café Grano (negocio de ejemplo)",
+  "privacyPhone": "33 0000 0000",
+  "whatsapp": "523300000000",
+  "googleReviewUrl": "",
+  "coords": {
+    "lat": 20.7313,
+    "lng": -103.4079
+  },
+  "social": {},
+  "gallery": [
+    "/images/muestra/capuchino.webp",
+    "/images/muestra/croissant.webp",
+    "/images/muestra/frappe-caramelo.webp"
+  ],
+  "galleryIsSample": true
+}

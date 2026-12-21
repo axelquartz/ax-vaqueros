@@ -1,4 +1,5 @@
 import businessData from '@/data/business.json'
+import { DEMO_ADDRESSES, IS_DEMO } from '@/lib/demo'
 
 /**
  * Búsqueda de direcciones.
@@ -90,6 +91,12 @@ const unique = (list: AddressSuggestion[]) => list.filter((s, i) => list.findInd
 
 export async function searchAddress(query: string): Promise<AddressSuggestion[]> {
   if (query.trim().length < 3) return []
+  if (IS_DEMO) {
+    // Demo: sin servicios externos; direcciones de ejemplo que coinciden con lo escrito (o todas)
+    const q = query.trim().toLowerCase()
+    const hits = DEMO_ADDRESSES.filter(a => a.label.toLowerCase().includes(q))
+    return (hits.length ? hits : DEMO_ADDRESSES).slice(0, 5)
+  }
   try {
     const bbox = `${AREA.minLng},${AREA.minLat},${AREA.maxLng},${AREA.maxLat}`
     const exact = await mapbox('forward', {
@@ -107,6 +114,7 @@ export async function searchAddress(query: string): Promise<AddressSuggestion[]>
 
 /** Calle y colonia de un punto (para "usar mi ubicación" o al mover el pin) */
 export async function reverseGeocode(lat: number, lng: number): Promise<string | null> {
+  if (IS_DEMO) return 'Ubicación marcada en el mapa (demo)'
   try {
     const [exact] = await mapbox('reverse', { longitude: String(lng), latitude: String(lat), types: 'address', limit: '1' })
     if (exact) return exact.label

@@ -1,0 +1,11 @@
+{
+  "title": "¿Te falta algo?",
+  "subtitle": "Agrégalo antes de pagar",
+  "maxItems": 4,
+  "productIds": [
+    "papas",
+    "refresco",
+    "malteada",
+    "pastel-chocolate"
+  ]
+}

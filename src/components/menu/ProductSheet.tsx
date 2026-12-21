@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/Button'
 import { useCart } from '@/context/CartContext'
 import menuData from '@/data/menu.json'
+import { SampleTag } from './SampleTag'
 import type { Product, VariantGroup, VariantOption } from '@/types/menu'
 
 interface ProductSheetProps {
@@ -159,15 +160,18 @@ export function ProductSheet({ product: incoming, onClose }: ProductSheetProps) 
           {/* Producto */}
           <div className="flex gap-3 items-start pt-1">
             {product.image && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={product.image}
-                alt={product.name}
-                className={[
-                  'w-24 h-24 rounded-xl object-cover shrink-0',
-                  product.imagePosition === 'top' ? 'object-top' : 'object-center',
-                ].join(' ')}
-              />
+              <div className="relative shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className={[
+                    'w-24 h-24 rounded-xl object-cover',
+                    product.imagePosition === 'top' ? 'object-top' : 'object-center',
+                  ].join(' ')}
+                />
+                <SampleTag src={product.image} label="Muestra" className="left-1 bottom-1" />
+              </div>
             )}
             <div className="flex-1">
               <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">{product.name}</h2>

@@ -6,6 +6,7 @@ import { useOrders } from '@/hooks/useOrders'
 import { getOrderRepository } from '@/lib/orders/repository'
 import { isActive, statusLabel } from '@/lib/orders/status'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
+import { DEMO_RIDER, IS_DEMO } from '@/lib/demo'
 import type { Order } from '@/types/order'
 
 function directionsUrl(order: Order): string {
@@ -18,10 +19,10 @@ function directionsUrl(order: Order): string {
 export function RiderOrders() {
   const orders = useOrders()
   const mine = orders
-    .filter(o => o.deliveryMethod === 'delivery' && isActive(o.status))
+    .filter(o => o.deliveryMethod === 'delivery' && isActive(o.status) && (!IS_DEMO || o.riderId === DEMO_RIDER.userId))
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
 
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseConfigured() && !IS_DEMO) {
     return <p className="max-w-xl mx-auto px-4 py-10 text-warning text-sm">Esta vista necesita Supabase configurado.</p>
   }
 

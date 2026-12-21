@@ -1,0 +1,196 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🍰"
+    },
+    {
+      "id": "pasteles",
+      "label": "Pasteles y pays",
+      "emoji": "🍰"
+    },
+    {
+      "id": "galletas",
+      "label": "Galletas y más",
+      "emoji": "🍪"
+    },
+    {
+      "id": "bebidas",
+      "label": "Bebidas",
+      "emoji": "🥛"
+    }
+  ],
+  "variants": {
+    "porcion": {
+      "label": "Presentación",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "rebanada",
+          "label": "Rebanada",
+          "price": 0
+        },
+        {
+          "id": "entero",
+          "label": "Pastel entero (8 porciones)",
+          "price": 290
+        }
+      ]
+    },
+    "toppings": {
+      "label": "Extras",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "fresa",
+          "label": "Fresas frescas",
+          "price": 15
+        },
+        {
+          "id": "crema",
+          "label": "Crema batida",
+          "price": 10
+        },
+        {
+          "id": "caramelo",
+          "label": "Salsa de caramelo",
+          "price": 10
+        }
+      ]
+    },
+    "tam_bebida": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chico",
+          "label": "Chico",
+          "price": 0
+        },
+        {
+          "id": "grande",
+          "label": "Grande",
+          "price": 12
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "pastel-chocolate",
+      "categoryId": "pasteles",
+      "name": "Pastel de chocolate",
+      "description": "Bizcocho húmedo de chocolate con betún cremoso, por rebanada o entero.",
+      "price": 68,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "porcion",
+        "toppings"
+      ],
+      "image": "/images/muestra/pastel-chocolate.webp"
+    },
+    {
+      "id": "cheesecake-fresa",
+      "categoryId": "pasteles",
+      "name": "Cheesecake de fresa",
+      "description": "Base de galleta, queso crema y fresas.",
+      "price": 75,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "toppings"
+      ],
+      "image": "/images/muestra/cheesecake-fresa.webp"
+    },
+    {
+      "id": "pay-limon",
+      "categoryId": "pasteles",
+      "name": "Pay de limón",
+      "description": "Con merengue ligeramente tostado.",
+      "price": 65,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/pay-de-limon.webp"
+    },
+    {
+      "id": "flan",
+      "categoryId": "pasteles",
+      "name": "Flan napolitano",
+      "description": "Flan cremoso con caramelo.",
+      "price": 55,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/flan.webp"
+    },
+    {
+      "id": "galletas-chispas",
+      "categoryId": "galletas",
+      "name": "Galletas de chispas (3)",
+      "description": "Suaves por dentro, doradas por fuera.",
+      "price": 75,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/galletas-chispas.webp"
+    },
+    {
+      "id": "churros",
+      "categoryId": "galletas",
+      "name": "Churros con azúcar y canela",
+      "description": "Recién hechos, crujientes por fuera.",
+      "price": 60,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "toppings"
+      ],
+      "image": "/images/muestra/churros.webp"
+    },
+    {
+      "id": "malteada",
+      "categoryId": "bebidas",
+      "name": "Malteada de vainilla",
+      "description": "Con crema batida.",
+      "price": 72,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ],
+      "image": "/images/muestra/malteada-vainilla.webp"
+    },
+    {
+      "id": "horchata",
+      "categoryId": "bebidas",
+      "name": "Horchata",
+      "description": "Con canela, bien fría.",
+      "price": 38,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ],
+      "image": "/images/muestra/horchata.webp"
+    },
+    {
+      "id": "agua-jamaica",
+      "categoryId": "bebidas",
+      "name": "Agua de jamaica",
+      "description": "Agua fresca de jamaica con limón.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_bebida"
+      ],
+      "image": "/images/muestra/agua-jamaica.webp"
+    }
+  ]
+}

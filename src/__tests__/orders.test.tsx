@@ -210,7 +210,7 @@ describe('MerchantPanel', () => {
     act(() => { getOrderRepository().create(newOrder('ORD-7001')) })
     expect(within(card('ORD-7001')).getByText('Nuevo')).toBeInTheDocument()
     expect(within(card('ORD-7001')).getByText('Sin chile')).toBeInTheDocument()
-    expect(document.title).toBe("(2) Pedidos — Vaquero's")
+    expect(document.title).toBe('(2) Pedidos — Vaquero Wings')
   })
 
   it('pedidos con más de 15 min sin atender se marcan urgentes', () => {

@@ -1,0 +1,204 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "pickup",
+      "label": "Recoger en mostrador",
+      "price": 0,
+      "eta": "15–20 min"
+    },
+    {
+      "id": "table",
+      "label": "Mesa",
+      "price": 0,
+      "eta": "10–15 min"
+    },
+    {
+      "id": "delivery",
+      "label": "Domicilio",
+      "price": 45,
+      "eta": "35–50 min"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-B100",
+      "createdAt": "-5",
+      "updatedAt": "-5",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Sin cebolla en la hamburguesa",
+        "address": "Calle Ejemplo 101, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "doble-brasa",
+          "name": "Doble Brasa",
+          "quantity": 1,
+          "unitPrice": 185,
+          "variants": {
+            "termino": "Término medio",
+            "extras_burger": "Queso extra"
+          },
+          "subtotal": 185
+        },
+        {
+          "productId": "papas",
+          "name": "Papas fritas",
+          "quantity": 1,
+          "unitPrice": 50,
+          "variants": {},
+          "subtotal": 50
+        }
+      ],
+      "subtotal": 235,
+      "deliveryFee": 45,
+      "total": 280
+    },
+    {
+      "id": "ORD-B101",
+      "createdAt": "-12",
+      "updatedAt": "-12",
+      "status": "confirmed",
+      "deliveryMethod": "table",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "7"
+      },
+      "items": [
+        {
+          "productId": "clasica",
+          "name": "Clásica",
+          "quantity": 2,
+          "unitPrice": 120,
+          "variants": {
+            "termino": "Tres cuartos"
+          },
+          "subtotal": 240
+        },
+        {
+          "productId": "malteada",
+          "name": "Malteada",
+          "quantity": 1,
+          "unitPrice": 75,
+          "variants": {
+            "sabor_malteada": "Chocolate"
+          },
+          "subtotal": 75
+        }
+      ],
+      "subtotal": 315,
+      "deliveryFee": 0,
+      "total": 315
+    },
+    {
+      "id": "ORD-B102",
+      "createdAt": "-18",
+      "updatedAt": "-18",
+      "status": "preparing",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "alitas-bufalo",
+          "name": "Alitas búfalo 8 pzas",
+          "quantity": 1,
+          "unitPrice": 125,
+          "variants": {
+            "dip": "Ranch"
+          },
+          "subtotal": 125
+        },
+        {
+          "productId": "refresco",
+          "name": "Refresco de cola",
+          "quantity": 1,
+          "unitPrice": 35,
+          "variants": {
+            "tam_bebida": "Chico (355 ml)"
+          },
+          "subtotal": 35
+        }
+      ],
+      "subtotal": 160,
+      "deliveryFee": 0,
+      "total": 160
+    },
+    {
+      "id": "ORD-B103",
+      "createdAt": "-40",
+      "updatedAt": "-40",
+      "status": "delivered",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "boneless-bbq",
+          "name": "Boneless BBQ",
+          "quantity": 1,
+          "unitPrice": 115,
+          "variants": {
+            "dip": "BBQ"
+          },
+          "subtotal": 115
+        },
+        {
+          "productId": "pastel-chocolate",
+          "name": "Pastel de chocolate",
+          "quantity": 1,
+          "unitPrice": 65,
+          "variants": {},
+          "subtotal": 65
+        }
+      ],
+      "subtotal": 180,
+      "deliveryFee": 0,
+      "total": 180
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}
