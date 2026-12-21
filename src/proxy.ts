@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
+import { IS_DEMO } from '@/lib/demo'
 
 const LOGIN = '/admin/login'
 const RIDER_PAGE = '/repartidor'
@@ -17,6 +18,8 @@ const RIDER_PAGE = '/repartidor'
  * producción queda cerrado.
  */
 export async function proxy(request: NextRequest) {
+  // Demo: paneles abiertos (no hay datos reales que proteger; todo es local al navegador)
+  if (IS_DEMO) return NextResponse.next()
   const { pathname } = request.nextUrl
   if (pathname === LOGIN) return NextResponse.next()
 

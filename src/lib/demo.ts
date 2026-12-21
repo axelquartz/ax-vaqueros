@@ -3,25 +3,14 @@
  *
  * Se activa SOLO con NEXT_PUBLIC_DEMO_MODE=1 en el build del sitio demo; el
  * sitio real nunca define esa variable y conserva todas sus protecciones.
- * Candados que abre: horario (siempre abierto) y acceso con un clic a los
- * paneles (con cuentas de un proyecto Supabase aparte). Candado que cierra:
- * nunca cobra de verdad (solo tokens de prueba TEST-…).
+ *
+ * El demo es autocontenido y NO habla con ningún servicio de pago ni de datos:
+ * sin Mercado Pago (pago simulado), sin Supabase (los pedidos viven en el
+ * navegador de cada visitante, así nadie ve ni pisa los de otros), sin
+ * geocodificación externa (direcciones de ejemplo) y con GPS del repartidor
+ * simulado. Es imposible cobrar de verdad desde aquí.
  */
 export const IS_DEMO = process.env.NEXT_PUBLIC_DEMO_MODE === '1'
-
-/** Tarjeta de prueba de Mercado Pago (México) para el recorrido del cliente */
-export const DEMO_TEST_CARD = {
-  number: '5474 9254 3267 0366',
-  brand: 'Mastercard',
-  holder: 'APRO',
-  expiry: '11/30',
-  cvv: '123',
-}
-
-export const DEMO_ACCOUNTS = {
-  admin: { email: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL ?? '', password: process.env.NEXT_PUBLIC_DEMO_ADMIN_PASSWORD ?? '' },
-  rider: { email: process.env.NEXT_PUBLIC_DEMO_RIDER_EMAIL ?? '', password: process.env.NEXT_PUBLIC_DEMO_RIDER_PASSWORD ?? '' },
-}
 
 /**
  * ¿Se permite operar sin pasarela de pago / sin firma de webhook?
@@ -30,3 +19,15 @@ export const DEMO_ACCOUNTS = {
 export function allowsUnpaidMode(): boolean {
   return IS_DEMO || process.env.NODE_ENV !== 'production'
 }
+
+/** Único repartidor del demo (la asignación se hace desde el panel) */
+export const DEMO_RIDER = { userId: 'demo-rider', name: 'Repartidor demo' }
+
+/** Direcciones de ejemplo (Zapopan / Guadalajara) para el buscador del checkout */
+export const DEMO_ADDRESSES = [
+  { label: 'Av. Santa Margarita 81, Santa Margarita, Zapopan', lat: 20.7313, lng: -103.4079 },
+  { label: 'Av. Patria 1891, Jardines Universidad, Zapopan', lat: 20.712, lng: -103.41 },
+  { label: 'Av. Vallarta 3000, Arcos Vallarta, Guadalajara', lat: 20.674, lng: -103.389 },
+  { label: 'Av. Américas 1500, Country Club, Guadalajara', lat: 20.687, lng: -103.369 },
+  { label: 'Plaza Andares, Puerta de Hierro, Zapopan', lat: 20.71, lng: -103.413 },
+]

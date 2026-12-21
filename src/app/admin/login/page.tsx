@@ -1,9 +1,12 @@
 import { Logo } from '@/components/brand/Logo'
+import { redirect } from 'next/navigation'
 import { LoginForm } from './LoginForm'
+import { IS_DEMO } from '@/lib/demo'
 
 export const metadata = { title: "Entrar — Vaquero's", robots: { index: false } }
 
 export default function AdminLoginPage() {
+  if (IS_DEMO) redirect('/admin') // el demo no pide acceso
   return (
     <main className="min-h-screen flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm space-y-8 animate-fade-up">

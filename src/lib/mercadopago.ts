@@ -1,4 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
+import { IS_DEMO } from '@/lib/demo'
 
 /**
  * Mercado Pago del lado del servidor (API REST, sin SDK).
@@ -12,10 +13,8 @@ import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 const API = 'https://api.mercadopago.com/v1/payments'
 
 export function isMercadoPagoConfigured(): boolean {
-  const token = process.env.MERCADOPAGO_ACCESS_TOKEN
-  // Candado del demo: jamás se cobra con credenciales reales (APP_USR-…)
-  if (process.env.NEXT_PUBLIC_DEMO_MODE === '1' && !token?.startsWith('TEST-')) return false
-  return Boolean(token)
+  if (IS_DEMO) return false // el demo jamás habla con Mercado Pago
+  return Boolean(process.env.MERCADOPAGO_ACCESS_TOKEN)
 }
 
 /** Lo mínimo del pago que usa la app */
@@ -45,6 +44,8 @@ export class MercadoPagoError extends Error {
 }
 
 async function call<T>(url: string, init: RequestInit = {}): Promise<T> {
+  // Defensa en profundidad: en el demo ninguna ruta puede llegar a la API real
+  if (IS_DEMO) throw new MercadoPagoError('Mercado Pago está deshabilitado en el demo', 503)
   const res = await fetch(url, {
     ...init,
     headers: {

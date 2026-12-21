@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
+import { DEMO_RIDER, IS_DEMO } from '@/lib/demo'
 import { getBrowserSupabase } from '@/lib/supabase/browser'
 
 export interface Rider {
@@ -10,6 +11,8 @@ export interface Rider {
 }
 
 /** Repartidores del equipo (solo los administradores pueden listarlos) */
+const DEMO_RIDERS: Rider[] = [{ userId: DEMO_RIDER.userId, name: DEMO_RIDER.name }]
+
 export function useRiders(): Rider[] {
   const [riders, setRiders] = useState<Rider[]>([])
   useEffect(() => {
@@ -21,5 +24,5 @@ export function useRiders(): Rider[] {
       .order('name')
       .then(({ data }) => setRiders((data ?? []).map(r => ({ userId: r.user_id as string, name: r.name as string }))))
   }, [])
-  return riders
+  return IS_DEMO ? DEMO_RIDERS : riders
 }

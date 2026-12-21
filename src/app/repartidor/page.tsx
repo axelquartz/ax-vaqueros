@@ -1,5 +1,6 @@
 import { Logo } from '@/components/brand/Logo'
 import { LogoutButton } from '@/app/admin/LogoutButton'
+import { IS_DEMO } from '@/lib/demo'
 import { RiderOrders } from '@/components/rider/RiderOrders'
 
 export const metadata = { title: "Repartidor — Vaquero's", robots: { index: false } }
@@ -15,7 +16,7 @@ export default function RiderPage() {
             <span className="h-6 w-px bg-border" aria-hidden />
             <p className="text-foreground font-semibold text-sm">Mis entregas</p>
           </div>
-          <LogoutButton />
+          {!IS_DEMO && <LogoutButton />}
         </div>
       </header>
       <RiderOrders />

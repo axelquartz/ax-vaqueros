@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getBrowserSupabase } from '@/lib/supabase/browser'
+import { IS_DEMO } from '@/lib/demo'
+import { getOrderRepository } from '@/lib/orders/repository'
+import businessData from '@/data/business.json'
 
 /**
  * El repartidor comparte su ubicación GPS del celular mientras el pedido va en
@@ -39,7 +42,7 @@ function geoErrorMessage(err: GeolocationPositionError): string {
   return 'La ubicación tardó demasiado. Intenta de nuevo.'
 }
 
-export function useRiderSharing(orderId: string) {
+function useRealRiderSharing(orderId: string) {
   const [state, setState] = useState<RiderSharingState>({ status: 'off' })
   const watchId = useRef<number | null>(null)
   const wakeLock = useRef<WakeLockSentinel | null>(null)
@@ -113,4 +116,47 @@ export function useRiderSharing(orderId: string) {
   useEffect(() => stop, [stop])
 
   return { state, start, stop, sharing: state.status === 'on' || state.status === 'starting' }
+}
+
+/** Demo: el repartidor "recorre" la ruta del local al cliente, sin GPS ni red */
+const SIM_STEPS = 12
+const SIM_INTERVAL_MS = 2_500
+
+function useSimulatedRiderSharing(orderId: string) {
+  const [state, setState] = useState<RiderSharingState>({ status: 'off' })
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const stop = useCallback(() => {
+    if (timer.current) clearInterval(timer.current)
+    timer.current = null
+    setState({ status: 'off' })
+  }, [])
+
+  const start = useCallback(async () => {
+    const repo = getOrderRepository()
+    const order = repo.get(orderId)
+    const from = businessData.coords
+    // Destino: el punto del cliente; si no hay, un punto cercano al local
+    const to = { lat: order?.customer.lat ?? from.lat + 0.018, lng: order?.customer.lng ?? from.lng - 0.014 }
+    let step = 0
+    const tick = () => {
+      step = Math.min(step + 1, SIM_STEPS)
+      const t = step / SIM_STEPS
+      repo.updateRider?.(orderId, { lat: from.lat + (to.lat - from.lat) * t, lng: from.lng + (to.lng - from.lng) * t })
+      setState({ status: 'on', sentAt: Date.now(), accuracy: 8 })
+      if (step >= SIM_STEPS && timer.current) { clearInterval(timer.current); timer.current = null }
+    }
+    tick()
+    timer.current = setInterval(tick, SIM_INTERVAL_MS)
+  }, [orderId])
+
+  useEffect(() => () => { if (timer.current) clearInterval(timer.current) }, [])
+  return { state, start, stop, sharing: state.status === 'on' }
+}
+
+export function useRiderSharing(orderId: string) {
+  // Ambos hooks se llaman siempre (regla de hooks); solo uno se usa según el modo
+  const real = useRealRiderSharing(orderId)
+  const simulated = useSimulatedRiderSharing(orderId)
+  return IS_DEMO ? simulated : real
 }

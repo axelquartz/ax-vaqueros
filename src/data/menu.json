@@ -330,8 +330,7 @@
       "price": 30,
       "available": true,
       "featured": false,
-      "variantGroups": ["drink_size"],
-      "image": "https://placehold.co/120x120/1a1a1a/c9a96e?text=Refresco"
+      "variantGroups": ["drink_size"]
     },
     {
       "id": "agua",
@@ -341,8 +340,7 @@
       "price": 15,
       "available": true,
       "featured": false,
-      "variantGroups": [],
-      "image": "https://placehold.co/120x120/1a1a1a/c9a96e?text=Agua"
+      "variantGroups": []
     }
   ]
 }

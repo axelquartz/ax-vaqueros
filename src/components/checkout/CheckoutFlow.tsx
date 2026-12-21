@@ -10,6 +10,7 @@ import ordersData from '@/data/orders.json'
 import { rememberOrderToken, saveOrder } from '@/lib/orderHistory'
 import { ORDER_TOKEN_HEADER, type CustomerOrderResponse } from '@/lib/orders/customerApi'
 import { getOrderRepository } from '@/lib/orders/repository'
+import { IS_DEMO } from '@/lib/demo'
 import { isStoreOpen, getStoreStatusText } from '@/lib/storeHours'
 import dynamic from 'next/dynamic'
 import { AddressAutocomplete } from '@/components/checkout/AddressAutocomplete'
@@ -383,9 +384,11 @@ function DemoPaymentForm({ total, discount, promoName, deliveryFee, onBack, onPa
 
       {/* Aviso modo demo */}
       <div className="bg-warning/10 border border-warning/30 rounded-xl px-4 py-3">
-        <p className="text-warning text-xs font-medium">Modo demo activo</p>
+        <p className="text-warning text-xs font-medium">Pago simulado</p>
         <p className="text-muted text-sm mt-1.5">
-          Configura las credenciales de Mercado Pago para habilitar pagos reales.
+          {IS_DEMO
+            ? 'Esto es una demostración: no se pide ninguna tarjeta ni se cobra nada.'
+            : 'Configura las credenciales de Mercado Pago para habilitar pagos reales.'}
         </p>
       </div>
 

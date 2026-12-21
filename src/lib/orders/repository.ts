@@ -19,6 +19,8 @@ export interface OrderRepository {
   updateStatus(id: string, status: OrderStatusId): Order
   /** Asigna (o quita con null) el repartidor; solo con Supabase */
   assignRider?(id: string, riderId: string | null): Promise<boolean>
+  /** Posición del repartidor (demo: simulada); null la borra */
+  updateRider?(id: string, rider: { lat: number; lng: number } | null): void
   /** Notifica cambios, incluidos los hechos en otras pestañas. Devuelve unsubscribe. */
   subscribe(listener: () => void): () => void
 }
@@ -112,6 +114,18 @@ export function createLocalOrderRepository(
       const updated = { ...current, status, updatedAt: new Date().toISOString() }
       save(live().map(o => (o.id === id ? updated : o)))
       return updated
+    },
+    async assignRider(id, riderId) {
+      const current = list().find(o => o.id === id)
+      if (!current) return false
+      save(live().map(o => (o.id === id ? { ...o, riderId: riderId ?? undefined, updatedAt: new Date().toISOString() } : o)))
+      return true
+    },
+    updateRider(id, rider) {
+      const current = list().find(o => o.id === id)
+      if (!current) return
+      const next = rider ? { ...current, rider: { ...rider, at: new Date().toISOString() } } : { ...current, rider: undefined }
+      save(live().map(o => (o.id === id ? next : o)))
     },
     subscribe(listener) {
       listeners.add(listener)
