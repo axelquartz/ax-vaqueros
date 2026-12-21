@@ -12,6 +12,10 @@ export interface Marca {
   /** Título de la pestaña; null = el del sitio original. */
   titulo: string | null
   kit: { cupon: { codigo: string; descuentoPct: number } }
+  /** Sin logo propio: el nombre del restaurante se muestra como texto en lugar del logo de Vaquero's. */
+  logoTexto?: boolean
+  /** Ícono de la app y la pestaña generado por la tienda (/icon.svg) en lugar de los PNG de Vaquero's. */
+  iconoSvg?: boolean
 }
 
 /** Fondo más claro de la paleta oscura (--bg-elevated): el color de marca debe leerse también ahí. */

@@ -1,3 +1,4 @@
+import { NOMBRE } from '@/lib/negocio'
 /* eslint-disable @next/next/no-img-element */
 import marcaJson from '@/data/brand.json'
 import business from '@/data/business.json'
@@ -28,13 +29,20 @@ export function Logo({ variant = 'long', className = '' }: LogoProps) {
       />
     )
   }
+  if (marca.logoTexto) {
+    return (
+      <span className={`inline-flex items-center font-display font-bold uppercase leading-none tracking-wide text-brand select-none ${className}`} aria-label={NOMBRE}>
+        {variant === 'small' ? NOMBRE.trim().charAt(0) : NOMBRE}
+      </span>
+    )
+  }
   const { src, width, height } = SOURCES[variant]
   return (
     <img
       src={src}
       width={width}
       height={height}
-      alt="Vaquero's"
+      alt={NOMBRE}
       className={`w-auto select-none ${className}`}
       draggable={false}
     />

@@ -1,7 +1,8 @@
+import { NOMBRE } from '@/lib/negocio'
 import { DeliveryZonesEditor } from '@/components/merchant/DeliveryZonesEditor'
 import { AdminHeader } from '../AdminHeader'
 
-export const metadata = { title: "Envío — Vaquero's", robots: { index: false } }
+export const metadata = { title: `Envío — ${NOMBRE}`, robots: { index: false } }
 
 export default function AdminDeliveryPage() {
   return (

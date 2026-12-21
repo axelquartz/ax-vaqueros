@@ -6,13 +6,13 @@ import { Logo } from '@/components/brand/Logo'
 describe('Logo', () => {
   it('variante long por default', () => {
     render(<Logo />)
-    const img = screen.getByAltText("Vaquero's")
+    const img = screen.getByAltText('Vaquero Wings')
     expect(img).toHaveAttribute('src', '/images/brand/logo-long.png')
   })
 
   it('variante small', () => {
     render(<Logo variant="small" className="h-7" />)
-    const img = screen.getByAltText("Vaquero's")
+    const img = screen.getByAltText('Vaquero Wings')
     expect(img).toHaveAttribute('src', '/images/brand/logo-small.png')
     expect(img).toHaveClass('h-7')
   })

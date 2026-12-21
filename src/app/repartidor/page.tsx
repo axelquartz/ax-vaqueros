@@ -1,8 +1,9 @@
+import { NOMBRE } from '@/lib/negocio'
 import { Logo } from '@/components/brand/Logo'
 import { LogoutButton } from '@/app/admin/LogoutButton'
 import { RiderOrders } from '@/components/rider/RiderOrders'
 
-export const metadata = { title: "Repartidor — Vaquero's", robots: { index: false } }
+export const metadata = { title: `Repartidor — ${NOMBRE}`, robots: { index: false } }
 
 export default function RiderPage() {
   // El acceso (rol repartidor o admin) se valida en src/proxy.ts

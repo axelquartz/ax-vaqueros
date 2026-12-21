@@ -1,7 +1,8 @@
+import { NOMBRE } from '@/lib/negocio'
 import { Logo } from '@/components/brand/Logo'
 import { LoginForm } from './LoginForm'
 
-export const metadata = { title: "Entrar — Vaquero's", robots: { index: false } }
+export const metadata = { title: `Entrar — ${NOMBRE}`, robots: { index: false } }
 
 export default function AdminLoginPage() {
   return (
