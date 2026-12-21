@@ -30,7 +30,7 @@ export function QrCard() {
     const dataUrl = await QRCode.toDataURL(target, { width: 1200, margin: 2, errorCorrectionLevel: 'M' })
     const a = document.createElement('a')
     a.href = dataUrl
-    a.download = 'qr-vaqueros.png'
+    a.download = 'qr-tienda.png'
     a.click()
   }
 

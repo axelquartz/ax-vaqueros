@@ -1,3 +1,4 @@
+import { NOMBRE } from '@/lib/negocio'
 import { OrderStatus } from '@/components/order/OrderStatus'
 import ordersData from '@/data/orders.json'
 import type { Order } from '@/types/order'
@@ -5,7 +6,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader'
 import { connection } from 'next/server'
 
 export const instant = false
-export const metadata = { title: "Estado del pedido — Vaquero's" }
+export const metadata = { title: `Estado del pedido — ${NOMBRE}` }
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -19,7 +20,7 @@ export default async function OrderPage({ params, searchParams }: PageProps) {
   const { pagado } = await searchParams
 
   // Busca en mock data; si no existe (pedido recién creado), genera uno de muestra
-  const order: Order = (ordersData.orders.find(o => o.id === id) as Order | undefined) ?? {
+  const order: Order = ((ordersData.orders as Order[]).find(o => o.id === id)) ?? {
     id,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),

@@ -1,4 +1,5 @@
 'use client'
+import { NOMBRE } from '@/lib/negocio'
 
 import type { ReactNode } from 'react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
@@ -99,7 +100,7 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
 
   // Pestaña del navegador: "(2) Pedidos" cuando hay nuevos sin confirmar
   useEffect(() => {
-    document.title = `${pendingCount > 0 ? `(${pendingCount}) ` : ''}Pedidos — Vaquero's`
+    document.title = `${pendingCount > 0 ? `(${pendingCount}) ` : ''}Pedidos — ${NOMBRE}`
   }, [pendingCount])
 
   // ── Acciones

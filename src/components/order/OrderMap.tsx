@@ -1,4 +1,5 @@
 'use client'
+import { NOMBRE, LOGO_CHICO } from '@/lib/negocio'
 
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
@@ -19,7 +20,7 @@ const restaurantIcon = () => L.divIcon({
   className: '',
   html: `<div style="display:flex;flex-direction:column;align-items:center;gap:2px">
     <div style="background:#14100D;border:1px solid #C49B6C;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.6);line-height:0">
-      <img src="/images/brand/logo-small.png" alt="Vaquero's" style="height:18px;width:auto;display:block" />
+      <img src="${LOGO_CHICO}" alt="${NOMBRE.replace(/"/g, '&quot;')}" style="height:18px;width:auto;display:block" />
     </div>
     <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #C49B6C"></div>
   </div>`,
@@ -86,7 +87,7 @@ export function OrderMap({ destination, rider, onTheWay, simulate = false }: Ord
     if (!el.current) return
     const { target } = latest.current
     const m = createDarkMap(el.current, [RESTAURANT.lat, RESTAURANT.lng], 14)
-    L.marker([RESTAURANT.lat, RESTAURANT.lng], { icon: restaurantIcon() }).bindPopup("Vaquero's").addTo(m)
+    L.marker([RESTAURANT.lat, RESTAURANT.lng], { icon: restaurantIcon() }).bindPopup(NOMBRE).addTo(m)
     if (target) {
       L.marker([target.lat, target.lng], { icon: customerIcon() }).bindPopup('Tu dirección').addTo(m)
       m.fitBounds(L.latLngBounds([[RESTAURANT.lat, RESTAURANT.lng], [target.lat, target.lng]]), { padding: [40, 40], maxZoom: 15 })

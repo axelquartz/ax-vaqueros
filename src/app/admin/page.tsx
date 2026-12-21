@@ -1,3 +1,4 @@
+import { NOMBRE } from '@/lib/negocio'
 import { MerchantPanel } from '@/components/merchant/MerchantPanel'
 import { PerformanceDashboard } from '@/components/merchant/PerformanceDashboard'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
@@ -7,7 +8,7 @@ import { RefundsPanel } from '@/components/merchant/RefundsPanel'
 import { PushToggle } from '@/components/PushToggle'
 import { AdminHeader } from './AdminHeader'
 
-export const metadata = { title: "Admin — Vaquero's", robots: { index: false } }
+export const metadata = { title: `Admin — ${NOMBRE}`, robots: { index: false } }
 
 export default function AdminPage() {
   // El acceso se valida en src/proxy.ts antes de llegar aquí

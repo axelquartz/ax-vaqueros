@@ -1,6 +1,7 @@
+import { NOMBRE } from '@/lib/negocio'
 import Link from 'next/link'
 
-export const metadata = { title: 'Página no encontrada — Vaquero Wings', robots: { index: false } }
+export const metadata = { title: `Página no encontrada — ${NOMBRE}`, robots: { index: false } }
 
 export default function NotFound() {
   return (
