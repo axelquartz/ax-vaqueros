@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import businessData from '@/data/business.json'
+import { useNegocio } from '@/lib/demoCliente'
 import hoursData from '@/data/hours.json'
 import { ALWAYS_OPEN } from '@/lib/storeHours'
 import { SiteHeader } from '@/components/layout/SiteHeader'
@@ -38,15 +38,15 @@ interface GalleryPhoto {
 }
 
 /** Fotos del local: usa galleryPhotos (con tamaños y alt) y si no hay, la lista simple de gallery. */
-function galleryPhotos(): GalleryPhoto[] {
-  const data = businessData as { name: string; gallery: string[]; galleryPhotos?: GalleryPhoto[] }
+function galleryPhotos(data: { name: string; gallery: string[]; galleryPhotos?: GalleryPhoto[] }): GalleryPhoto[] {
   if (data.galleryPhotos?.length) return data.galleryPhotos
   return data.gallery.map((src, i) => ({ src, alt: `${data.name} ${i + 1}` }))
 }
 
 export default function NosotrosPage() {
+  const businessData = useNegocio()
   const { coords } = businessData
-  const photos = galleryPhotos()
+  const photos = galleryPhotos(businessData)
   const heroPhotos = photos.slice(0, 2)
   const morePhotos = photos.slice(2)
 
@@ -58,7 +58,7 @@ export default function NosotrosPage() {
       <div className="max-w-[90vw] mx-auto w-full px-0 pb-16 space-y-8 mt-6">
 
         {/* Hero: fotos del local (la fachada primero) */}
-        <div className="relative max-w-3xl mx-auto w-full">
+        <div className={['relative max-w-3xl mx-auto w-full', heroPhotos.length ? '' : 'min-h-[8rem] rounded-2xl border border-border bg-surface'].join(' ')}>
           <div className={['grid gap-2', heroPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'].join(' ')}>
             {heroPhotos.map((photo, i) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -86,12 +86,14 @@ export default function NosotrosPage() {
           </div>
         </div>
 
-        {/* Descripción */}
+        {/* Descripción (en el demo, solo si hay historia verificable) */}
+        {businessData.description && (
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>
           <p className="text-secondary text-sm leading-relaxed">{businessData.description}</p>
           {businessData.founded && <p className="text-muted text-xs">Fundado en {businessData.founded}</p>}
         </div>
+        )}
 
         {/* Galería */}
         {morePhotos.length > 0 && (
@@ -119,30 +121,36 @@ export default function NosotrosPage() {
 
         {/* Contacto + Horario */}
         <div className="grid sm:grid-cols-2 gap-4 px-1">
+          {(businessData.address || businessData.phone || businessData.whatsapp) && (
           <div className="bg-surface border border-border rounded-2xl px-4 py-4 space-y-3">
             <h3 className="text-foreground font-semibold text-sm">Contacto</h3>
             <div className="space-y-2 text-xs">
-              <p className="text-secondary">{businessData.address}</p>
-              <a
+              {businessData.address && <p className="text-secondary">{businessData.address}</p>}
+              {businessData.phone && <a
                 href={`tel:${businessData.phone}`}
                 className="flex items-center gap-2 text-secondary hover:text-foreground transition-colors"
               >
                 <span>📞</span> {businessData.phone}
-              </a>
-              <a
+              </a>}
+              {businessData.whatsapp && <a
                 href={`https://wa.me/${businessData.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-brand hover:opacity-80 transition-opacity font-medium"
               >
                 <span>💬</span> WhatsApp
-              </a>
+              </a>}
             </div>
           </div>
+          )}
 
           <div className="bg-surface border border-border rounded-2xl px-4 py-4 space-y-3">
             <h3 className="text-foreground font-semibold text-sm">Horario</h3>
-            {ALWAYS_OPEN ? (
+            {businessData.demo ? (
+              businessData.horarioTexto
+                ? <p className="text-xs text-foreground">{businessData.horarioTexto}</p>
+                : <p className="text-xs text-muted">Horario no disponible</p>
+            ) : ALWAYS_OPEN ? (
               <p className="text-xs text-foreground">Abierto 24 horas</p>
             ) : (
             <div className="space-y-1.5">
@@ -160,7 +168,8 @@ export default function NosotrosPage() {
           </div>
         </div>
 
-        {/* Mapa */}
+        {/* Mapa (el demo no muestra el mapa de Vaquero's) */}
+        {!businessData.demo && (
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">¿Dónde estamos?</h2>
           <p className="text-secondary text-xs">{businessData.address}</p>
@@ -176,8 +185,10 @@ export default function NosotrosPage() {
             Abrir en Google Maps →
           </a>
         </div>
+        )}
 
         {/* Redes sociales */}
+        {Object.keys(businessData.social).length > 0 && (
         <div className="space-y-4 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Síguenos</h2>
           <div className="flex gap-3">
@@ -195,6 +206,7 @@ export default function NosotrosPage() {
             ))}
           </div>
         </div>
+        )}
 
         <p className="px-1 text-xs text-muted">
           <a href="/privacidad" className="hover:text-foreground underline underline-offset-2">Aviso de privacidad</a>

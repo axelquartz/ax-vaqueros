@@ -1,7 +1,10 @@
+'use client'
+
 /* eslint-disable @next/next/no-img-element */
 import marcaJson from '@/data/brand.json'
 import business from '@/data/business.json'
 import type { Marca } from '@/lib/brand'
+import { useDemo } from '@/lib/demoCliente'
 
 type LogoProps = {
   /** long: cuerno + "VAQUERO'S" · small: solo el cuerno */
@@ -18,6 +21,11 @@ const marca = marcaJson as Marca
 
 /** Logo del sitio. Con la capa de marca (src/data/brand.json) muestra el logo del restaurante en ambas variantes. */
 export function Logo({ variant = 'long', className = '' }: LogoProps) {
+  const demo = useDemo()
+  // Sitio de demos con un demo abierto: el logo del prospecto (se sirve desde /api/demo/logo)
+  if (demo) {
+    return <img src="/api/demo/logo" alt={demo.nombre} className={`w-auto select-none object-contain ${className}`} draggable={false} />
+  }
   if (marca.logo) {
     return (
       <img

@@ -1,9 +1,14 @@
+'use client'
+
+import { useDemo } from '@/lib/demoCliente'
 import bannerData from '@/data/topBanner.json'
 
 const wrapper = 'max-w-[90vw] mx-auto w-full mt-3 mb-1 rounded-2xl overflow-hidden'
 
 export function TopBanner() {
-  if (!bannerData.active || !bannerData.image) return null
+  const demo = useDemo()
+  // El banner trae el logo y la foto de Vaquero's: en el demo de un prospecto no se muestra
+  if (demo || !bannerData.active || !bannerData.image) return null
 
   const img = (
     <img

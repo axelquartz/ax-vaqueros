@@ -1,9 +1,11 @@
+import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { Big_Shoulders, Instrument_Sans } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/context/CartContext'
 import { HostBadgeInset } from '@/components/layout/HostBadgeInset'
 import { DemoBanner } from '@/components/layout/DemoBanner'
+import { DemoShell } from '@/components/layout/DemoShell'
 import { IS_DEMO } from '@/lib/demo'
 import marcaJson from '@/data/brand.json'
 import { cssDeMarca, type Marca } from '@/lib/brand'
@@ -36,7 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HostBadgeInset />
         <DemoBanner />
         <CartProvider>
-          {children}
+          {/* Solo en el sitio de demos: la marca del prospecto (cookie de la visita) se aplica a todo el sitio. El sitio real no pasa por aquí. */}
+          {IS_DEMO ? <Suspense fallback={null}><DemoShell>{children}</DemoShell></Suspense> : children}
         </CartProvider>
       </body>
     </html>

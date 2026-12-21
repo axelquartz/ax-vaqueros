@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import business from '@/data/business.json'
+import { useNegocio } from '@/lib/demoCliente'
 import { Button } from '@/components/ui/Button'
 import { findOrderToken } from '@/lib/orderHistory'
 import { ORDER_TOKEN_HEADER } from '@/lib/orders/customerApi'
@@ -11,6 +11,7 @@ const noop = () => () => {}
 
 /** Calificación 1–5 al entregarse el pedido. 4–5 invita a Google; menos pide un comentario privado */
 export function ReviewCard({ folio }: { folio: string }) {
+  const business = useNegocio()
   const token = useSyncExternalStore(noop, () => findOrderToken(folio), () => undefined)
   const [loaded, setLoaded] = useState(false)
   const [rating, setRating] = useState(0)

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import QRCode from 'qrcode'
-import business from '@/data/business.json'
+import { useNegocio } from '@/lib/demoCliente'
 import marcaJson from '@/data/brand.json'
 import { Logo } from '@/components/brand/Logo'
 import { codigoCuponValido, type Marca } from '@/lib/brand'
@@ -20,6 +20,7 @@ type EstadoCupon = 'revisando' | 'existe' | 'falta' | 'creando' | 'error' | 'sin
  * copia o comparte cuando quiere.
  */
 export function KitLanzamiento() {
+  const business = useNegocio()
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => '')
   const url = origin ? `${origin}/?ref=kit` : ''
   const corta = origin.replace(/^https?:\/\//, '')

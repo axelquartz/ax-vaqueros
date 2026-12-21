@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import businessData from '@/data/business.json'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { IS_DEMO } from '@/lib/demo'
 
 export const metadata = { title: "Aviso de privacidad — Vaquero's" }
 
@@ -79,6 +80,18 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 ]
 
 export default function PrivacidadPage() {
+  // El demo de un prospecto no es una tienda real: no recoge datos y no debe mostrar los datos legales de Vaquero's.
+  if (IS_DEMO) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <SiteHeader />
+        <main className="max-w-2xl mx-auto w-full px-4 py-8 space-y-3">
+          <h1 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Aviso de privacidad</h1>
+          <p className="text-secondary text-sm leading-relaxed">Esto es una demostración con datos de ejemplo. No se cobra nada y los pedidos se guardan solo en tu navegador. El aviso de privacidad real se redacta con los datos del negocio cuando la tienda se pone en marcha.</p>
+        </main>
+      </div>
+    )
+  }
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SiteHeader />

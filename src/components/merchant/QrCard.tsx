@@ -2,12 +2,13 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import QRCode from 'qrcode'
-import business from '@/data/business.json'
+import { useNegocio } from '@/lib/demoCliente'
 
 const field = 'min-h-11 w-full rounded-lg border border-border bg-elevated px-3 text-foreground text-sm'
 
 /** Cartel con el QR general del sitio: se descarga o se imprime para el local, flyers y redes */
 export function QrCard() {
+  const business = useNegocio()
   // Por defecto, el dominio desde el que se abre el panel (producción en producción)
   const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => '')
   const [custom, setCustom] = useState<string | null>(null)
