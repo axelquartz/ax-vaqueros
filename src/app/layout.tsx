@@ -37,10 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* pb: el final de la página nunca queda bajo la insignia del hosting */}
       <body className="min-h-full flex flex-col bg-background text-foreground pb-[var(--host-badge-inset,0px)]">
         <HostBadgeInset />
-        <DemoBanner />
         <CartProvider>
           {/* Solo en el sitio de demos: la marca del prospecto (cookie de la visita) se aplica a todo el sitio. El sitio real no pasa por aquí. */}
-          {IS_DEMO ? <Suspense fallback={null}><DemoShell>{children}</DemoShell></Suspense> : children}
+          {IS_DEMO ? <Suspense fallback={<DemoBanner giros={false} />}><DemoShell>{children}</DemoShell></Suspense> : children}
         </CartProvider>
       </body>
     </html>

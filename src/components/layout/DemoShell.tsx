@@ -1,21 +1,26 @@
 import type { ReactNode } from 'react'
 import { cookies } from 'next/headers'
+import { connection } from 'next/server'
 import { cssDeMarca } from '@/lib/brand'
 import { DemoProvider } from '@/lib/demoCliente'
 import { COOKIE_DEMO, claveValida, leerPaquete } from '@/lib/demoPaquete'
+import { DemoBanner } from '@/components/layout/DemoBanner'
 
 /**
  * Solo en el sitio de demos (se usa únicamente con IS_DEMO): si el visitante abrió /d/<clave>, aplica la marca de ese prospecto
- * (color, logo, nombre, historia, datos y fotos) a todo el sitio. Sin clave válida se ve el demo original de Vaquero's.
+ * (color, logo, nombre, historia, datos y fotos) a todo el sitio, en cualquiera de los giros. Sin clave válida se ve el demo
+ * genérico del giro. También pinta la cinta del demo: con un demo de prospecto abierto no lleva el selector de giro.
  * Debe renderizarse dentro de <Suspense>: lee la cookie de la visita.
  */
 export async function DemoShell({ children }: { children: ReactNode }) {
   const clave = (await cookies()).get(COOKIE_DEMO)?.value
+  await connection() // a partir de aquí todo es de la visita (leer la hora, consultar la base)
   const lectura = claveValida(clave) ? await leerPaquete(clave) : null
-  if (!lectura || lectura.estado !== 'ok') return <>{children}</>
+  if (!lectura || lectura.estado !== 'ok') return <><DemoBanner />{children}</>
   const css = cssDeMarca({ color: lectura.paquete.color })
   return (
     <>
+      <DemoBanner giros={false} />
       {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
       <DemoProvider paquete={lectura.paquete}>{children}</DemoProvider>
     </>

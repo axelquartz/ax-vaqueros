@@ -8,10 +8,15 @@
  * El formato (v: 1) es un contrato con AxOps (lib/demoPublicar.ts). Todo lo que llega se valida y se recorta: lo que no cumple se descarta.
  */
 import { hexValido } from '@/lib/brand'
+import { GIROS } from '@/lib/giros'
+
+export type GiroDemo = (typeof GIROS)[number]['id']
 
 export interface PaqueteDemo {
   v: 1
   nombre: string
+  /** Giro en el que abre el demo del prospecto (las demás partes del paquete no cambian). Sin él: el de alitas de la raíz. */
+  giro: GiroDemo
   /** #RRGGBB */
   color: string
   /** data URL de una imagen PNG/JPEG/WebP */
@@ -22,6 +27,10 @@ export interface PaqueteDemo {
 }
 
 export const COOKIE_DEMO = 'ax_demo'
+
+/** Ruta del demo de cada giro (la del giro de alitas es la raíz). */
+export const rutaDeGiro = (giro: GiroDemo): string => GIROS.find(g => g.id === giro)?.ruta ?? '/'
+const giroValido = (v: unknown): GiroDemo => GIROS.find(g => g.id === v)?.id ?? 'vaquero'
 const MAX_LOGO_BYTES = 400_000
 const MAX_FOTOS = 6
 
@@ -52,6 +61,7 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     .slice(0, MAX_FOTOS)
   return {
     v: 1,
+    giro: giroValido(r.giro),
     nombre,
     color,
     logo,
@@ -74,12 +84,39 @@ function conexion(): { url: string; llave: string } | null {
 }
 const cabeceras = (llave: string) => ({ apikey: llave, Authorization: `Bearer ${llave}`, 'Content-Type': 'application/json' })
 
-/** Lee un demo vigente (activo y no vencido). */
-export async function leerPaquete(clave: string, ahora: Date = new Date()): Promise<LecturaDemo> {
+/**
+ * Sitio de producción de los demos. Los giros (/g/<giro>) son otros despliegues del mismo sitio y NO reciben la llave secreta
+ * (solo existe en producción): leen el paquete preguntándole a la raíz, que sí la tiene (ruta /api/demo/paquete/<clave>).
+ */
+const ORIGEN_DEMOS = () => (process.env.DEMOS_ORIGEN ?? 'https://ax-demos-axrobles.netlify.app').trim().replace(/\/$/, '')
+
+async function leerPorOrigen(clave: string): Promise<LecturaDemo> {
+  try {
+    const origen = ORIGEN_DEMOS()
+    if (!/^(https:\/\/[^\s/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(origen)) return { estado: 'error' } // https; http solo en tu propia máquina (pruebas locales)
+    const res = await fetch(`${origen}/api/demo/paquete/${clave}`, { cache: 'no-store' })
+    if (res.status === 404) return { estado: 'no_existe' }
+    if (!res.ok) return { estado: 'error' }
+    const paquete = sanearPaquete(((await res.json()) as { paquete?: unknown })?.paquete)
+    return paquete ? { estado: 'ok', paquete, abiertoVeces: 0 } : { estado: 'no_existe' }
+  } catch {
+    return { estado: 'error' }
+  }
+}
+
+/** Lee un demo vigente (activo y no vencido). Sin la llave secreta (despliegues de giro) lo pide a la raíz del sitio de demos. */
+export async function leerPaquete(clave: string, ahora?: Date): Promise<LecturaDemo> {
   const c = conexion()
+  if (!claveValida(clave)) return { estado: c ? 'no_existe' : 'error' }
+  if (!c) return leerPorOrigen(clave)
+  return leerPaqueteLocal(clave, c, ahora)
+}
+
+/** Lee directo de la base de AxOps (solo donde está la llave secreta). */
+export async function leerPaqueteLocal(clave: string, c = conexion(), ahora?: Date): Promise<LecturaDemo> {
   if (!c || !claveValida(clave)) return { estado: c ? 'no_existe' : 'error' }
   try {
-    const q = `clave=eq.${clave}&activo=eq.true&expira=gt.${encodeURIComponent(ahora.toISOString())}&select=paquete,abierto_veces&limit=1`
+    const q = `clave=eq.${clave}&activo=eq.true&expira=gt.${encodeURIComponent((ahora ?? new Date()).toISOString())}&select=paquete,abierto_veces&limit=1`
     const res = await fetch(`${c.url}/rest/v1/demos_publicados?${q}`, { headers: cabeceras(c.llave), cache: 'no-store' })
     if (!res.ok) return { estado: 'error' }
     const filas = (await res.json()) as { paquete: unknown; abierto_veces?: number }[]

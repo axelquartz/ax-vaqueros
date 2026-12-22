@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { IS_DEMO } from '@/lib/demo'
-import { COOKIE_DEMO, claveValida, leerPaquete, registrarApertura } from '@/lib/demoPaquete'
+import { COOKIE_DEMO, claveValida, leerPaquete, registrarApertura, rutaDeGiro } from '@/lib/demoPaquete'
 
 /**
  * Entrada a un demo: /d/<clave>. Solo existe en el sitio de demos. Si la clave es de un demo vigente, guarda la clave en una cookie
@@ -24,7 +24,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cla
 
   await registrarApertura(clave, lectura.abiertoVeces)
   // Redirección RELATIVA: detrás de Netlify `req.url` trae la dirección interna del despliegue, y la cookie no viajaría a ese otro sitio.
-  const res = new NextResponse(null, { status: 307, headers: { location: '/' } })
+  const res = new NextResponse(null, { status: 307, headers: { location: rutaDeGiro(lectura.paquete.giro) } })
   res.cookies.set(COOKIE_DEMO, clave, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 8, secure: process.env.NODE_ENV === 'production' })
   res.headers.set('cache-control', 'no-store')
   return res

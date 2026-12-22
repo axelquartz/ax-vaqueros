@@ -1,6 +1,6 @@
 'use client'
 
-import business from '@/data/business.json'
+import { useNegocio } from '@/lib/demoCliente'
 import type { ReactNode } from 'react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useNow } from '@/hooks/useNow'
@@ -51,6 +51,7 @@ function playChime(ctx: AudioContext) {
 }
 
 export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
+  const business = useNegocio()
   const orders = useOrders()
   const now = useNow()
   const riders = useRiders()
@@ -101,7 +102,7 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
   // Pestaña del navegador: "(2) Pedidos" cuando hay nuevos sin confirmar
   useEffect(() => {
     document.title = `${pendingCount > 0 ? `(${pendingCount}) ` : ''}Pedidos — ${business.name}`
-  }, [pendingCount])
+  }, [pendingCount, business.name])
 
   // ── Acciones
   const act = (fn: () => void) => {

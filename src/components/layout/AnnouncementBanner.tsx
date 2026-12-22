@@ -3,6 +3,8 @@
 import { storageKey } from '@/lib/basePath'
 import { useState, useEffect } from 'react'
 import announcementsData from '@/data/announcements.json'
+import business from '@/data/business.json'
+import { useDemo } from '@/lib/demoCliente'
 
 type BannerType = 'info' | 'warning' | 'promo'
 
@@ -16,6 +18,9 @@ const DISMISS_KEY = storageKey('ax_banner_dismissed')
 
 export function AnnouncementBanner() {
   const [visible, setVisible] = useState(false)
+  const demo = useDemo()
+  // El aviso de cada giro nombra a su negocio de ejemplo: en el demo de un prospecto va el nombre del prospecto
+  const mensaje = demo ? announcementsData.message.split(business.name).join(demo.nombre) : announcementsData.message
 
   useEffect(() => {
     if (!announcementsData.active || !announcementsData.message) return
@@ -36,7 +41,7 @@ export function AnnouncementBanner() {
   return (
     <div className={`border-b px-4 py-2.5 flex items-center gap-3 animate-fade-in ${styles[type]}`}>
       <p className="flex-1 text-xs font-medium leading-snug">
-        {announcementsData.message}
+        {mensaje}
       </p>
       {announcementsData.dismissible && (
         <button
