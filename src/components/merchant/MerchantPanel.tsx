@@ -153,7 +153,7 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
           aria-pressed={soundOn}
           className={[
             'shrink-0 min-h-10 px-4 rounded-full text-sm font-medium border transition-colors',
-            soundOn ? 'bg-brand/10 border-brand/40 text-brand' : 'bg-surface border-border text-secondary hover:border-border-strong',
+            soundOn ? 'bg-brand/10 border-brand/40 text-brand-ink' : 'bg-surface border-border text-secondary hover:border-border-strong',
           ].join(' ')}
         >
           {soundOn ? 'Sonido activado' : 'Activar sonido'}

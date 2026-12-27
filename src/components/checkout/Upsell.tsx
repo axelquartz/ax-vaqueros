@@ -108,7 +108,7 @@ export function Upsell({ onOpenProduct }: { onOpenProduct: (p: Product) => void 
                 </div>
                 <div className="px-2.5 py-2">
                   <p className="font-display text-base font-bold leading-[1.05] text-foreground line-clamp-2 min-h-[2lh]">{product.name}</p>
-                  <p className="font-display text-base font-bold leading-none text-brand tabular mt-1">${product.price}</p>
+                  <p className="font-display text-base font-bold leading-none text-brand-ink tabular mt-1">${product.price}</p>
                 </div>
               </button>
             </li>

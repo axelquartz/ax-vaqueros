@@ -1,0 +1,62 @@
+'use client'
+
+/* eslint-disable @next/next/no-img-element */
+import { useDemo } from '@/lib/demoCliente'
+
+/**
+ * Portada del demo de un prospecto, distinta en cada estilo. Usa su foto propia (la primera de su sitio) si la hay;
+ * si no, solo su color. Solo muestra lo que se encontró: sin "vende" u horario, esas líneas no aparecen.
+ */
+export function PortadaDemo() {
+  const demo = useDemo()
+  if (!demo?.estilo) return null
+  const foto = demo.fotos[0]?.url
+  const { nombre, ficha, estilo } = demo
+  const vende = ficha.vende
+  const horario = ficha.horario
+
+  if (estilo === 'cremoso') {
+    return (
+      <section aria-label={nombre} className="mx-3 mt-3 max-w-[90vw] sm:mx-auto sm:w-full">
+        <div
+          className="relative overflow-hidden rounded-[2rem] px-6 py-9 text-center"
+          style={{ background: 'linear-gradient(140deg, color-mix(in srgb, var(--brand) 38%, #fff), color-mix(in srgb, var(--brand) 12%, #fff))' }}
+        >
+          <span aria-hidden className="absolute -left-8 -top-10 h-32 w-32 rounded-full bg-white/40" />
+          <span aria-hidden className="absolute -bottom-12 -right-6 h-36 w-36 rounded-full bg-white/30" />
+          {foto && <img src={foto} alt="" className="relative mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-4 ring-white/80" />}
+          <h1 className="relative font-display text-3xl font-extrabold leading-tight text-foreground">{nombre}</h1>
+          {vende && <p className="relative mx-auto mt-2 max-w-xs text-sm text-secondary">{vende}</p>}
+          {horario && <p className="relative mx-auto mt-4 inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-secondary">{horario}</p>}
+        </div>
+      </section>
+    )
+  }
+
+  if (estilo === 'cafe') {
+    return (
+      <section aria-label={nombre} className="relative overflow-hidden" style={{ background: 'var(--text)' }}>
+        {foto && <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+        <div className="relative mx-auto flex max-w-[90vw] flex-col gap-1 px-4 py-8" style={{ color: 'var(--bg-base)' }}>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-75">Pide en línea</p>
+          <h1 className="font-display text-3xl font-extrabold leading-tight">{nombre}</h1>
+          {vende && <p className="max-w-sm text-sm opacity-85">{vende}</p>}
+          {horario && <p className="mt-2 inline-flex w-fit items-center gap-2 border-t border-current/40 pt-2 text-xs opacity-80">{horario}</p>}
+        </div>
+        <div className="h-1.5" style={{ background: 'var(--brand)' }} />
+      </section>
+    )
+  }
+
+  return (
+    <section aria-label={nombre} className="mx-auto w-full max-w-[90vw] px-4 pt-6 text-center">
+      {foto && <img src={foto} alt="" className="mb-5 aspect-[16/7] w-full rounded-[var(--radius-md)] object-cover" />}
+      <div className="border-y-2 py-5" style={{ borderColor: 'var(--brand)' }}>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted">Pide en línea</p>
+        <h1 className="mt-2 font-display text-4xl font-semibold italic leading-none text-foreground">{nombre}</h1>
+        {vende && <p className="mx-auto mt-3 max-w-sm text-sm italic text-secondary">{vende}</p>}
+        {horario && <p className="mt-3 text-xs uppercase tracking-widest text-muted">{horario}</p>}
+      </div>
+    </section>
+  )
+}

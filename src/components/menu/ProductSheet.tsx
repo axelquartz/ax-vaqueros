@@ -179,7 +179,7 @@ export function ProductSheet({ product: incoming, onClose }: ProductSheetProps) 
               {product.description && (
                 <p className="text-secondary text-sm leading-relaxed mt-2">{product.description}</p>
               )}
-              <p className="font-display text-xl font-bold leading-none text-brand tabular mt-2.5">${product.price}</p>
+              <p className="font-display text-xl font-bold leading-none text-brand-ink tabular mt-2.5">${product.price}</p>
             </div>
           </div>
 

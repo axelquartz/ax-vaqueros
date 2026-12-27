@@ -11,7 +11,7 @@ type BannerType = 'info' | 'warning' | 'promo'
 const styles: Record<BannerType, string> = {
   info:    'bg-elevated     border-border       text-secondary',
   warning: 'bg-warning/10  border-warning/30   text-warning',
-  promo:   'bg-brand/10    border-brand/30     text-brand',
+  promo:   'bg-brand/10    border-brand/30     text-brand-ink',
 }
 
 const DISMISS_KEY = storageKey('ax_banner_dismissed')

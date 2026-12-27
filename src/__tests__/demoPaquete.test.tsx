@@ -153,3 +153,18 @@ describe('marca del demo en el cliente', () => {
     expect(img.getAttribute('alt')).toBe('Tacos El Faro')
   })
 })
+
+describe('logo para fondo claro', () => {
+  const png = 'data:image/png;base64,iVBORw0KGgo='
+  const base = { v: 1, nombre: 'X', giro: 'dulce', color: '#F29CB7', logo: png, historia: '', ficha: {}, fotos: [] }
+  it('se acepta válido y se usa solo con estilo claro', async () => {
+    const { sanearPaquete, logoComoImagen } = await import('@/lib/demoPaquete')
+    const claro = 'data:image/png;base64,AAAA'
+    const sin = sanearPaquete({ ...base, logoClaro: claro })!
+    expect(logoComoImagen(sin)!.bytes.length).toBe(Buffer.from('iVBORw0KGgo=', 'base64').length)
+    const con = sanearPaquete({ ...base, logoClaro: claro, estilo: 'mesa' })!
+    expect(con.estilo).toBe('mesa')
+    expect(logoComoImagen(con)!.bytes.length).toBe(3)
+    expect(sanearPaquete({ ...base, logoClaro: 'data:image/svg+xml;base64,AAAA', estilo: 'xx' })!.logoClaro).toBeUndefined()
+  })
+})

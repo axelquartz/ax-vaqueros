@@ -49,7 +49,7 @@ export default function PedidosPage() {
             </p>
             <button
               onClick={() => router.push('/')}
-              className="mt-4 text-brand text-sm hover:underline"
+              className="mt-4 text-brand-ink text-sm hover:underline"
             >
               Ir al menú
             </button>

@@ -9,7 +9,7 @@ interface BadgeProps {
 }
 
 const colorMap: Record<BadgeColor, string> = {
-  brand:   'bg-brand/15 text-brand border-brand/30',
+  brand:   'bg-brand/15 text-brand-ink border-brand/30',
   success: 'bg-success/15 text-success border-success/30',
   error:   'bg-error/15 text-error border-error/30',
   warning: 'bg-warning/15 text-warning border-warning/30',

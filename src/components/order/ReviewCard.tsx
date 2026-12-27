@@ -67,7 +67,7 @@ export function ReviewCard({ folio }: { folio: string }) {
             if (googleUrl) window.open(googleUrl, '_blank', 'noopener,noreferrer')
             void submit(n, '')
           }}
-          className={`size-11 text-3xl leading-none transition-colors ${n <= rating ? 'text-brand' : 'text-border-strong hover:text-brand-muted'}`}
+          className={`size-11 text-3xl leading-none transition-colors ${n <= rating ? 'text-brand-ink' : 'text-border-strong hover:text-brand-muted'}`}
         >★</button>
       ))}
     </div>

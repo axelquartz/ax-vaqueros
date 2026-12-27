@@ -60,7 +60,7 @@ export function StatusTracker({ currentStatus, isDelivery = false, deliveryMetho
                     className={[
                       'relative w-8 h-8 rounded-full flex items-center justify-center text-sm border transition-colors',
                       done   ? `bg-${statusConfig?.color ?? 'brand'}/20 border-${statusConfig?.color ?? 'brand'}/40 text-${statusConfig?.color ?? 'brand'}` : '',
-                      active ? 'bg-brand/15 border-brand text-brand animate-success-pop' : '',
+                      active ? 'bg-brand/15 border-brand text-brand-ink animate-success-pop' : '',
                       !done && !active ? 'bg-elevated border-border text-muted' : '',
                     ].join(' ')}
                   >

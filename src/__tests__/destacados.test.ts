@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+import { combos, destacados } from '@/lib/destacados'
+import type { MenuData, Product } from '@/types/menu'
+
+const p = (id: string, categoryId: string, price: number, extra: Partial<Product> = {}): Product =>
+  ({ id, categoryId, name: id, description: '', price, available: true, featured: false, variantGroups: [], image: `/images/muestra/${id}.webp`, ...extra })
+const menu = (products: Product[]): MenuData => ({
+  categories: [{ id: 'todos', label: 'Todos', emoji: '' }, { id: 'tacos', label: 'Tacos', emoji: '' }, { id: 'bebidas', label: 'Bebidas', emoji: '' }, { id: 'postres', label: 'Postres', emoji: '' }],
+  variants: {}, products,
+})
+const completo = menu([p('t1', 'tacos', 90, { featured: true }), p('t2', 'tacos', 120), p('t3', 'tacos', 70), p('b1', 'bebidas', 30), p('b2', 'bebidas', 45), p('d1', 'postres', 50)])
+
+describe('destacados', () => {
+  it('usa los marcados populares por el negocio', () => {
+    const m = menu([...completo.products.map(x => ({ ...x, featured: x.id === 't1' || x.id === 'd1' }))])
+    expect(destacados(m).map(x => x.id).sort()).toEqual(['d1', 't1'])
+  })
+  it('sin marcados, uno por categoría con foto y precio más alto; solo platillos reales', () => {
+    const ids = new Set(completo.products.map(x => x.id))
+    const r = destacados(menu(completo.products.map(x => ({ ...x, featured: false }))))
+    expect(r.length).toBeGreaterThanOrEqual(2)
+    expect(new Set(r.map(x => x.categoryId)).size).toBe(r.length)
+    for (const x of r) expect(ids.has(x.id)).toBe(true)
+  })
+  it('carta chica (menos de 6 platillos): nada', () => { expect(destacados(menu(completo.products.slice(0, 4)))).toEqual([]) })
+  it('ignora lo no disponible', () => {
+    expect(destacados(menu(completo.products.map(x => ({ ...x, available: false }))))).toEqual([])
+  })
+})
+
+describe('combos', () => {
+  it('suma exacta de precios reales, platillo + bebida o postre de la misma carta', () => {
+    const r = combos(completo)
+    expect(r.length).toBeGreaterThanOrEqual(2)
+    for (const c of r) {
+      expect(c.total).toBe(c.principal.price + c.extra.price)
+      expect(['bebidas', 'postres']).toContain(c.extra.categoryId)
+      expect(c.principal.categoryId).toBe('tacos')
+    }
+  })
+  it('sin bebidas ni postres en la carta: ninguno', () => {
+    expect(combos(menu(completo.products.filter(x => x.categoryId === 'tacos')))).toEqual([])
+  })
+  it('con un solo platillo principal no hay combinaciones sueltas', () => {
+    expect(combos(menu([p('t1', 'tacos', 90), p('b1', 'bebidas', 30)]))).toEqual([])
+  })
+})

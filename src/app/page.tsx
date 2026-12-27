@@ -12,6 +12,9 @@ import { useCatalogo } from '@/hooks/useCatalogo'
 import { useMenu } from '@/hooks/useMenu'
 import type { Product } from '@/types/menu'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { PortadaDemo } from '@/components/menu/PortadaDemo'
+import { Destacados } from '@/components/menu/Destacados'
+import { useDemo } from '@/lib/demoCliente'
 
 export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState('todos')
@@ -26,6 +29,7 @@ export default function MenuPage() {
   }, [])
 
   const menuData = useCatalogo()
+  const estilo = useDemo()?.estilo
   const { products: catalog, ordersPaused } = useMenu()
   const products = catalog.filter(
     p => (activeCategory === 'todos' || p.categoryId === activeCategory) && p.available
@@ -49,6 +53,7 @@ export default function MenuPage() {
       )}
       <TopBanner />
       <AnnouncementBanner />
+      <PortadaDemo />
 
       {/* Categorías */}
       <div className="sticky top-[var(--alto-encabezado,3.5rem)] z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">
@@ -59,10 +64,11 @@ export default function MenuPage() {
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={[
-                  'shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-colors',
+                  'shrink-0 flex items-center gap-2 text-sm font-semibold transition-colors',
+                  estilo === 'cafe' ? 'border-b-2 px-2 pb-1.5 pt-1.5 rounded-none' : estilo === 'mesa' ? 'border-b px-2 pb-1.5 pt-1.5 rounded-none uppercase tracking-[0.12em] text-xs' : 'px-4 py-2 rounded-full border',
                   activeCategory === cat.id
-                    ? 'bg-brand text-inverse border-brand'
-                    : 'bg-surface border-border text-secondary hover:border-border-strong',
+                    ? (estilo === 'cafe' || estilo === 'mesa' ? 'border-brand text-foreground' : 'bg-brand text-inverse border-brand')
+                    : (estilo === 'cafe' || estilo === 'mesa' ? 'border-transparent text-muted hover:text-foreground' : 'bg-surface border-border text-secondary hover:border-border-strong'),
                 ].join(' ')}
               >
                 <span>{cat.emoji}</span>
@@ -72,6 +78,8 @@ export default function MenuPage() {
           </div>
         </div>
       </div>
+
+      {activeCategory === 'todos' && <Destacados onSelect={setSelectedProduct} paused={ordersPaused} />}
 
       {/* Productos */}
       <main className={[

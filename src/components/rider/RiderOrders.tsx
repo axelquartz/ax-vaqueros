@@ -42,7 +42,7 @@ export function RiderOrders() {
             <p className="px-4 mt-2 text-sm text-foreground">
               {order.customer.name}
               {order.customer.phone && (
-                <a href={`tel:${order.customer.phone}`} className="ml-2 text-brand tabular">{order.customer.phone}</a>
+                <a href={`tel:${order.customer.phone}`} className="ml-2 text-brand-ink tabular">{order.customer.phone}</a>
               )}
             </p>
             {order.customer.notes && (
@@ -57,7 +57,7 @@ export function RiderOrders() {
                 href={directionsUrl(order)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center min-h-12 rounded-xl border border-border text-brand font-medium text-sm hover:bg-overlay transition-colors"
+                className="flex items-center justify-center min-h-12 rounded-xl border border-border text-brand-ink font-medium text-sm hover:bg-overlay transition-colors"
               >
                 Cómo llegar ↗
               </a>

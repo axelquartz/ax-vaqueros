@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { cookies } from 'next/headers'
 import { connection } from 'next/server'
 import { cssDeMarca } from '@/lib/brand'
+import { cssDeEstilo } from '@/lib/estilos'
 import { DemoProvider } from '@/lib/demoCliente'
 import { COOKIE_DEMO, claveValida, leerPaquete } from '@/lib/demoPaquete'
 import { DemoBanner } from '@/components/layout/DemoBanner'
@@ -20,7 +21,8 @@ export async function DemoShell({ children }: { children: ReactNode }) {
   await connection() // a partir de aquí todo es de la visita (leer la hora, consultar la base)
   const lectura = claveValida(clave) ? await leerPaquete(clave) : null
   if (!lectura || lectura.estado !== 'ok') return <><DemoBanner />{children}</>
-  const css = (cssDeMarca({ color: lectura.paquete.color }) ?? '') + ENCABEZADO_DEMO
+  const { color, estilo } = lectura.paquete
+  const css = (estilo ? cssDeEstilo(color, estilo) : (cssDeMarca({ color }) ?? '')) + ENCABEZADO_DEMO
   return (
     <>
       <DemoBanner giros={false} />

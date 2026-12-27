@@ -94,7 +94,7 @@ function StepIndicator({ current }: { current: StepId }) {
               <div className={[
                 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold border transition-colors duration-300',
                 done   ? 'bg-brand border-brand text-inverse'             : '',
-                active ? 'bg-brand/10 border-brand text-brand'            : '',
+                active ? 'bg-brand/10 border-brand text-brand-ink'            : '',
                 !done && !active ? 'bg-elevated border-border text-muted' : '',
               ].join(' ')}>
                 {done ? '✓' : i + 1}
@@ -243,7 +243,7 @@ function StepDelivery({ selected, onSelect, onNext, onBack }: {
               selected === method.id ? 'border-brand bg-brand/5' : 'border-border bg-surface hover:border-border-strong',
             ].join(' ')}>
             <div>
-              <p className={`text-sm font-medium ${selected === method.id ? 'text-brand' : 'text-foreground'}`}>{method.label}</p>
+              <p className={`text-sm font-medium ${selected === method.id ? 'text-brand-ink' : 'text-foreground'}`}>{method.label}</p>
               <p className="text-xs text-muted mt-0.5">{method.eta}</p>
             </div>
             <span className="text-sm text-secondary shrink-0">{method.id === 'delivery' ? 'Según tu ubicación' : method.price === 0 ? 'Gratis' : `+$${method.price}`}</span>
@@ -308,7 +308,7 @@ function StepCustomer({ form, errors, deliveryMethod, onChange, onAddressChange,
       </div>
       <p className="text-muted text-xs">
         Al continuar aceptas nuestro{' '}
-        <a href={withBase('/privacidad')} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">Aviso de privacidad</a>.
+        <a href={withBase('/privacidad')} target="_blank" rel="noopener noreferrer" className="text-brand-ink underline underline-offset-2">Aviso de privacidad</a>.
       </p>
       <div className="flex gap-3">
         <Button variant="ghost" onClick={onBack} className="flex-1">Atrás</Button>

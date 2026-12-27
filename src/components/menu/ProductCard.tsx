@@ -16,7 +16,7 @@ export function ProductCard({ product, onSelect, paused = false }: ProductCardPr
   return (
     <div
       className={[
-        'flex flex-col rounded-2xl overflow-hidden bg-surface',
+        'flex flex-col rounded-2xl overflow-hidden bg-surface border border-[var(--card-borde,transparent)] shadow-[var(--card-sombra,none)]',
         paused ? 'opacity-60' : 'cursor-pointer transition-transform duration-200 ease-out active:scale-[0.98]',
       ].join(' ')}
       aria-disabled={paused || undefined}
@@ -63,7 +63,7 @@ export function ProductCard({ product, onSelect, paused = false }: ProductCardPr
         {product.description && (
           <p className="text-muted text-xs leading-relaxed line-clamp-2">{product.description}</p>
         )}
-        <p className="font-display text-xl font-bold leading-none text-brand tabular mt-1.5">${product.price}</p>
+        <p className="font-display text-xl font-bold leading-none text-brand-ink tabular mt-1.5">${product.price}</p>
       </div>
     </div>
   )

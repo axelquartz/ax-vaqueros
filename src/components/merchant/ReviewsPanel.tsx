@@ -33,7 +33,7 @@ export function ReviewsPanel() {
         <>
           <p className="text-foreground">
             <span className="font-display text-3xl font-bold tabular">{avg.toFixed(1)}</span>
-            <span className="text-brand ml-2" aria-hidden>{stars(Math.round(avg))}</span>
+            <span className="text-brand-ink ml-2" aria-hidden>{stars(Math.round(avg))}</span>
             <span className="text-muted text-sm ml-2">{reviews.length} {reviews.length === 1 ? 'reseña' : 'reseñas'}</span>
           </p>
           {withComment.length > 0 && (
@@ -41,7 +41,7 @@ export function ReviewsPanel() {
               {withComment.map(r => (
                 <li key={r.order_id} className="px-4 py-3 space-y-1">
                   <p className="text-xs text-muted">
-                    <span className={r.rating <= 3 ? 'text-warning' : 'text-brand'}>{stars(r.rating)}</span>
+                    <span className={r.rating <= 3 ? 'text-warning' : 'text-brand-ink'}>{stars(r.rating)}</span>
                     {' · '}{r.order_id}{' · '}{new Date(r.created_at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}
                   </p>
                   <p className="text-foreground text-sm">{r.comment}</p>

@@ -86,7 +86,7 @@ export default function NosotrosPage() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 rounded-b-2xl bg-gradient-to-t from-background/90 via-background/40 to-transparent" />
           <div className="absolute bottom-0 left-0 p-5 sm:p-6">
             <h1 className="font-display text-[2.125rem] font-bold leading-none text-foreground">{businessData.name}</h1>
-            <p className="text-brand text-sm font-medium mt-1">{businessData.tagline}</p>
+            <p className="text-brand-ink text-sm font-medium mt-1">{businessData.tagline}</p>
           </div>
         </div>
 
@@ -146,7 +146,7 @@ export default function NosotrosPage() {
                 href={`https://wa.me/${businessData.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-brand hover:opacity-80 transition-opacity font-medium"
+                className="flex items-center gap-2 text-brand-ink hover:opacity-80 transition-opacity font-medium"
               >
                 <span>💬</span> WhatsApp
               </a>}
@@ -190,7 +190,7 @@ export default function NosotrosPage() {
             href={`https://maps.google.com/?q=${coords.lat},${coords.lng}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block text-xs text-brand hover:opacity-80 transition-opacity"
+            className="inline-block text-xs text-brand-ink hover:opacity-80 transition-opacity"
           >
             Abrir en Google Maps →
           </a>

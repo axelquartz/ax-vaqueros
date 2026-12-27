@@ -8,6 +8,7 @@
  * El formato (v: 1) es un contrato con AxOps (lib/demoPublicar.ts). Todo lo que llega se valida y se recorta: lo que no cumple se descarta.
  */
 import { hexValido } from '@/lib/brand'
+import { estiloValido, type EstiloId } from '@/lib/estilos'
 import { GIROS } from '@/lib/giros'
 import type { MenuData } from '@/types/menu'
 
@@ -26,6 +27,10 @@ export interface PaqueteDemo {
   historia: string
   ficha: { vende: string; direccion: string; horario: string }
   fotos: { url: string; descripcion: string }[]
+  /** Logo para fondos claros (data URL); se usa cuando hay estilo claro. */
+  logoClaro?: string
+  /** Estilo visual claro del demo; sin él, la paleta oscura de siempre. */
+  estilo?: EstiloId
   /** Solo v2: menú propio del negocio (categorías, platillos con precio y foto, opciones). */
   menu?: MenuData
   /** Solo v2: el menú es parcial (menos de 6 platillos con precio): el demo lo avisa. */
@@ -124,6 +129,8 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     historia: texto(r.historia, 700),
     ficha: { vende: texto(f.vende, 240), direccion: texto(f.direccion, 240), horario: texto(f.horario, 240) },
     fotos,
+    ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),
+    ...(estiloValido(r.estilo) ? { estilo: estiloValido(r.estilo)! } : {}),
     ...(menu ? { menu } : {}),
     ...(menu && r.menuParcial === true ? { menuParcial: true } : {}),
   }
@@ -202,7 +209,8 @@ export async function registrarApertura(clave: string, veces: number, ahora: Dat
 
 /** Bytes de la imagen del logo de un paquete (para servirla como imagen normal). */
 export function logoComoImagen(paquete: PaqueteDemo): { tipo: string; bytes: Buffer } | null {
-  const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(paquete.logo)
+  // Con estilo claro se usa la versión del logo para fondo claro, si el negocio la tiene.
+  const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(paquete.estilo && paquete.logoClaro ? paquete.logoClaro : paquete.logo)
   return m ? { tipo: m[1], bytes: Buffer.from(m[2], 'base64') } : null
 }
 

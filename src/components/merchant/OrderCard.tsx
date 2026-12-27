@@ -75,7 +75,7 @@ export function OrderCard({ order, now, isNew = false, onAdvance, onCancel, ride
               href={directionsUrl(order)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-1 text-brand text-xs font-medium hover:text-brand-light transition-colors"
+              className="inline-block mt-1 text-brand-ink text-xs font-medium hover:text-brand-light transition-colors"
             >
               Cómo llegar ↗
             </a>
@@ -87,7 +87,7 @@ export function OrderCard({ order, now, isNew = false, onAdvance, onCancel, ride
               ✓ {assigned.name || 'Repartidor'}
             </span>
           )}
-          {isNew && <p className="text-brand text-xs font-semibold">Nuevo</p>}
+          {isNew && <p className="text-brand-ink text-xs font-semibold">Nuevo</p>}
           <p className={`text-xs tabular ${urgent ? 'text-warning font-semibold' : 'text-muted'}`}>
             {formatElapsed(elapsed)}
           </p>

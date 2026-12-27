@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Big_Shoulders, Instrument_Sans } from 'next/font/google'
+import { Big_Shoulders, Instrument_Sans, Nunito, Manrope, Fraunces } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/context/CartContext'
 import { HostBadgeInset } from '@/components/layout/HostBadgeInset'
@@ -13,6 +13,11 @@ import { cssDeMarca, type Marca } from '@/lib/brand'
 
 const display = Big_Shoulders({ variable: '--font-big-shoulders', subsets: ['latin'], weight: ['600', '700', '800'] })
 const sans    = Instrument_Sans({ variable: '--font-instrument-sans', subsets: ['latin'] })
+
+// Tipografías de los estilos de demo de prospecto: sin precarga, solo se descargan cuando un demo las usa.
+const nunito   = Nunito({ variable: '--font-nunito', subsets: ['latin'], weight: ['500', '700', '800'], preload: false })
+const manrope  = Manrope({ variable: '--font-manrope', subsets: ['latin'], weight: ['500', '700', '800'], preload: false })
+const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], weight: ['500', '600', '700'], preload: false })
 
 const marca = marcaJson as Marca
 const cssMarca = cssDeMarca(marca)
@@ -31,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" style={{ colorScheme: 'dark' }} className={`dark ${display.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="es" style={{ colorScheme: 'dark' }} className={`dark ${display.variable} ${sans.variable} ${nunito.variable} ${manrope.variable} ${fraunces.variable} h-full antialiased`}>
       {/* Capa de marca: el color del restaurante (src/data/brand.json) reemplaza la paleta de Vaquero's */}
       {cssMarca && <head><style dangerouslySetInnerHTML={{ __html: cssMarca }} /></head>}
       {/* pb: el final de la página nunca queda bajo la insignia del hosting */}

@@ -92,7 +92,7 @@ export function AddressAutocomplete({ value, onChange, onSelect, error }: Props)
             type="button"
             onClick={useMyLocation}
             disabled={locating}
-            className="text-brand text-xs font-medium hover:text-brand-light disabled:opacity-60 transition-colors"
+            className="text-brand-ink text-xs font-medium hover:text-brand-light disabled:opacity-60 transition-colors"
           >
             {locating ? 'Ubicando…' : '📍 Usar mi ubicación actual'}
           </button>

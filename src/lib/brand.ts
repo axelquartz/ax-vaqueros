@@ -27,17 +27,17 @@ export function hexValido(s: string | null | undefined): string | null {
   return `#${h.toUpperCase()}`
 }
 
-function aRgb(hex: string): Rgb {
+export function aRgb(hex: string): Rgb {
   const h = hex.replace('#', '')
   return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)) as Rgb
 }
 
-function aHex([r, g, b]: Rgb): string {
+export function aHex([r, g, b]: Rgb): string {
   return `#${[r, g, b].map(v => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('').toUpperCase()}`
 }
 
 /** Mezcla con blanco (t > 0) o con negro (t < 0). */
-function mezclar(hex: string, t: number): string {
+export function mezclar(hex: string, t: number): string {
   const [r, g, b] = aRgb(hex)
   const destino = t > 0 ? 255 : 0
   const k = Math.abs(t)

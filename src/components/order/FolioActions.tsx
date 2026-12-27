@@ -45,7 +45,7 @@ export function FolioActions({ folio }: { folio: string }) {
         </button>
         <button
           onClick={share}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-brand/40 bg-brand/5 text-brand text-sm hover:bg-brand/10 transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-brand/40 bg-brand/5 text-brand-ink text-sm hover:bg-brand/10 transition-colors"
         >
           Compartir
         </button>

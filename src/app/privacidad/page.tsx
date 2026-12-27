@@ -109,7 +109,7 @@ export default function PrivacidadPage() {
             <div className="text-secondary text-sm leading-relaxed space-y-2">{s.body}</div>
           </section>
         ))}
-        <p className="pt-2"><Link href="/" className="text-brand text-sm hover:opacity-80">← Volver al menú</Link></p>
+        <p className="pt-2"><Link href="/" className="text-brand-ink text-sm hover:opacity-80">← Volver al menú</Link></p>
       </main>
     </div>
   )

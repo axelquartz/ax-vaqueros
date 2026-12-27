@@ -68,7 +68,7 @@ export function PushToggle(props: Props) {
         title={state === 'denied' ? 'Bloqueaste las notificaciones en el navegador' : error ?? undefined}
         className={[
           'shrink-0 min-h-10 px-4 rounded-full text-sm font-medium border transition-colors disabled:opacity-60',
-          state === 'on' ? 'bg-brand/10 border-brand/40 text-brand' : 'bg-surface border-border text-secondary hover:border-border-strong',
+          state === 'on' ? 'bg-brand/10 border-brand/40 text-brand-ink' : 'bg-surface border-border text-secondary hover:border-border-strong',
         ].join(' ')}
       >
         {state === 'denied' ? 'Avisos bloqueados' : state === 'on' ? 'Avisos activados' : 'Activar avisos'}
@@ -88,7 +88,7 @@ export function PushToggle(props: Props) {
         <button
           type="button" disabled={state === 'busy'}
           onClick={() => (state === 'on' ? disable() : enable())}
-          className="shrink-0 min-h-10 px-3 rounded-lg border border-brand/40 text-brand text-sm hover:bg-brand/10 disabled:opacity-50"
+          className="shrink-0 min-h-10 px-3 rounded-lg border border-brand/40 text-brand-ink text-sm hover:bg-brand/10 disabled:opacity-50"
         >
           {state === 'on' ? 'Desactivar' : 'Activar'}
         </button>
