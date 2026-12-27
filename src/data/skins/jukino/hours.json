@@ -1,0 +1,48 @@
+{
+  "alwaysOpen": false,
+  "timezone": "America/Mexico_City",
+  "schedule": [
+    {
+      "day": 0,
+      "label": "Domingo",
+      "open": "14:00",
+      "close": "21:30"
+    },
+    {
+      "day": 1,
+      "label": "Lunes",
+      "open": null,
+      "close": null
+    },
+    {
+      "day": 2,
+      "label": "Martes",
+      "open": "14:00",
+      "close": "21:30"
+    },
+    {
+      "day": 3,
+      "label": "Miércoles",
+      "open": "14:00",
+      "close": "21:30"
+    },
+    {
+      "day": 4,
+      "label": "Jueves",
+      "open": "14:00",
+      "close": "21:30"
+    },
+    {
+      "day": 5,
+      "label": "Viernes",
+      "open": "14:00",
+      "close": "21:30"
+    },
+    {
+      "day": 6,
+      "label": "Sábado",
+      "open": "14:00",
+      "close": "21:30"
+    }
+  ]
+}

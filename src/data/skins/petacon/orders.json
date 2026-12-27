@@ -1,0 +1,177 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "pickup",
+      "label": "Recoger",
+      "price": 0,
+      "eta": "15–20 min"
+    },
+    {
+      "id": "delivery",
+      "label": "A domicilio (1.5 km)",
+      "price": 0,
+      "eta": "25–35 min"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-P100",
+      "createdAt": "-6",
+      "updatedAt": "-6",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Dejar con el guardia",
+        "address": "Calle Ejemplo 202, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "pollo-entero",
+          "name": "Pollo entero",
+          "quantity": 1,
+          "unitPrice": 190,
+          "variants": {},
+          "subtotal": 190
+        },
+        {
+          "productId": "sopa-de-arroz",
+          "name": "Sopa de arroz",
+          "quantity": 1,
+          "unitPrice": 35,
+          "variants": {},
+          "subtotal": 35
+        }
+      ],
+      "subtotal": 225,
+      "deliveryFee": 0,
+      "total": 225
+    },
+    {
+      "id": "ORD-P101",
+      "createdAt": "-18",
+      "updatedAt": "-18",
+      "status": "preparing",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "3"
+      },
+      "items": [
+        {
+          "productId": "paquete-2-2-3-personas",
+          "name": "Paquete 2 (2-3 personas)",
+          "quantity": 1,
+          "unitPrice": 245,
+          "variants": {},
+          "subtotal": 245
+        }
+      ],
+      "subtotal": 245,
+      "deliveryFee": 0,
+      "total": 245
+    },
+    {
+      "id": "ORD-P102",
+      "createdAt": "-45",
+      "updatedAt": "-45",
+      "status": "ready",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "1-2-pollo",
+          "name": "1/2 pollo",
+          "quantity": 2,
+          "unitPrice": 95,
+          "variants": {},
+          "subtotal": 190
+        },
+        {
+          "productId": "papas-adobadas",
+          "name": "Papas adobadas",
+          "quantity": 1,
+          "unitPrice": 35,
+          "variants": {},
+          "subtotal": 35
+        }
+      ],
+      "subtotal": 225,
+      "deliveryFee": 0,
+      "total": 225
+    },
+    {
+      "id": "ORD-P103",
+      "createdAt": "-120",
+      "updatedAt": "-120",
+      "status": "delivered",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "1-kg-de-costilla",
+          "name": "1 kg de costilla",
+          "quantity": 1,
+          "unitPrice": 280,
+          "variants": {},
+          "subtotal": 280
+        },
+        {
+          "productId": "orden-tacos-dorados",
+          "name": "Orden Tacos dorados",
+          "quantity": 1,
+          "unitPrice": 40,
+          "variants": {},
+          "subtotal": 40
+        }
+      ],
+      "subtotal": 320,
+      "deliveryFee": 0,
+      "total": 320
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}

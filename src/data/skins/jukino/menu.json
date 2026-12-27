@@ -32,7 +32,7 @@
       "available": true,
       "featured": true,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/nigiri-salmon.webp"
     },
     {
       "id": "ramen-nagasaki",
@@ -43,7 +43,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/nigiri-salmon.webp"
     },
     {
       "id": "ramen-kioto",
@@ -54,7 +54,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/nigiri-salmon.webp"
     },
     {
       "id": "dumplings-cerdo",
@@ -65,7 +65,7 @@
       "available": true,
       "featured": true,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/sushi-empanizado.webp"
     },
     {
       "id": "dumplings-chicharron",
@@ -76,7 +76,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/sushi-empanizado.webp"
     },
     {
       "id": "dumplings-chamorro",
@@ -87,7 +87,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/sushi-empanizado.webp"
     },
     {
       "id": "dumplings-portobelo",
@@ -98,7 +98,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/sushi-empanizado.webp"
     },
     {
       "id": "dumplings-camaron",
@@ -109,7 +109,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/sushi-empanizado.webp"
     },
     {
       "id": "gyozas-pato",
@@ -120,7 +120,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/sushi-empanizado.webp"
     },
     {
       "id": "edamame",
@@ -131,7 +131,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/maki-pepino.webp"
     },
     {
       "id": "arroz-frito",
@@ -142,7 +142,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/arroz-frito.webp"
     },
     {
       "id": "baos",
@@ -153,7 +153,7 @@
       "available": true,
       "featured": false,
       "variantGroups": [],
-      "image": null
+      "image": "/images/muestra/pan-de-ajo-queso.webp"
     }
   ]
 }

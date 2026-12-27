@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "src": "/images/skins/petacon/logo.png",
+    "alt": "Pollos Asados El Petacón"
+  },
+  "color": "#CC2608",
+  "titulo": "El Petacón — Demo",
+  "kit": {
+    "cupon": {
+      "codigo": "PIDEDIRECTO",
+      "descuentoPct": 10
+    }
+  }
+}

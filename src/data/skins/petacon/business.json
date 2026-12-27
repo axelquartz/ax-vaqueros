@@ -1,0 +1,21 @@
+{
+  "name": "Pollos Asados El Petacón",
+  "tagline": "Pollo asado y rostizado, costilla y paquetes familiares",
+  "description": "Demo de ejemplo del sistema de pedidos para El Petacón. Los platillos y precios son los de su sitio petacon.netlify.app; todo lo demás es de demostración y no se cobra nada.",
+  "founded": "",
+  "address": "Av. López Portillo 457b, El Briseño, Zapopan, Jalisco",
+  "phone": "+52 33 0000 0000",
+  "legalName": "El Petacón (demo)",
+  "privacyPhone": "33 0000 0000",
+  "whatsapp": "523300000000",
+  "googleReviewUrl": "",
+  "coords": {
+    "lat": 20.7313,
+    "lng": -103.4079
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/pollosasadoselpetacon"
+  },
+  "gallery": [],
+  "galleryIsSample": false
+}

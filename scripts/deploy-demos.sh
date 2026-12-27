@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publica el sitio de demos (ax-demos-axrobles) con los cuatro giros en el MISMO sitio de Netlify.
 #
-# Cómo funciona: cada giro se compila con su prefijo (/g/brasa, /g/grano, /g/dulce, /g/jukino) y se sube como un deploy con alias
+# Cómo funciona: cada giro se compila con su prefijo (/g/brasa, /g/grano, /g/dulce, /g/jukino, /g/petacon) y se sube como un deploy con alias
 # del mismo sitio (https://<giro>--ax-demos-axrobles.netlify.app). Luego el deploy de producción (alitas + /d/<clave> de
 # prospectos) lleva reglas que reenvían /g/<giro>/* al deploy de ese giro, así que todo se ve bajo un solo dominio.
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 SITE_ID=3987a6aa-d385-4e5e-b08f-89677313be9c
 SITE=ax-demos-axrobles
 RAMA="${1:-demos-express}"
-GIROS=(brasa grano dulce jukino)
+GIROS=(brasa grano dulce jukino petacon)
 DIR=${TMPDIR:-/tmp}/deploy-demos-src
 
 echo "1/4 Clon limpio de $RAMA en $DIR"
@@ -50,7 +50,7 @@ TOML
 done
 echo "   Borrador del deploy principal para probar el reenvío antes de tocar producción..."
 NEXT_PUBLIC_DEMO_MODE=1 netlify deploy --site "$SITE_ID" --message "Borrador demos + giros"
-read -r -p "   Revisa la dirección del borrador (/g/brasa, /g/grano, /g/dulce, /g/jukino). ¿Publicar en producción? [s/N] " ok
+read -r -p "   Revisa la dirección del borrador (/g/brasa, /g/grano, /g/dulce, /g/jukino, /g/petacon). ¿Publicar en producción? [s/N] " ok
 [ "$ok" = "s" ] || { echo "Cancelado: producción no se tocó."; exit 1; }
 
 echo "4/4 Producción"

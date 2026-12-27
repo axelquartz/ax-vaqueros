@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
 
 /**
- * Pieles del demo (solo con NEXT_PUBLIC_DEMO_MODE=1 y DEMO_SKIN=brasa|grano|dulce|jukino): reemplazan en
+ * Pieles del demo (solo con NEXT_PUBLIC_DEMO_MODE=1 y DEMO_SKIN=brasa|grano|dulce|jukino|petacon): reemplazan en
  * tiempo de build los datos del negocio por los de src/data/skins/<piel>/. Sin DEMO_SKIN (o con
  * "vaquero") el sitio usa los datos de src/data. El sitio real nunca define estas variables.
  */
@@ -11,7 +12,8 @@ const SKIN = process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? (process.env.DEMO_SKIN 
 const BASE_PATH = process.env.NEXT_PUBLIC_DEMO_MODE === "1" ? process.env.DEMO_BASEPATH || "" : "";
 const SKIN_FILES = ["menu", "business", "orders", "upsell", "topBanner", "announcements", "brand"];
 // "vaquero" (el demo de alitas) solo cambia el menú: fotos de muestra; el resto son los datos reales del local
-const aliasFiles = SKIN === "vaquero" ? ["menu"] : SKIN_FILES;
+// Los giros con negocio propio (jukino, petacon) traen además su horario real (hours.json); los de muestra usan el del sitio.
+const aliasFiles = SKIN === "vaquero" ? ["menu"] : [...SKIN_FILES, ...(existsSync(`./src/data/skins/${SKIN}/hours.json`) ? ["hours"] : [])];
 const skinAliases: Record<string, string> = SKIN
   ? Object.fromEntries(aliasFiles.map(f => [`@/data/${f}.json`, `./src/data/skins/${SKIN}/${f}.json`]))
   : {};

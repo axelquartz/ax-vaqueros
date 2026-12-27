@@ -1,0 +1,354 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "pollo",
+      "label": "Pollo asado y rostizado",
+      "emoji": "🍗"
+    },
+    {
+      "id": "costilla",
+      "label": "Costilla",
+      "emoji": "🥩"
+    },
+    {
+      "id": "paquetes",
+      "label": "Paquetes familiares",
+      "emoji": "🔥"
+    },
+    {
+      "id": "otros",
+      "label": "Acompañamientos",
+      "emoji": "🍚"
+    }
+  ],
+  "variants": {
+    "preparacion": {
+      "label": "Preparación",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "asado",
+          "label": "Asado",
+          "price": 0
+        },
+        {
+          "id": "rostizado",
+          "label": "Rostizado",
+          "price": 0
+        }
+      ]
+    },
+    "complemento": {
+      "label": "Complemento",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "arroz",
+          "label": "Arroz",
+          "price": 0
+        },
+        {
+          "id": "papas",
+          "label": "Papas adobadas",
+          "price": 0
+        },
+        {
+          "id": "ensalada",
+          "label": "Ensalada",
+          "price": 0
+        },
+        {
+          "id": "coditos",
+          "label": "Coditos",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "pollo-entero",
+      "categoryId": "pollo",
+      "name": "Pollo entero",
+      "description": "Para 3-4 personas. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 190,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "preparacion"
+      ],
+      "image": "/images/muestra/pollo-asado.webp"
+    },
+    {
+      "id": "3-4-de-pollo",
+      "categoryId": "pollo",
+      "name": "3/4 de pollo",
+      "description": "Para 2-3 personas. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion"
+      ],
+      "image": "/images/muestra/pollo-asado.webp"
+    },
+    {
+      "id": "1-2-pollo",
+      "categoryId": "pollo",
+      "name": "1/2 pollo",
+      "description": "Para 1-2 personas. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 95,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion"
+      ],
+      "image": "/images/muestra/pollo-asado.webp"
+    },
+    {
+      "id": "1-4-de-pollo",
+      "categoryId": "pollo",
+      "name": "1/4 de pollo",
+      "description": "Individual. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 60,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion"
+      ],
+      "image": "/images/muestra/pollo-asado.webp"
+    },
+    {
+      "id": "1-kg-de-costilla",
+      "categoryId": "costilla",
+      "name": "1 kg de costilla",
+      "description": "Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 280,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "3-4-kg-de-costilla",
+      "categoryId": "costilla",
+      "name": "3/4 kg de costilla",
+      "description": "Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 200,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "1-2-kg-de-costilla",
+      "categoryId": "costilla",
+      "name": "1/2 kg de costilla",
+      "description": "Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 150,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "1-4-kg-de-costilla",
+      "categoryId": "costilla",
+      "name": "1/4 kg de costilla",
+      "description": "Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 90,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "paquete-individual",
+      "categoryId": "paquetes",
+      "name": "Paquete individual",
+      "description": "1/4 de pollo + 180 g de costilla + 3 tacos. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 135,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion"
+      ],
+      "image": "/images/muestra/pollo-asado-arroz-frijoles.webp"
+    },
+    {
+      "id": "paquete-2-2-3-personas",
+      "categoryId": "paquetes",
+      "name": "Paquete 2 (2-3 personas)",
+      "description": "1/2 pollo + 1/4 kg de costilla + 5 tacos + complemento. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 245,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion",
+        "complemento"
+      ],
+      "image": "/images/muestra/pollo-asado-arroz-frijoles.webp"
+    },
+    {
+      "id": "paquete-3-2-4-personas",
+      "categoryId": "paquetes",
+      "name": "Paquete 3 (2-4 personas)",
+      "description": "1/2 kg de costilla + chorizo + 5 tacos + complemento. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 240,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "complemento"
+      ],
+      "image": "/images/muestra/pollo-asado-arroz-frijoles.webp"
+    },
+    {
+      "id": "paquete-4-3-4-personas",
+      "categoryId": "paquetes",
+      "name": "Paquete 4 (3-4 personas)",
+      "description": "1 pollo + chorizo + 10 tacos + complemento. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 299,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "preparacion",
+        "complemento"
+      ],
+      "image": "/images/muestra/pollo-asado-arroz-frijoles.webp"
+    },
+    {
+      "id": "paquete-5-4-6-personas",
+      "categoryId": "paquetes",
+      "name": "Paquete 5 (4-6 personas)",
+      "description": "Pollo y medio + chorizo + 5 tacos + complemento. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 370,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion",
+        "complemento"
+      ],
+      "image": "/images/muestra/pollo-asado-arroz-frijoles.webp"
+    },
+    {
+      "id": "paquete-6-5-7-personas",
+      "categoryId": "paquetes",
+      "name": "Paquete 6 (5-7 personas)",
+      "description": "1 pollo + 1/2 kg de costilla + 2 chorizos + 10 tacos + complemento. Incluye: 🍚 Arroz · 🫓 Tortillas · 🥣 Salsa · 🌶️ Chiles toreados",
+      "price": 485,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "preparacion",
+        "complemento"
+      ],
+      "image": "/images/muestra/pollo-asado-arroz-frijoles.webp"
+    },
+    {
+      "id": "sopa-de-arroz",
+      "categoryId": "otros",
+      "name": "Sopa de arroz",
+      "description": "",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "ensalada-de-codito",
+      "categoryId": "otros",
+      "name": "Ensalada de codito",
+      "description": "",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "ensalada-de-col-con-zanahoria",
+      "categoryId": "otros",
+      "name": "Ensalada de col con zanahoria",
+      "description": "",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "papas-adobadas",
+      "categoryId": "otros",
+      "name": "Papas adobadas",
+      "description": "",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "una-pieza-de-chorizo",
+      "categoryId": "otros",
+      "name": "Una pieza de chorizo",
+      "description": "",
+      "price": 30,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "orden-de-chorizo",
+      "categoryId": "otros",
+      "name": "Orden de chorizo",
+      "description": "",
+      "price": 50,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "tacos-dorados-de-pollo-con-papa",
+      "categoryId": "otros",
+      "name": "Tacos dorados de pollo con papa",
+      "description": "Precio por pieza.",
+      "price": 5,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "pescuezos-de-pollo",
+      "categoryId": "otros",
+      "name": "Pescuezos de pollo",
+      "description": "Precio por pieza.",
+      "price": 5,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "orden-tacos-dorados",
+      "categoryId": "otros",
+      "name": "Orden Tacos dorados",
+      "description": "10 piezas.",
+      "price": 40,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    }
+  ]
+}
