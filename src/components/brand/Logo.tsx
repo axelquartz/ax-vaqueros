@@ -10,6 +10,8 @@ type LogoProps = {
   /** long: cuerno + "VAQUERO'S" · small: solo el cuerno */
   variant?: 'long' | 'small'
   className?: string
+  /** Clases para el logo de un prospecto en el sitio de demos (su logo suele ser cuadrado, no un rótulo largo como el de Vaquero's). */
+  demoClassName?: string
 }
 
 const SOURCES = {
@@ -20,11 +22,11 @@ const SOURCES = {
 const marca = marcaJson as Marca
 
 /** Logo del sitio. Con la capa de marca (src/data/brand.json) muestra el logo del restaurante en ambas variantes. */
-export function Logo({ variant = 'long', className = '' }: LogoProps) {
+export function Logo({ variant = 'long', className = '', demoClassName }: LogoProps) {
   const demo = useDemo()
   // Sitio de demos con un demo abierto: el logo del prospecto (se sirve desde /api/demo/logo)
   if (demo) {
-    return <img src="/api/demo/logo" alt={demo.nombre} className={`w-auto select-none object-contain ${className}`} draggable={false} />
+    return <img src="/api/demo/logo" alt={demo.nombre} className={`w-auto select-none object-contain ${demoClassName ?? className}`} draggable={false} />
   }
   if (marca.logo) {
     return (

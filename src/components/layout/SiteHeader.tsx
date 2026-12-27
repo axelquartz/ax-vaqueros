@@ -9,7 +9,7 @@ export function SiteHeader({ status }: { status?: React.ReactNode }) {
       <div className="max-w-[90vw] mx-auto px-4 h-14 flex items-center justify-between gap-2">
         <InicioLink className="shrink-0">
           <Logo variant="small" className="h-8 sm:hidden" />
-          <Logo variant="long" className="hidden sm:block h-6" />
+          <Logo variant="long" className="hidden sm:block h-6" demoClassName="hidden sm:block h-11 max-w-[16rem]" />
         </InicioLink>
         <div className="flex items-center gap-1 sm:gap-4 min-w-0">
           {status}
