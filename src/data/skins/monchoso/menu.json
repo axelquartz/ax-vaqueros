@@ -1,0 +1,498 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "horneados",
+      "label": "Horneados y empanizados",
+      "emoji": "🍣"
+    },
+    {
+      "id": "empanizados",
+      "label": "Empanizados especiales",
+      "emoji": "🍤"
+    },
+    {
+      "id": "clasicos",
+      "label": "Rollos clásicos",
+      "emoji": "🍱"
+    },
+    {
+      "id": "complementos",
+      "label": "Complementos",
+      "emoji": "🍚"
+    },
+    {
+      "id": "alitas",
+      "label": "Alitas y boneless",
+      "emoji": "🍗"
+    },
+    {
+      "id": "compartir",
+      "label": "Para compartir",
+      "emoji": "🔥"
+    },
+    {
+      "id": "extras",
+      "label": "Extras y bebida",
+      "emoji": "🥤"
+    }
+  ],
+  "variants": {
+    "proteina": {
+      "label": "Proteína",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "pollo",
+          "label": "Pollo",
+          "price": 0
+        },
+        {
+          "id": "res",
+          "label": "Res",
+          "price": 0
+        },
+        {
+          "id": "camaron",
+          "label": "Camarón",
+          "price": 0
+        }
+      ]
+    },
+    "relleno": {
+      "label": "Relleno",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "camaron",
+          "label": "Camarón",
+          "price": 0
+        },
+        {
+          "id": "pollo",
+          "label": "Pollo",
+          "price": 0
+        }
+      ]
+    },
+    "salsa": {
+      "label": "Salsa",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "bbq",
+          "label": "BBQ",
+          "price": 0
+        },
+        {
+          "id": "bufalo",
+          "label": "Búfalo",
+          "price": 0
+        },
+        {
+          "id": "bbq-hot",
+          "label": "BBQ Hot",
+          "price": 0
+        },
+        {
+          "id": "mango-habanero",
+          "label": "Mango Habanero",
+          "price": 0
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "moncho-supremo",
+      "categoryId": "horneados",
+      "name": "Moncho Supremo",
+      "description": "Relleno de res, Philadelphia y aguacate. Cubierto con res, pollo y camarón con queso spicy, sriracha, Philadelphia, salsa de anguila y cebollín.",
+      "price": 169,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "moncho-blue",
+      "categoryId": "horneados",
+      "name": "Moncho Blue",
+      "description": "Relleno de camarón, Philadelphia y aguacate. Cubierto con camarón, tocino y queso spicy, coronado con aguacate y salsa de anguila.",
+      "price": 159,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-arremangado",
+      "categoryId": "horneados",
+      "name": "El Arremangado",
+      "description": "Relleno de res, tocino, Philadelphia y aguacate. Mitad camarón spicy y mitad gratinado con chile serrano y tocino, con salsa de anguila.",
+      "price": 169,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "moncho-diablo",
+      "categoryId": "horneados",
+      "name": "Moncho Diablo",
+      "description": "Relleno de res, tocino, Philadelphia y aguacate. Cubierto con camarón spicy y salsa de anguila.",
+      "price": 179,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "moncho-fuego",
+      "categoryId": "horneados",
+      "name": "Moncho Fuego",
+      "description": "Relleno de res, tocino, camarón, Philadelphia y aguacate. Cubierto con queso, chile quebrado, aderezos y camarones fritos, con salsa de anguila y sriracha.",
+      "price": 169,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-plebe",
+      "categoryId": "empanizados",
+      "name": "El Plebe",
+      "description": "Relleno de camarón, res, pollo, Philadelphia y aguacate. Gratinado con queso Chihuahua, tocino doradito y chile serrano.",
+      "price": 139,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-desvelado",
+      "categoryId": "empanizados",
+      "name": "El Desvelado",
+      "description": "Relleno de res, Philadelphia y aguacate. Queso Chihuahua gratinado y tampico, con sriracha, salsa de anguila y ajonjolí.",
+      "price": 149,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-atascado",
+      "categoryId": "empanizados",
+      "name": "El Atascado",
+      "description": "Relleno de res, tocino, Philadelphia y aguacate. Queso spicy gratinado, tampico y salsa de anguila.",
+      "price": 179,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-monchoso",
+      "categoryId": "empanizados",
+      "name": "El Monchoso",
+      "description": "Relleno de res, pollo, Philadelphia y aguacate. Queso spicy, camarones fritos, aderezo de chipotle y salsa de anguila.",
+      "price": 179,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "moncho-crunch",
+      "categoryId": "empanizados",
+      "name": "Moncho Crunch",
+      "description": "Relleno de res, tocino, Philadelphia y aguacate. Queso americano gratinado, camarones empanizados, tampico, salsa de anguila y sriracha.",
+      "price": 159,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "moncho-mix",
+      "categoryId": "empanizados",
+      "name": "Moncho Mix",
+      "description": "Relleno de res, tocino, aguacate y Philadelphia. Camarón spicy de un lado y pollo empanizado con aderezo del otro, con salsa de anguila y ajonjolí.",
+      "price": 169,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-enchilosito",
+      "categoryId": "empanizados",
+      "name": "El Enchilosito",
+      "description": "Relleno de res, camarón, Philadelphia y aguacate. Gratinado con togarashi y salsa de anguila.",
+      "price": 139,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "el-monchon",
+      "categoryId": "empanizados",
+      "name": "El Monchón",
+      "description": "Relleno de res, tocino, camarón, pollo, surimi, Philadelphia y aguacate. Cubierto con queso gratinado.",
+      "price": 199,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    },
+    {
+      "id": "mar-y-tierra-monchoso",
+      "categoryId": "clasicos",
+      "name": "Mar y Tierra Monchoso",
+      "description": "Empanizado, relleno de res, camarón, Philadelphia y aguacate.",
+      "price": 100,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/maki-pepino.webp"
+    },
+    {
+      "id": "moncho-tres-quesos",
+      "categoryId": "clasicos",
+      "name": "Moncho Tres Quesos",
+      "description": "Relleno de res, camarón, Philadelphia y aguacate. Queso americano y gratinado con Chihuahua.",
+      "price": 110,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/maki-pepino.webp"
+    },
+    {
+      "id": "moncho-cordon-blue",
+      "categoryId": "clasicos",
+      "name": "Moncho Cordon Blue",
+      "description": "Relleno de pollo, tocino, Philadelphia y aguacate, con queso gratinado.",
+      "price": 120,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/maki-pepino.webp"
+    },
+    {
+      "id": "monchazo",
+      "categoryId": "clasicos",
+      "name": "Monchazo",
+      "description": "Pollo, camarón, res, Philadelphia y aguacate.",
+      "price": 129,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/maki-pepino.webp"
+    },
+    {
+      "id": "moncho-camaron",
+      "categoryId": "clasicos",
+      "name": "Moncho Camarón",
+      "description": "Relleno de camarón, tocino, Philadelphia y aguacate. Gratinado con queso y tocino.",
+      "price": 139,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/maki-pepino.webp"
+    },
+    {
+      "id": "yakimeshi-monchoso",
+      "categoryId": "complementos",
+      "name": "Yakimeshi Monchoso",
+      "description": "Arroz frito estilo oriental con vegetales y tu proteína favorita.",
+      "price": 139,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "proteina"
+      ],
+      "image": "/images/muestra/arroz-frito.webp"
+    },
+    {
+      "id": "papas-monchosas",
+      "categoryId": "complementos",
+      "name": "Papas Monchosas",
+      "description": "Papas con queso gratinado, tocino y aderezo de la casa.",
+      "price": 129,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/papas-fritas.webp"
+    },
+    {
+      "id": "bomba-monchosa",
+      "categoryId": "complementos",
+      "name": "Bomba Monchosa",
+      "description": "Bola de arroz empanizada rellena de camarón y Philadelphia, con aderezo especial.",
+      "price": 129,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "rollitos-monchosos-2-pzas",
+      "categoryId": "complementos",
+      "name": "Rollitos Monchosos (2 pzas)",
+      "description": "Rellenos de Philadelphia con camarón o pollo, con aderezo especial.",
+      "price": 119,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "relleno"
+      ],
+      "image": "/images/muestra/dedos-de-queso.webp"
+    },
+    {
+      "id": "costillas-de-elote",
+      "categoryId": "complementos",
+      "name": "Costillas de Elote",
+      "description": "Costillas fritas de elote bañadas en salsa picante.",
+      "price": 69,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "alitas-monchosas-6-pzas",
+      "categoryId": "alitas",
+      "name": "Alitas Monchosas 6 pzas",
+      "description": "Alitas de pollo crujientes bañadas en la salsa de tu elección.",
+      "price": 149,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsa"
+      ],
+      "image": "/images/muestra/alitas-bufalo.webp"
+    },
+    {
+      "id": "alitas-monchosas-9-pzas",
+      "categoryId": "alitas",
+      "name": "Alitas Monchosas 9 pzas",
+      "description": "Alitas de pollo doraditas, jugosas y bañadas en la salsa de tu elección.",
+      "price": 179,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsa"
+      ],
+      "image": "/images/muestra/alitas-bufalo.webp"
+    },
+    {
+      "id": "boneless-culichi",
+      "categoryId": "alitas",
+      "name": "Boneless Culichi",
+      "description": "Trozos de pechuga empanizados y bañados en la salsa que más se te antoje.",
+      "price": 139,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "salsa"
+      ],
+      "image": "/images/muestra/boneless-bbq.webp"
+    },
+    {
+      "id": "tampico-extra",
+      "categoryId": "extras",
+      "name": "Tampico extra",
+      "description": "",
+      "price": 25,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "soya-extra",
+      "categoryId": "extras",
+      "name": "Soya extra",
+      "description": "",
+      "price": 10,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "aderezo-extra",
+      "categoryId": "extras",
+      "name": "Aderezo extra",
+      "description": "",
+      "price": 10,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "zanahoria-y-cebollin-extra-juntos",
+      "categoryId": "extras",
+      "name": "Zanahoria y cebollín extra (juntos)",
+      "description": "",
+      "price": 10,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "salsa-de-anguila-extra",
+      "categoryId": "extras",
+      "name": "Salsa de anguila extra",
+      "description": "",
+      "price": 10,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "monchote-1-2-l",
+      "categoryId": "extras",
+      "name": "Monchote ½ L",
+      "description": "Té negro servido bien frío. Refrescante y perfecto para cualquier antojo monchoso.",
+      "price": 20,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/agua-jamaica.webp"
+    },
+    {
+      "id": "monchote-1-l",
+      "categoryId": "extras",
+      "name": "Monchote 1 L",
+      "description": "Té negro servido bien frío. Refrescante y perfecto para cualquier antojo monchoso.",
+      "price": 35,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/agua-jamaica.webp"
+    },
+    {
+      "id": "charola-monchosa",
+      "categoryId": "compartir",
+      "name": "Charola Monchosa",
+      "description": "2 rollos + Alitas 6 pzas + Papas Monchosas + Monchote 1 L. Pa’ que nadie se quede con hambre.",
+      "price": 699,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/sushi-empanizado.webp"
+    }
+  ]
+}

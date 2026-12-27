@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "src": "/images/skins/monchoso/logo.png",
+    "alt": "Monchoso Roll"
+  },
+  "color": "#FF8A0A",
+  "titulo": "Monchoso Roll — Demo",
+  "kit": {
+    "cupon": {
+      "codigo": "PIDEDIRECTO",
+      "descuentoPct": 10
+    }
+  }
+}

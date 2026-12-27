@@ -1,0 +1,171 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "delivery",
+      "label": "A domicilio",
+      "price": 0,
+      "eta": "Se confirma al pedir"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-M100",
+      "createdAt": "-6",
+      "updatedAt": "-6",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Dejar con el guardia",
+        "address": "Calle Ejemplo 202, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "el-monchoso",
+          "name": "El Monchoso",
+          "quantity": 1,
+          "unitPrice": 179,
+          "variants": {},
+          "subtotal": 179
+        },
+        {
+          "productId": "papas-monchosas",
+          "name": "Papas Monchosas",
+          "quantity": 1,
+          "unitPrice": 129,
+          "variants": {},
+          "subtotal": 129
+        }
+      ],
+      "subtotal": 308,
+      "deliveryFee": 0,
+      "total": 308
+    },
+    {
+      "id": "ORD-M101",
+      "createdAt": "-18",
+      "updatedAt": "-18",
+      "status": "preparing",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "3"
+      },
+      "items": [
+        {
+          "productId": "moncho-crunch",
+          "name": "Moncho Crunch",
+          "quantity": 2,
+          "unitPrice": 159,
+          "variants": {},
+          "subtotal": 318
+        },
+        {
+          "productId": "monchote-1-l",
+          "name": "Monchote 1 L",
+          "quantity": 1,
+          "unitPrice": 35,
+          "variants": {},
+          "subtotal": 35
+        }
+      ],
+      "subtotal": 353,
+      "deliveryFee": 0,
+      "total": 353
+    },
+    {
+      "id": "ORD-M102",
+      "createdAt": "-45",
+      "updatedAt": "-45",
+      "status": "ready",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "alitas-monchosas-6-pzas",
+          "name": "Alitas Monchosas 6 pzas",
+          "quantity": 1,
+          "unitPrice": 149,
+          "variants": {},
+          "subtotal": 149
+        },
+        {
+          "productId": "yakimeshi-monchoso",
+          "name": "Yakimeshi Monchoso",
+          "quantity": 1,
+          "unitPrice": 139,
+          "variants": {},
+          "subtotal": 139
+        }
+      ],
+      "subtotal": 288,
+      "deliveryFee": 0,
+      "total": 288
+    },
+    {
+      "id": "ORD-M103",
+      "createdAt": "-120",
+      "updatedAt": "-120",
+      "status": "delivered",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "charola-monchosa",
+          "name": "Charola Monchosa",
+          "quantity": 1,
+          "unitPrice": 699,
+          "variants": {},
+          "subtotal": 699
+        }
+      ],
+      "subtotal": 699,
+      "deliveryFee": 0,
+      "total": 699
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}

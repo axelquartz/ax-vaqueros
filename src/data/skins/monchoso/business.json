@@ -1,0 +1,19 @@
+{
+  "name": "Monchoso Roll",
+  "tagline": "Sushi culichi a domicilio",
+  "description": "Demo de ejemplo del sistema de pedidos para Monchoso Roll. Los platillos y precios son los de su sitio monchosoroll.com; todo lo demás es de demostración y no se cobra nada.",
+  "founded": "",
+  "address": "Servicio a domicilio en Guadalajara, Tonalá y Tlaquepaque",
+  "phone": "+52 33 0000 0000",
+  "legalName": "Monchoso Roll (demo)",
+  "privacyPhone": "33 0000 0000",
+  "whatsapp": "523300000000",
+  "googleReviewUrl": "",
+  "coords": {
+    "lat": 20.7313,
+    "lng": -103.4079
+  },
+  "social": {},
+  "gallery": [],
+  "galleryIsSample": false
+}
