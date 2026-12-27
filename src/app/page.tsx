@@ -50,7 +50,7 @@ export default function MenuPage() {
       <AnnouncementBanner />
 
       {/* Categorías */}
-      <div className="sticky top-14 z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">
+      <div className="sticky top-[var(--alto-encabezado,3.5rem)] z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">
         <div className="max-w-[90vw] mx-auto px-4">
           <div className="flex gap-1 overflow-x-auto py-3 no-scrollbar">
             {menuData.categories.map(cat => (
