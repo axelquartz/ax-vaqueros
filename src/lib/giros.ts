@@ -8,4 +8,6 @@ export const GIROS = [
   { id: 'jukino', nombre: 'Jukino (ramen)', ruta: '/g/jukino', soloLiga: true },
   { id: 'petacon', nombre: 'El Petacón (pollo asado)', ruta: '/g/petacon', soloLiga: true },
   { id: 'monchoso', nombre: 'Monchoso Roll (sushi culichi)', ruta: '/g/monchoso', soloLiga: true },
+  /** Motor de los demos con menú propio: el menú, la marca y los datos vienen del paquete v2 (leído de la base), no de la piel. */
+  { id: 'base', nombre: 'Demo personalizado', ruta: '/g/base', soloLiga: true },
 ] as const

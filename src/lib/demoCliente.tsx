@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'r
 import { usePathname } from 'next/navigation'
 import business from '@/data/business.json'
 import type { PaqueteDemo } from '@/lib/demoPaquete'
+import { fijarCatalogoActivo } from '@/lib/catalogoActivo'
+import type { MenuData } from '@/types/menu'
 
 /**
  * Marca y datos del demo de un prospecto, disponibles para los componentes del cliente.
@@ -13,6 +15,8 @@ const DemoContext = createContext<PaqueteDemo | null>(null)
 
 export function DemoProvider({ paquete, children }: { paquete: PaqueteDemo; children: ReactNode }) {
   const pathname = usePathname()
+  // Navegador: el código que no es un componente (historial y pedidos de ejemplo) lee el menú de aquí; en el servidor no hace nada
+  fijarCatalogoActivo((paquete.menu as MenuData | undefined) ?? null)
   // Las páginas ponen el título de Vaquero's; en el demo va el del negocio.
   useEffect(() => {
     const t = setTimeout(() => { document.title = `${paquete.nombre} — Pide en línea (demo)` }, 30)

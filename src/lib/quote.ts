@@ -5,6 +5,7 @@ import { fetchMenuState } from '@/lib/menuStateServer'
 import { applyOverrides } from '@/lib/menuState'
 import hours from '@/data/hours.json'
 import { fetchDeliveryTiers } from '@/lib/deliveryZonesServer'
+import type { MenuData } from '@/types/menu'
 import { deliveryKm, feeForDistance, maxCoverageKm, type Point } from '@/lib/deliveryZones'
 
 /**
@@ -13,10 +14,11 @@ import { deliveryKm, feeForDistance, maxCoverageKm, type Point } from '@/lib/del
  */
 export async function quoteOrder(
   items: OrderLineInput[], deliveryMethod: string, coupon?: string,
-  point?: Point | null, opts: { strict?: boolean } = {},
+  point?: Point | null, opts: { strict?: boolean; /** Menú propio del demo (paquete v2); sin él, el de la piel */ menuDemo?: MenuData | null } = {},
 ) {
   const menu = await fetchMenuState()
-  const catalog = applyOverrides(menu.overrides)
+  const catalog = applyOverrides(menu.overrides, opts.menuDemo?.products)
+  const variantGroups = opts.menuDemo?.variants
 
   // Envío a domicilio: se cobra por distancia. Sin punto, la vista previa lo deja pendiente; el cobro exige el punto.
   let deliveryFee: number | undefined
@@ -35,13 +37,13 @@ export async function quoteOrder(
     }
   }
 
-  const base = priceOrder(items, deliveryMethod, catalog, null, deliveryFee)
+  const base = priceOrder(items, deliveryMethod, catalog, null, deliveryFee, variantGroups)
   const promos = await fetchPromotions()
   const promo = pickPromotion(
     promos, base.lines.map(l => ({ productId: l.productId, subtotal: l.subtotal })),
     catalog, new Date(), hours.timezone, coupon,
   )
-  return { priced: priceOrder(items, deliveryMethod, catalog, promo, deliveryFee), menu, deliveryPending }
+  return { priced: priceOrder(items, deliveryMethod, catalog, promo, deliveryFee, variantGroups), menu, deliveryPending }
 }
 
 /** Ubicación fuera de la cobertura de envío */

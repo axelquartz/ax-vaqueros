@@ -3,6 +3,7 @@
 import { withBase } from '@/lib/basePath'
 import { useEffect, useMemo, useState } from 'react'
 import { applyOverrides, EMPTY_MENU_STATE, type MenuState } from '@/lib/menuState'
+import { useCatalogo } from '@/hooks/useCatalogo'
 import type { Product } from '@/types/menu'
 
 /**
@@ -10,6 +11,7 @@ import type { Product } from '@/types/menu'
  * falla) se usa el catálogo tal cual; se actualiza al volver a la pestaña.
  */
 export function useMenu(): { products: Product[]; ordersPaused: boolean } {
+  const base = useCatalogo().products // por contexto: igual en el servidor y en el navegador (sin parpadeo del menú de la piel)
   const [state, setState] = useState<MenuState>(EMPTY_MENU_STATE)
   useEffect(() => {
     const load = () =>
@@ -22,6 +24,6 @@ export function useMenu(): { products: Product[]; ordersPaused: boolean } {
     document.addEventListener('visibilitychange', onVisible)
     return () => document.removeEventListener('visibilitychange', onVisible)
   }, [])
-  const products = useMemo(() => applyOverrides(state.overrides), [state.overrides])
+  const products = useMemo(() => applyOverrides(state.overrides, base), [state.overrides, base])
   return { products, ordersPaused: state.ordersPaused }
 }

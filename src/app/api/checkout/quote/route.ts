@@ -4,6 +4,7 @@ import { PricingError, type OrderLineInput } from '@/lib/pricing'
 import { CouponError } from '@/lib/promotions'
 import { DeliveryZoneError, quoteOrder } from '@/lib/quote'
 import { validPoint } from '@/lib/deliveryZones'
+import { menuDelDemoActual } from '@/lib/demoPaquete'
 
 /** Vista previa del descuento (promo automática o cupón) para el carrito */
 export async function POST(req: NextRequest) {
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   try { body = await req.json() } catch { return NextResponse.json({ error: 'Solicitud inválida' }, { status: 400 }) }
   try {
     const { priced, deliveryPending } = await quoteOrder(
-      body.items, body.deliveryMethod, typeof body.coupon === 'string' ? body.coupon : undefined, validPoint(body.lat, body.lng),
+      body.items, body.deliveryMethod, typeof body.coupon === 'string' ? body.coupon : undefined, validPoint(body.lat, body.lng), { menuDemo: await menuDelDemoActual() },
     )
     return NextResponse.json({
       discount: priced.discount, promoName: priced.promoName ?? null, total: priced.total,

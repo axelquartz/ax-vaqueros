@@ -9,11 +9,13 @@
  */
 import { hexValido } from '@/lib/brand'
 import { GIROS } from '@/lib/giros'
+import type { MenuData } from '@/types/menu'
 
 export type GiroDemo = (typeof GIROS)[number]['id']
 
 export interface PaqueteDemo {
-  v: 1
+  /** 1 = menú de muestra del giro (piel compilada); 2 = menú propio del negocio dentro del paquete */
+  v: 1 | 2
   nombre: string
   /** Giro en el que abre el demo del prospecto (las demás partes del paquete no cambian). Sin él: el de alitas de la raíz. */
   giro: GiroDemo
@@ -24,6 +26,8 @@ export interface PaqueteDemo {
   historia: string
   ficha: { vende: string; direccion: string; horario: string }
   fotos: { url: string; descripcion: string }[]
+  /** Solo v2: menú propio del negocio (categorías, platillos con precio y foto, opciones). */
+  menu?: MenuData
 }
 
 export const COOKIE_DEMO = 'ax_demo'
@@ -46,10 +50,58 @@ export function logoValido(dataUrl: string): boolean {
   return !!m && Math.floor((m[2].length * 3) / 4) <= MAX_LOGO_BYTES
 }
 
+
+const MAX_CATEGORIAS = 12
+const MAX_PRODUCTOS = 120
+const MAX_GRUPOS = 12
+const MAX_OPCIONES = 24
+const slug = (v: unknown, max = 60) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+const idValido = (v: string) => /^[a-z0-9][a-z0-9-]{0,59}$/.test(v)
+const precioValido = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 5000
+/** Foto de un platillo: del banco de muestra del sitio, o https (se usa dentro de <img>, nunca se ejecuta). */
+const fotoValida = (v: unknown): string | null =>
+  typeof v === 'string' && (/^\/images\/muestra\/[a-z0-9-]+\.webp$/.test(v) || /^https:\/\/[^\s"'<>]{1,580}$/i.test(v)) ? v : null
+
+/** Valida y recorta el menú propio de un demo (v2). Devuelve null si no sirve (sin platillos válidos). Lo que no cumple se descarta. */
+export function sanearMenu(raw: unknown): MenuData | null {
+  const m = obj(raw)
+  const categories = (Array.isArray(m.categories) ? m.categories : []).slice(0, MAX_CATEGORIAS + 1).map(c => {
+    const o = obj(c); return { id: slug(o.id), label: slug(o.label, 60), emoji: slug(o.emoji, 8) || '🍽️' }
+  }).filter(c => idValido(c.id) && c.label)
+  const variants: MenuData['variants'] = {}
+  for (const [id, g] of Object.entries(obj(m.variants)).slice(0, MAX_GRUPOS)) {
+    const o = obj(g)
+    const options = (Array.isArray(o.options) ? o.options : []).slice(0, MAX_OPCIONES).map(x => {
+      const q = obj(x); return { id: slug(q.id), label: slug(q.label, 60), price: q.price }
+    }).filter((x): x is { id: string; label: string; price: number } => idValido(x.id) && !!x.label && precioValido(x.price))
+    if (!idValido(id) || !slug(o.label, 60) || options.length === 0) continue
+    variants[id] = { label: slug(o.label, 60), required: o.required === true, multi: o.multi === true, options }
+  }
+  const ids = new Set(categories.map(c => c.id))
+  const vistos = new Set<string>()
+  const products = (Array.isArray(m.products) ? m.products : []).slice(0, MAX_PRODUCTOS).map(x => {
+    const o = obj(x)
+    return {
+      id: slug(o.id), categoryId: slug(o.categoryId), name: slug(o.name, 80), description: slug(o.description, 320),
+      price: o.price, available: o.available !== false, featured: o.featured === true,
+      variantGroups: (Array.isArray(o.variantGroups) ? o.variantGroups : []).filter((g): g is string => typeof g === 'string' && g in variants),
+      image: fotoValida(o.image),
+    }
+  }).filter((p): p is typeof p & { price: number } => {
+    if (!idValido(p.id) || vistos.has(p.id) || !p.name || !ids.has(p.categoryId) || !precioValido(p.price)) return false
+    vistos.add(p.id); return true
+  })
+  if (products.length === 0) return null
+  const conPlatillos = new Set(products.map(p => p.categoryId))
+  const cats = categories.filter(c => c.id === 'todos' || conPlatillos.has(c.id))
+  if (!cats.some(c => c.id === 'todos')) cats.unshift({ id: 'todos', label: 'Todos', emoji: '🍽️' })
+  return { categories: cats.slice(0, MAX_CATEGORIAS), variants, products }
+}
+
 /** Convierte lo que llegó de la base en un paquete seguro, o null si no sirve (formato, color o logo inválidos). */
 export function sanearPaquete(raw: unknown): PaqueteDemo | null {
   const r = obj(raw)
-  if (r.v !== 1) return null
+  if (r.v !== 1 && r.v !== 2) return null
   const nombre = texto(r.nombre, 80)
   const color = hexValido(typeof r.color === 'string' ? r.color : null)
   const logo = typeof r.logo === 'string' ? r.logo.trim() : ''
@@ -59,15 +111,18 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     .map(x => ({ url: texto(obj(x).url, 600), descripcion: texto(obj(x).descripcion, 160) }))
     .filter(x => /^https:\/\/[^\s"'<>]+$/i.test(x.url))
     .slice(0, MAX_FOTOS)
+  const menu = r.v === 2 ? sanearMenu(r.menu) : null
+  if (r.v === 2 && !menu) return null // un paquete v2 sin menú válido no se muestra (no se mezcla con un menú de muestra)
   return {
-    v: 1,
-    giro: giroValido(r.giro),
+    v: menu ? 2 : 1,
+    giro: menu ? 'base' : giroValido(r.giro),
     nombre,
     color,
     logo,
     historia: texto(r.historia, 700),
     ficha: { vende: texto(f.vende, 240), direccion: texto(f.direccion, 240), horario: texto(f.horario, 240) },
     fotos,
+    ...(menu ? { menu } : {}),
   }
 }
 
@@ -146,4 +201,14 @@ export async function registrarApertura(clave: string, veces: number, ahora: Dat
 export function logoComoImagen(paquete: PaqueteDemo): { tipo: string; bytes: Buffer } | null {
   const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(paquete.logo)
   return m ? { tipo: m[1], bytes: Buffer.from(m[2], 'base64') } : null
+}
+
+/** Menú propio (paquete v2) del demo que está viendo esta visita, para validar precios en el servidor; null si no hay demo con menú propio. */
+export async function menuDelDemoActual(): Promise<MenuData | null> {
+  if (process.env.NEXT_PUBLIC_DEMO_MODE !== '1') return null
+  const { cookies } = await import('next/headers')
+  const clave = (await cookies()).get(COOKIE_DEMO)?.value
+  if (!claveValida(clave)) return null
+  const lectura = await leerPaquete(clave)
+  return lectura.estado === 'ok' ? (lectura.paquete.menu ?? null) : null
 }

@@ -1,4 +1,4 @@
-import menuData from '@/data/menu.json'
+import { catalogoActivo } from '@/lib/catalogoActivo'
 import ordersData from '@/data/orders.json'
 import type { Product, VariantGroup } from '@/types/menu'
 import type { AppliedPromo } from '@/lib/promotions'
@@ -50,12 +50,13 @@ export class PricingError extends Error {
   }
 }
 
-const products = menuData.products as Product[]
-const variantGroups = menuData.variants as Record<string, VariantGroup>
 
 const splitIds = (value: string) => value.split(',').map(s => s.trim()).filter(Boolean)
 
-export function priceLine(input: OrderLineInput, catalog: Product[] = products): PricedLine {
+export function priceLine(
+  input: OrderLineInput, catalog: Product[] = catalogoActivo().products,
+  variantGroups: Record<string, VariantGroup> = catalogoActivo().variants,
+): PricedLine {
   const product = catalog.find(p => p.id === input.productId)
   if (!product) throw new PricingError(`Producto desconocido: ${input.productId}`)
   if (!product.available) throw new PricingError(`${product.name} no está disponible`)
@@ -123,14 +124,16 @@ export function getDeliveryFee(deliveryMethod: string): number {
 }
 
 export function priceOrder(
-  items: OrderLineInput[], deliveryMethod: string, catalog: Product[] = products, promo: AppliedPromo | null = null,
+  items: OrderLineInput[], deliveryMethod: string, catalog: Product[] = catalogoActivo().products, promo: AppliedPromo | null = null,
   /** Envío calculado por distancia (solo domicilio); si no, el fijo del método */
   deliveryFeeOverride?: number,
+  /** Grupos de opciones del menú (por omisión, los del menú activo) */
+  variantGroups?: Record<string, VariantGroup>,
 ): PricedOrder {
   if (!Array.isArray(items) || items.length === 0) throw new PricingError('El pedido está vacío')
   if (items.length > MAX_LINES) throw new PricingError('Demasiados productos en un pedido')
 
-  const lines = items.map(item => priceLine(item, catalog))
+  const lines = items.map(item => priceLine(item, catalog, variantGroups))
   const subtotal = lines.reduce((sum, l) => sum + l.subtotal, 0)
   const methodFee = getDeliveryFee(deliveryMethod)
   const deliveryFee = deliveryMethod === 'delivery' && deliveryFeeOverride !== undefined ? deliveryFeeOverride : methodFee

@@ -1,15 +1,13 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import menuData from '@/data/menu.json'
+import { useCatalogo } from '@/hooks/useCatalogo'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { getBrowserSupabase } from '@/lib/supabase/browser'
 import { COLUMNS, rowToPromotion } from '@/lib/promotionRows'
 import hours from '@/data/hours.json'
 import { normalizeCode, promoStatus, type Promotion, type PromoStatus } from '@/lib/promotions'
 
-const categories = menuData.categories.filter(c => c.id !== 'todos')
-const products = menuData.products
 // Lunes primero, como se lee en México (0 = domingo en la base)
 const DAYS = [{ v: 1, l: 'L' }, { v: 2, l: 'M' }, { v: 3, l: 'X' }, { v: 4, l: 'J' }, { v: 5, l: 'V' }, { v: 6, l: 'S' }, { v: 0, l: 'D' }]
 const DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
@@ -36,7 +34,7 @@ const STATUS: Record<PromoStatus, { label: string; cls: string }> = {
 
 const field = 'min-h-11 w-full rounded-lg border border-border bg-elevated px-3 text-foreground text-sm'
 
-function describe(p: Promotion): string {
+function describe(p: Promotion, categories: { id: string; label: string }[], products: { id: string; name: string }[]): string {
   const what = p.kind === 'percent' ? `${p.value}%` : `$${p.value}`
   const where = p.scope === 'order' ? 'del pedido'
     : p.scope === 'category' ? `en ${categories.find(c => c.id === p.target)?.label ?? p.target}`
@@ -53,6 +51,9 @@ function describe(p: Promotion): string {
 
 /** Promociones (se aplican solas) y cupones (con código): el dueño las administra sin pedir soporte */
 export function PromoEditor() {
+  const menuData = useCatalogo()
+  const categories = menuData.categories.filter(c => c.id !== 'todos')
+  const products = menuData.products
   const [promos, setPromos] = useState<Promotion[]>([])
   const [form, setForm] = useState<Form>(EMPTY)
   const [open, setOpen] = useState(false)
@@ -208,7 +209,7 @@ export function PromoEditor() {
                 <p className={`text-sm truncate ${st.status === 'paused' || st.status === 'expired' ? 'text-muted' : 'text-foreground'}`}>
                   {p.name} {p.code && <span className="ml-1 rounded bg-elevated border border-border px-1.5 py-0.5 text-xs tabular">{p.code}</span>}
                 </p>
-                <p className="text-muted text-xs mt-0.5">{describe(p)}</p>
+                <p className="text-muted text-xs mt-0.5">{describe(p, categories, products)}</p>
                 <p className="mt-1.5 flex flex-wrap items-center gap-2">
                   <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${badge.cls}`}>{badge.label}</span>
                   {st.note && <span className="text-muted text-xs">{st.note}</span>}

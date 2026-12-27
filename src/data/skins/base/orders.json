@@ -1,0 +1,201 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "pickup",
+      "label": "Recoger en mostrador",
+      "price": 0,
+      "eta": "15–20 min"
+    },
+    {
+      "id": "table",
+      "label": "Mesa",
+      "price": 0,
+      "eta": "10–15 min"
+    },
+    {
+      "id": "delivery",
+      "label": "Domicilio",
+      "price": 45,
+      "eta": "35–50 min"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-G100",
+      "createdAt": "-6",
+      "updatedAt": "-6",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Dejar con el guardia",
+        "address": "Calle Ejemplo 202, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "capuchino",
+          "name": "Capuchino",
+          "quantity": 2,
+          "unitPrice": 76,
+          "variants": {
+            "tam_cafe": "Mediano (12 oz)",
+            "leche": "Avena"
+          },
+          "subtotal": 152
+        },
+        {
+          "productId": "croissant",
+          "name": "Croissant de mantequilla",
+          "quantity": 2,
+          "unitPrice": 58,
+          "variants": {},
+          "subtotal": 116
+        }
+      ],
+      "subtotal": 268,
+      "deliveryFee": 45,
+      "total": 313
+    },
+    {
+      "id": "ORD-G101",
+      "createdAt": "-10",
+      "updatedAt": "-10",
+      "status": "confirmed",
+      "deliveryMethod": "table",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "3"
+      },
+      "items": [
+        {
+          "productId": "latte",
+          "name": "Latte",
+          "quantity": 1,
+          "unitPrice": 75,
+          "variants": {
+            "tam_cafe": "Grande (16 oz)",
+            "leche": "Entera"
+          },
+          "subtotal": 75
+        },
+        {
+          "productId": "cheesecake",
+          "name": "Rebanada de cheesecake",
+          "quantity": 1,
+          "unitPrice": 72,
+          "variants": {},
+          "subtotal": 72
+        }
+      ],
+      "subtotal": 147,
+      "deliveryFee": 0,
+      "total": 147
+    },
+    {
+      "id": "ORD-G102",
+      "createdAt": "-15",
+      "updatedAt": "-15",
+      "status": "preparing",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "frappe",
+          "name": "Frappé de caramelo",
+          "quantity": 1,
+          "unitPrice": 78,
+          "variants": {
+            "tam_frio": "Mediano (12 oz)"
+          },
+          "subtotal": 78
+        },
+        {
+          "productId": "galletas",
+          "name": "Galletas de chispas",
+          "quantity": 2,
+          "unitPrice": 45,
+          "variants": {},
+          "subtotal": 90
+        }
+      ],
+      "subtotal": 168,
+      "deliveryFee": 0,
+      "total": 168
+    },
+    {
+      "id": "ORD-G103",
+      "createdAt": "-45",
+      "updatedAt": "-45",
+      "status": "delivered",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "americano",
+          "name": "Americano",
+          "quantity": 1,
+          "unitPrice": 45,
+          "variants": {
+            "tam_cafe": "Chico (8 oz)"
+          },
+          "subtotal": 45
+        },
+        {
+          "productId": "pay-limon",
+          "name": "Pay de limón",
+          "quantity": 1,
+          "unitPrice": 65,
+          "variants": {},
+          "subtotal": 65
+        }
+      ],
+      "subtotal": 110,
+      "deliveryFee": 0,
+      "total": 110
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}

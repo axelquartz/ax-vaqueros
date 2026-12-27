@@ -4,12 +4,12 @@
 // Uso: node scripts/demo-gateway.mjs [puerto]   (por defecto 3100)
 import http from 'node:http'
 
-const GIROS = { brasa: 3111, grano: 3112, dulce: 3113, jukino: 3114, petacon: 3115, monchoso: 3116 }
+const GIROS = { brasa: 3111, grano: 3112, dulce: 3113, jukino: 3114, petacon: 3115, monchoso: 3116, base: 3117 }
 const RAIZ = 3110
 const port = Number(process.argv[2] ?? 3100)
 
 http.createServer((req, res) => {
-  const giro = /^\/g\/(brasa|grano|dulce|jukino|petacon|monchoso)(?=\/|\?|$)/.exec(req.url ?? '')?.[1]
+  const giro = /^\/g\/(brasa|grano|dulce|jukino|petacon|monchoso|base)(?=\/|\?|$)/.exec(req.url ?? '')?.[1]
   const proxy = http.request(
     { host: '127.0.0.1', port: giro ? GIROS[giro] : RAIZ, path: req.url, method: req.method, headers: req.headers },
     r => { res.writeHead(r.statusCode ?? 502, r.headers); r.pipe(res) },

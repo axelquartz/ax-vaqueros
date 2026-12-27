@@ -1,4 +1,4 @@
-import menuData from '@/data/menu.json'
+import { catalogoActivo } from '@/lib/catalogoActivo'
 import hoursData from '@/data/hours.json'
 import { priceOrder, type OrderLineInput } from '@/lib/pricing'
 import type { Product, VariantGroup } from '@/types/menu'
@@ -16,8 +16,8 @@ import { IS_DEMO } from '@/lib/demo'
 /** Un año: alcanza para comparar 6 meses contra los 6 anteriores */
 export const HISTORY_DAYS = 365
 
-const products = (menuData.products as Product[]).filter(p => p.available)
-const variants = menuData.variants as Record<string, VariantGroup>
+const productosActivos = () => (catalogoActivo().products as Product[]).filter(p => p.available)
+const gruposActivos = () => catalogoActivo().variants as Record<string, VariantGroup>
 
 /** Peso relativo de cada producto (los platos fuertes se piden más) */
 const WEIGHT: Record<string, number> = {
@@ -57,6 +57,7 @@ function pickWeighted<T>(rand: () => number, entries: [T, number][]): T {
 }
 
 function line(rand: () => number, product: Product, quantity: number): OrderLineInput {
+  const variants = gruposActivos()
   const selectedVariants: Record<string, string> = {}
   for (const groupId of product.variantGroups) {
     const group = variants[groupId]
@@ -73,6 +74,7 @@ function toMinutes(hhmm: string) {
 
 /** Pedidos de un día. `until` limita el día actual a lo que ya pasó. */
 function ordersForDay(day: Date, until: number, folioStart: number, scale: number): Order[] {
+  const products = productosActivos()
   // Demo: el negocio "abre" todos los días para que el dashboard tenga datos cada día;
   // el sitio real usa su horario (solo se genera historial en días de servicio)
   const schedule = IS_DEMO

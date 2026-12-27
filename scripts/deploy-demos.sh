@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publica el sitio de demos (ax-demos-axrobles) con los cuatro giros en el MISMO sitio de Netlify.
 #
-# Cómo funciona: cada giro se compila con su prefijo (/g/brasa, /g/grano, /g/dulce, /g/jukino, /g/petacon, /g/monchoso) y se sube como un deploy con alias
+# Cómo funciona: cada giro se compila con su prefijo (/g/brasa, /g/grano, /g/dulce, /g/jukino, /g/petacon, /g/monchoso, /g/base) y se sube como un deploy con alias
 # del mismo sitio (https://<giro>--ax-demos-axrobles.netlify.app). Luego el deploy de producción (alitas + /d/<clave> de
 # prospectos) lleva reglas que reenvían /g/<giro>/* al deploy de ese giro, así que todo se ve bajo un solo dominio.
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 SITE_ID=3987a6aa-d385-4e5e-b08f-89677313be9c
 SITE=ax-demos-axrobles
 RAMA="${1:-demos-express}"
-GIROS=(brasa grano dulce jukino petacon monchoso)
+GIROS=(brasa grano dulce jukino petacon monchoso base)
 DIR=${TMPDIR:-/tmp}/deploy-demos-src
 
 echo "1/4 Clon limpio de $RAMA en $DIR"

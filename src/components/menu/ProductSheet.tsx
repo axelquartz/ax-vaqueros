@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/Button'
 import { useCart } from '@/context/CartContext'
-import menuData from '@/data/menu.json'
+import { useCatalogo } from '@/hooks/useCatalogo'
 import { SampleTag } from './SampleTag'
 import type { Product, VariantGroup, VariantOption } from '@/types/menu'
 
@@ -21,6 +21,7 @@ interface ResolvedGroup extends VariantGroup {
 
 export function ProductSheet({ product: incoming, onClose }: ProductSheetProps) {
   const { addItem } = useCart()
+  const menuData = useCatalogo()
 
   // Conserva el último producto mientras corre la animación de salida
   const [product, setProduct] = useState<Product | null>(incoming)

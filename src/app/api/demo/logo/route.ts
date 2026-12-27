@@ -13,6 +13,6 @@ export async function GET() {
   const logo = logoComoImagen(lectura.paquete)
   if (!logo) return new NextResponse(null, { status: 404 })
   return new NextResponse(new Uint8Array(logo.bytes), {
-    headers: { 'content-type': logo.tipo, 'cache-control': 'private, max-age=300', 'x-content-type-options': 'nosniff' },
+    headers: { 'content-type': logo.tipo, 'cache-control': 'private, max-age=300', 'vary': 'Cookie', 'x-content-type-options': 'nosniff' },
   })
 }

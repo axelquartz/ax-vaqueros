@@ -1,6 +1,6 @@
 'use client'
 
-import menuData from '@/data/menu.json'
+import { useCatalogo } from '@/hooks/useCatalogo'
 import type { Product } from '@/types/menu'
 import { SampleTag } from './SampleTag'
 
@@ -12,6 +12,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, onSelect, paused = false }: ProductCardProps) {
+  const menuData = useCatalogo()
   return (
     <div
       className={[

@@ -1,0 +1,287 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "☕"
+    },
+    {
+      "id": "calientes",
+      "label": "Café caliente",
+      "emoji": "☕"
+    },
+    {
+      "id": "frios",
+      "label": "Fríos",
+      "emoji": "🧊"
+    },
+    {
+      "id": "alimentos",
+      "label": "Alimentos",
+      "emoji": "🥐"
+    },
+    {
+      "id": "postres",
+      "label": "Postres",
+      "emoji": "🍰"
+    }
+  ],
+  "variants": {
+    "tam_cafe": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "chico",
+          "label": "Chico (8 oz)",
+          "price": 0
+        },
+        {
+          "id": "mediano",
+          "label": "Mediano (12 oz)",
+          "price": 8
+        },
+        {
+          "id": "grande",
+          "label": "Grande (16 oz)",
+          "price": 15
+        }
+      ]
+    },
+    "leche": {
+      "label": "Leche",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "entera",
+          "label": "Entera",
+          "price": 0
+        },
+        {
+          "id": "deslactosada",
+          "label": "Deslactosada",
+          "price": 0
+        },
+        {
+          "id": "avena",
+          "label": "Avena",
+          "price": 10
+        },
+        {
+          "id": "almendra",
+          "label": "Almendra",
+          "price": 10
+        }
+      ]
+    },
+    "extras_cafe": {
+      "label": "Extras",
+      "required": false,
+      "multi": true,
+      "options": [
+        {
+          "id": "shot",
+          "label": "Shot extra de espresso",
+          "price": 15
+        },
+        {
+          "id": "vainilla",
+          "label": "Jarabe de vainilla",
+          "price": 10
+        },
+        {
+          "id": "caramelo",
+          "label": "Jarabe de caramelo",
+          "price": 10
+        },
+        {
+          "id": "crema",
+          "label": "Crema batida",
+          "price": 10
+        }
+      ]
+    },
+    "tam_frio": {
+      "label": "Tamaño",
+      "required": true,
+      "multi": false,
+      "options": [
+        {
+          "id": "mediano",
+          "label": "Mediano (12 oz)",
+          "price": 0
+        },
+        {
+          "id": "grande",
+          "label": "Grande (16 oz)",
+          "price": 12
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "espresso",
+      "categoryId": "calientes",
+      "name": "Espresso",
+      "description": "Doble shot de espresso de tueste medio.",
+      "price": 38,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/espresso.webp"
+    },
+    {
+      "id": "americano",
+      "categoryId": "calientes",
+      "name": "Americano",
+      "description": "Espresso con agua caliente.",
+      "price": 45,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_cafe",
+        "extras_cafe"
+      ],
+      "image": "/images/muestra/espresso.webp"
+    },
+    {
+      "id": "capuchino",
+      "categoryId": "calientes",
+      "name": "Capuchino",
+      "description": "Espresso con leche vaporizada y espuma.",
+      "price": 58,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "tam_cafe",
+        "leche",
+        "extras_cafe"
+      ],
+      "image": "/images/muestra/capuchino.webp"
+    },
+    {
+      "id": "latte",
+      "categoryId": "calientes",
+      "name": "Latte",
+      "description": "Espresso con mucha leche cremosa y arte latte.",
+      "price": 60,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "tam_cafe",
+        "leche",
+        "extras_cafe"
+      ],
+      "image": "/images/muestra/capuchino.webp"
+    },
+    {
+      "id": "frappe",
+      "categoryId": "frios",
+      "name": "Frappé de caramelo",
+      "description": "Café, caramelo y hielo licuado con crema.",
+      "price": 78,
+      "available": true,
+      "featured": true,
+      "variantGroups": [
+        "tam_frio",
+        "extras_cafe"
+      ],
+      "image": "/images/muestra/frappe-caramelo.webp"
+    },
+    {
+      "id": "horchata",
+      "categoryId": "frios",
+      "name": "Horchata fría",
+      "description": "Horchata con canela sobre hielo.",
+      "price": 45,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_frio"
+      ],
+      "image": "/images/muestra/horchata.webp"
+    },
+    {
+      "id": "agua-jamaica",
+      "categoryId": "frios",
+      "name": "Agua de jamaica",
+      "description": "Agua fresca de jamaica con limón.",
+      "price": 38,
+      "available": true,
+      "featured": false,
+      "variantGroups": [
+        "tam_frio"
+      ],
+      "image": "/images/muestra/agua-jamaica.webp"
+    },
+    {
+      "id": "croissant",
+      "categoryId": "alimentos",
+      "name": "Croissant de mantequilla",
+      "description": "Horneado al momento.",
+      "price": 58,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/croissant.webp"
+    },
+    {
+      "id": "pan-ajo",
+      "categoryId": "alimentos",
+      "name": "Pan de ajo con queso",
+      "description": "Pan artesanal gratinado con queso y perejil.",
+      "price": 68,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/pan-de-ajo-queso.webp"
+    },
+    {
+      "id": "cheesecake",
+      "categoryId": "postres",
+      "name": "Rebanada de cheesecake",
+      "description": "Con fresas y crema.",
+      "price": 72,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": "/images/muestra/cheesecake-fresa.webp"
+    },
+    {
+      "id": "pastel-chocolate",
+      "categoryId": "postres",
+      "name": "Pastel de chocolate",
+      "description": "Rebanada de pastel de chocolate.",
+      "price": 68,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/pastel-chocolate.webp"
+    },
+    {
+      "id": "galletas",
+      "categoryId": "postres",
+      "name": "Galletas de chispas",
+      "description": "Grandes, suaves y con chocolate.",
+      "price": 45,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/galletas-chispas.webp"
+    },
+    {
+      "id": "pay-limon",
+      "categoryId": "postres",
+      "name": "Pay de limón",
+      "description": "Con merengue ligeramente tostado.",
+      "price": 65,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": "/images/muestra/pay-de-limon.webp"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ describe('prefijo por giro', () => {
   it('los giros de la cinta coinciden con las pieles que existen', async () => {
     const { GIROS } = await import('@/lib/giros')
     const { existsSync } = await import('node:fs')
-    expect(GIROS.map(g => g.id)).toEqual(['vaquero', 'brasa', 'grano', 'dulce', 'jukino', 'petacon', 'monchoso'])
+    expect(GIROS.map(g => g.id)).toEqual(['vaquero', 'brasa', 'grano', 'dulce', 'jukino', 'petacon', 'monchoso', 'base'])
     for (const g of GIROS.filter(g => g.id !== 'vaquero')) {
       expect(g.ruta).toBe(`/g/${g.id}`)
       expect(existsSync(`src/data/skins/${g.id}/menu.json`)).toBe(true)

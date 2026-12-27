@@ -3,6 +3,7 @@ import { rateLimit, TOO_MANY } from '@/lib/rateLimit'
 import { PricingError, type OrderLineInput, type PricedOrder } from '@/lib/pricing'
 import { CouponError } from '@/lib/promotions'
 import { DeliveryZoneError, quoteOrder } from '@/lib/quote'
+import { menuDelDemoActual } from '@/lib/demoPaquete'
 import { validPoint } from '@/lib/deliveryZones'
 import { getStoreStatusText, isStoreOpen } from '@/lib/storeHours'
 import { isServerSupabaseConfigured } from '@/lib/supabase/config'
@@ -123,7 +124,7 @@ export async function POST(req: NextRequest) {
   try {
     priced = (await quoteOrder(
       items, deliveryMethod, typeof coupon === 'string' ? coupon : undefined,
-      validPoint(customer.lat, customer.lng), { strict: true },
+      validPoint(customer.lat, customer.lng), { strict: true, menuDemo: await menuDelDemoActual() },
     )).priced
   } catch (err) {
     if (err instanceof CouponError) return badRequest(err.message)

@@ -8,7 +8,7 @@ import { AnnouncementBanner } from '@/components/layout/AnnouncementBanner'
 import { TopBanner } from '@/components/layout/TopBanner'
 import { useCart } from '@/context/CartContext'
 import { isStoreOpen, getStoreStatusText } from '@/lib/storeHours'
-import menuData from '@/data/menu.json'
+import { useCatalogo } from '@/hooks/useCatalogo'
 import { useMenu } from '@/hooks/useMenu'
 import type { Product } from '@/types/menu'
 import { SiteHeader } from '@/components/layout/SiteHeader'
@@ -25,6 +25,7 @@ export default function MenuPage() {
     setStoreStatus(getStoreStatusText())
   }, [])
 
+  const menuData = useCatalogo()
   const { products: catalog, ordersPaused } = useMenu()
   const products = catalog.filter(
     p => (activeCategory === 'todos' || p.categoryId === activeCategory) && p.available

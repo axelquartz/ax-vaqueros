@@ -1,4 +1,4 @@
-import menuData from '@/data/menu.json'
+import { catalogoActivo } from '@/lib/catalogoActivo'
 import ordersData from '@/data/orders.json'
 import hoursData from '@/data/hours.json'
 import type { Order } from '@/types/order'
@@ -189,7 +189,7 @@ export function topProducts(orders: Order[], limit = 5): ProductStat[] {
     for (const item of o.items) {
       const stat = map.get(item.productId) ?? {
         productId: item.productId,
-        name: menuData.products.find(p => p.id === item.productId)?.name ?? item.name,
+        name: catalogoActivo().products.find(p => p.id === item.productId)?.name ?? item.name,
         units: 0,
         revenue: 0,
       }

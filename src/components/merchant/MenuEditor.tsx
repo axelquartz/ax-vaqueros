@@ -1,17 +1,18 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import menuData from '@/data/menu.json'
+import { useCatalogo } from '@/hooks/useCatalogo'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { getBrowserSupabase } from '@/lib/supabase/browser'
 import { applyOverrides, type ProductOverride } from '@/lib/menuState'
 import type { Product } from '@/types/menu'
 
-const catalog = menuData.products as Product[]
-const categories = menuData.categories.filter(c => c.id !== 'todos')
 
 /** Precios y disponibilidad del día: se guardan al cambiar y se ven al instante en el menú */
 export function MenuEditor() {
+  const menuData = useCatalogo()
+  const catalog = menuData.products as Product[]
+  const categories = menuData.categories.filter(c => c.id !== 'todos')
   const [overrides, setOverrides] = useState<ProductOverride[]>([])
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState<string | null>(null)

@@ -3,20 +3,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCart } from '@/context/CartContext'
 import { useMenu } from '@/hooks/useMenu'
-import menuData from '@/data/menu.json'
+import { useCatalogo } from '@/hooks/useCatalogo'
+import { catalogoActivo } from '@/lib/catalogoActivo'
+import { useDemo } from '@/lib/demoCliente'
 import upsellData from '@/data/upsell.json'
 import type { Product, VariantGroup } from '@/types/menu'
 
-const variants = menuData.variants as Record<string, VariantGroup>
-
-export function hasRequiredVariants(product: Product): boolean {
+export function hasRequiredVariants(product: Product, variants: Record<string, VariantGroup> = catalogoActivo().variants): boolean {
   return product.variantGroups.some(id => variants[id]?.required)
 }
 
+/** Sugerencias del menú de un demo (sin lista propia): los 4 productos más baratos, sin opciones obligatorias. */
+function sugerenciasDeMenu(catalog: Product[], variants: Record<string, VariantGroup>): string[] {
+  return [...catalog].filter(p => p.available && !hasRequiredVariants(p, variants)).sort((a, b) => a.price - b.price).slice(0, 4).map(p => p.id)
+}
+
 /** Productos sugeridos que aún no están en el carrito, en el orden configurado */
-export function pickUpsell(cartProductIds: string[], catalog: Product[] = menuData.products as Product[]): Product[] {
+export function pickUpsell(
+  cartProductIds: string[], catalog: Product[] = catalogoActivo().products,
+  /** Menú propio del demo: sin lista de sugerencias propia, se sugieren sus productos más baratos */
+  menuDemo?: { variants: Record<string, VariantGroup> } | null,
+): Product[] {
   const inCart = new Set(cartProductIds)
-  return upsellData.productIds
+  const ids = menuDemo ? sugerenciasDeMenu(catalog, menuDemo.variants) : upsellData.productIds
+  return ids
     .map(id => catalog.find(p => p.id === id))
     .filter((p): p is Product => !!p && p.available && !inCart.has(p.id))
     .slice(0, upsellData.maxItems)
@@ -30,9 +40,10 @@ export function pickUpsell(cartProductIds: string[], catalog: Product[] = menuDa
 export function Upsell({ onOpenProduct }: { onOpenProduct: (p: Product) => void }) {
   const { items, addItem } = useCart()
   const { products: catalog } = useMenu()
+  const menuDemo = useDemo()?.menu ?? null
   // Lista fija al montar: lo recién agregado se queda visible con su ✓
   const [initialCart] = useState(() => items.map(i => i.productId))
-  const products = useMemo(() => pickUpsell(initialCart, catalog), [initialCart, catalog])
+  const products = useMemo(() => pickUpsell(initialCart, catalog, menuDemo), [initialCart, catalog, menuDemo])
   const [justAdded, setJustAdded] = useState<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
