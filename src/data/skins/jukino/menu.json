@@ -1,0 +1,159 @@
+{
+  "categories": [
+    {
+      "id": "todos",
+      "label": "Todos",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "ramen",
+      "label": "Ramen",
+      "emoji": "🍜"
+    },
+    {
+      "id": "dumplings",
+      "label": "Dumplings y gyozas",
+      "emoji": "🥟"
+    },
+    {
+      "id": "acompanar",
+      "label": "Para acompañar",
+      "emoji": "🍚"
+    }
+  ],
+  "variants": {},
+  "products": [
+    {
+      "id": "ramen-tokio",
+      "categoryId": "ramen",
+      "name": "Ramen Tokio",
+      "description": "",
+      "price": 275,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "ramen-nagasaki",
+      "categoryId": "ramen",
+      "name": "Ramen Nagasaki",
+      "description": "",
+      "price": 258,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "ramen-kioto",
+      "categoryId": "ramen",
+      "name": "Ramen Kioto",
+      "description": "",
+      "price": 285,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "dumplings-cerdo",
+      "categoryId": "dumplings",
+      "name": "Dumplings de cerdo",
+      "description": "",
+      "price": 128,
+      "available": true,
+      "featured": true,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "dumplings-chicharron",
+      "categoryId": "dumplings",
+      "name": "Dumplings de chicharrón",
+      "description": "",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "dumplings-chamorro",
+      "categoryId": "dumplings",
+      "name": "Dumplings de chamorro",
+      "description": "",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "dumplings-portobelo",
+      "categoryId": "dumplings",
+      "name": "Dumplings de portobelo",
+      "description": "",
+      "price": 128,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "dumplings-camaron",
+      "categoryId": "dumplings",
+      "name": "Dumplings de camarón",
+      "description": "",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "gyozas-pato",
+      "categoryId": "dumplings",
+      "name": "Gyozas de pato",
+      "description": "",
+      "price": 140,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "edamame",
+      "categoryId": "acompanar",
+      "name": "Edamame",
+      "description": "",
+      "price": 92,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "arroz-frito",
+      "categoryId": "acompanar",
+      "name": "Arroz frito",
+      "description": "",
+      "price": 209,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    },
+    {
+      "id": "baos",
+      "categoryId": "acompanar",
+      "name": "Baos",
+      "description": "2 piezas.",
+      "price": 102,
+      "available": true,
+      "featured": false,
+      "variantGroups": [],
+      "image": null
+    }
+  ]
+}

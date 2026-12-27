@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Pieles del demo (solo con NEXT_PUBLIC_DEMO_MODE=1 y DEMO_SKIN=brasa|grano|dulce): reemplazan en
+ * Pieles del demo (solo con NEXT_PUBLIC_DEMO_MODE=1 y DEMO_SKIN=brasa|grano|dulce|jukino): reemplazan en
  * tiempo de build los datos del negocio por los de src/data/skins/<piel>/. Sin DEMO_SKIN (o con
  * "vaquero") el sitio usa los datos de src/data. El sitio real nunca define estas variables.
  */

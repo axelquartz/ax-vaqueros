@@ -1,0 +1,191 @@
+{
+  "deliveryMethods": [
+    {
+      "id": "pickup",
+      "label": "Recoger en mostrador",
+      "price": 0,
+      "eta": "15–20 min"
+    },
+    {
+      "id": "table",
+      "label": "Mesa",
+      "price": 0,
+      "eta": "10–15 min"
+    },
+    {
+      "id": "delivery",
+      "label": "Domicilio",
+      "price": 45,
+      "eta": "35–50 min"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "pending",
+      "label": "Recibido",
+      "color": "warning"
+    },
+    {
+      "id": "confirmed",
+      "label": "Confirmado",
+      "color": "brand"
+    },
+    {
+      "id": "preparing",
+      "label": "Preparando",
+      "color": "brand"
+    },
+    {
+      "id": "ready",
+      "label": "Listo",
+      "color": "success"
+    },
+    {
+      "id": "delivered",
+      "label": "Entregado",
+      "color": "success"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelado",
+      "color": "error"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-J100",
+      "createdAt": "-6",
+      "updatedAt": "-6",
+      "status": "pending",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo A",
+        "phone": "3300000001",
+        "notes": "Dejar con el guardia",
+        "address": "Calle Ejemplo 202, Col. Centro"
+      },
+      "items": [
+        {
+          "productId": "ramen-tokio",
+          "name": "Ramen Tokio",
+          "quantity": 2,
+          "unitPrice": 275,
+          "variants": {},
+          "subtotal": 550
+        },
+        {
+          "productId": "dumplings-cerdo",
+          "name": "Dumplings de cerdo",
+          "quantity": 1,
+          "unitPrice": 128,
+          "variants": {},
+          "subtotal": 128
+        }
+      ],
+      "subtotal": 678,
+      "deliveryFee": 45,
+      "total": 723
+    },
+    {
+      "id": "ORD-J101",
+      "createdAt": "-18",
+      "updatedAt": "-18",
+      "status": "preparing",
+      "deliveryMethod": "pickup",
+      "customer": {
+        "name": "Cliente demo B",
+        "phone": "",
+        "notes": "",
+        "tableNumber": "3"
+      },
+      "items": [
+        {
+          "productId": "ramen-kioto",
+          "name": "Ramen Kioto",
+          "quantity": 1,
+          "unitPrice": 285,
+          "variants": {},
+          "subtotal": 285
+        },
+        {
+          "productId": "edamame",
+          "name": "Edamame",
+          "quantity": 1,
+          "unitPrice": 92,
+          "variants": {},
+          "subtotal": 92
+        }
+      ],
+      "subtotal": 377,
+      "deliveryFee": 0,
+      "total": 377
+    },
+    {
+      "id": "ORD-J102",
+      "createdAt": "-45",
+      "updatedAt": "-45",
+      "status": "ready",
+      "deliveryMethod": "table",
+      "customer": {
+        "name": "Cliente demo C",
+        "phone": "3300000003",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "ramen-nagasaki",
+          "name": "Ramen Nagasaki",
+          "quantity": 1,
+          "unitPrice": 258,
+          "variants": {},
+          "subtotal": 258
+        },
+        {
+          "productId": "gyozas-pato",
+          "name": "Gyozas de pato",
+          "quantity": 1,
+          "unitPrice": 140,
+          "variants": {},
+          "subtotal": 140
+        }
+      ],
+      "subtotal": 398,
+      "deliveryFee": 0,
+      "total": 398
+    },
+    {
+      "id": "ORD-J103",
+      "createdAt": "-120",
+      "updatedAt": "-120",
+      "status": "delivered",
+      "deliveryMethod": "delivery",
+      "customer": {
+        "name": "Cliente demo D",
+        "phone": "3300000004",
+        "notes": ""
+      },
+      "items": [
+        {
+          "productId": "dumplings-camaron",
+          "name": "Dumplings de camarón",
+          "quantity": 2,
+          "unitPrice": 140,
+          "variants": {},
+          "subtotal": 280
+        },
+        {
+          "productId": "arroz-frito",
+          "name": "Arroz frito",
+          "quantity": 1,
+          "unitPrice": 209,
+          "variants": {},
+          "subtotal": 209
+        }
+      ],
+      "subtotal": 489,
+      "deliveryFee": 0,
+      "total": 489
+    }
+  ],
+  "_comment": "Pedidos de ejemplo del demo (fechas relativas en minutos)."
+}

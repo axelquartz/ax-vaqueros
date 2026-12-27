@@ -1,0 +1,21 @@
+{
+  "name": "Jukino Ramen & Dumplings",
+  "tagline": "Ramen y dumplings",
+  "description": "Demo de ejemplo del sistema de pedidos para Jukino. Los platillos y precios son los publicados en Rappi (pueden diferir de los del local); todo lo demás es de demostración y no se cobra nada.",
+  "founded": "",
+  "address": "Eva Briseño 682, Santa Fe, Zapopan, Jalisco",
+  "phone": "+52 33 0000 0000",
+  "legalName": "Jukino (demo)",
+  "privacyPhone": "33 0000 0000",
+  "whatsapp": "523300000000",
+  "googleReviewUrl": "",
+  "coords": {
+    "lat": 20.7313,
+    "lng": -103.4079
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/jukinoramen/"
+  },
+  "gallery": [],
+  "galleryIsSample": false
+}

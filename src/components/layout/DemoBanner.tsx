@@ -19,7 +19,7 @@ export function DemoBanner({ giros = true }: { giros?: boolean } = {}) {
       {/* Enlaces completos (<a>): cada giro es una compilación distinta, no una página de ésta. En el demo de un prospecto no se muestra: ese demo abre en su giro. */}
       {giros && <nav aria-label="Giros del demo" className="flex gap-2 items-center">
         <span className="text-secondary">Giro:</span>
-        {GIROS.map(g => (
+        {GIROS.filter(g => !('soloLiga' in g)).map(g => (
           <a key={g.id} href={g.ruta} aria-current={g.id === actual ? 'true' : undefined}
             className={g.id === actual ? 'font-semibold text-foreground' : 'underline underline-offset-2 text-secondary'}>
             {g.nombre}

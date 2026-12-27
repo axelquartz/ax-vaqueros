@@ -4,4 +4,6 @@ export const GIROS = [
   { id: 'brasa', nombre: 'Hamburguesas', ruta: '/g/brasa' },
   { id: 'grano', nombre: 'Café', ruta: '/g/grano' },
   { id: 'dulce', nombre: 'Postres', ruta: '/g/dulce' },
+  /** Demo con el menú real de un negocio (Jukino): solo se abre desde su liga /d/<clave>, no aparece en el selector de giros. */
+  { id: 'jukino', nombre: 'Jukino (ramen)', ruta: '/g/jukino', soloLiga: true },
 ] as const

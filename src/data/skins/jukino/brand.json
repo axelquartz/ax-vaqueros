@@ -1,0 +1,14 @@
+{
+  "logo": {
+    "src": "/images/skins/jukino/logo.png",
+    "alt": "Jukino Ramen & Dumplings"
+  },
+  "color": "#E8DFD0",
+  "titulo": "Jukino Ramen & Dumplings — Demo",
+  "kit": {
+    "cupon": {
+      "codigo": "PIDEDIRECTO",
+      "descuentoPct": 10
+    }
+  }
+}
