@@ -1,7 +1,34 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
+import { useEffect, useState } from 'react'
 import { useDemo } from '@/lib/demoCliente'
+import type { EstiloId } from '@/lib/estilos'
+
+/**
+ * ¿Esta foto sirve de portada? La foto de un platillo (casi cuadrada y chica) estirada a lo ancho se ve borrosa y gigante en pantallas grandes,
+ * así que como banner solo se usa una foto horizontal y grande; en el estilo cremoso solo sale en un círculo chico, y ahí basta con que no sea diminuta.
+ */
+export function fotoSirveDePortada(ancho: number, alto: number, estilo: EstiloId): boolean {
+  if (!ancho || !alto) return false
+  if (estilo === 'cremoso') return Math.min(ancho, alto) >= 280
+  return ancho >= 1400 && ancho / alto >= 1.5
+}
+
+/** Devuelve la URL solo cuando la imagen ya cargó y cumple; mientras tanto (o si no cumple) no hay foto. */
+function useFotoDePortada(url: string | undefined, estilo: EstiloId | undefined): string | undefined {
+  const [ok, setOk] = useState<string | undefined>()
+  useEffect(() => {
+    setOk(undefined)
+    if (!url || !estilo) return
+    let vivo = true
+    const img = new Image()
+    img.onload = () => { if (vivo && fotoSirveDePortada(img.naturalWidth, img.naturalHeight, estilo)) setOk(url) }
+    img.src = url
+    return () => { vivo = false }
+  }, [url, estilo])
+  return ok
+}
 
 /**
  * Portada del demo de un prospecto, distinta en cada estilo. Usa su foto propia (la primera de su sitio) si la hay;
@@ -9,8 +36,8 @@ import { useDemo } from '@/lib/demoCliente'
  */
 export function PortadaDemo() {
   const demo = useDemo()
+  const foto = useFotoDePortada(demo?.fotos[0]?.url, demo?.estilo)
   if (!demo?.estilo) return null
-  const foto = demo.fotos[0]?.url
   const { nombre, ficha, estilo } = demo
   const vende = ficha.vende
   const horario = ficha.horario
