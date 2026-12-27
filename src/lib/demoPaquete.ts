@@ -28,6 +28,8 @@ export interface PaqueteDemo {
   fotos: { url: string; descripcion: string }[]
   /** Solo v2: menú propio del negocio (categorías, platillos con precio y foto, opciones). */
   menu?: MenuData
+  /** Solo v2: el menú es parcial (menos de 6 platillos con precio): el demo lo avisa. */
+  menuParcial?: boolean
 }
 
 export const COOKIE_DEMO = 'ax_demo'
@@ -123,6 +125,7 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     ficha: { vende: texto(f.vende, 240), direccion: texto(f.direccion, 240), horario: texto(f.horario, 240) },
     fotos,
     ...(menu ? { menu } : {}),
+    ...(menu && r.menuParcial === true ? { menuParcial: true } : {}),
   }
 }
 

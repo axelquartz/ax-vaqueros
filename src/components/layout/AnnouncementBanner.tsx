@@ -20,7 +20,9 @@ export function AnnouncementBanner() {
   const [visible, setVisible] = useState(false)
   const demo = useDemo()
   // El aviso de cada giro nombra a su negocio de ejemplo: en el demo de un prospecto va el nombre del prospecto
-  const mensaje = demo ? announcementsData.message.split(business.name).join(demo.nombre) : announcementsData.message
+  const base = demo ? announcementsData.message.split(business.name).join(demo.nombre) : announcementsData.message
+  // Un menú propio con pocos platillos con precio se avisa: el de su tienda se arma completo
+  const mensaje = demo?.menuParcial ? `${base} Menú parcial: aquí van solo algunos platillos; en tu tienda va completo.` : base
 
   useEffect(() => {
     if (!announcementsData.active || !announcementsData.message) return

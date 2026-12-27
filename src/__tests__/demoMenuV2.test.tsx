@@ -39,6 +39,12 @@ describe('paquete v2: menú propio', () => {
     expect(sanearPaquete(paquete({ menu: null }))).toBeNull()
   })
 
+  it('menuParcial viaja solo en un v2 con menú válido', () => {
+    expect(sanearPaquete(paquete({ menuParcial: true }))!.menuParcial).toBe(true)
+    expect(sanearPaquete(paquete())!.menuParcial).toBeUndefined()
+    expect(sanearPaquete(paquete({ v: 1, menu: undefined, giro: 'grano', menuParcial: true }))!.menuParcial).toBeUndefined()
+  })
+
   it('el paquete v1 sigue funcionando igual (sin menú)', () => {
     const p = sanearPaquete(paquete({ v: 1, menu: undefined, giro: 'grano' }))!
     expect(p.v).toBe(1); expect(p.giro).toBe('grano'); expect(p.menu).toBeUndefined()
