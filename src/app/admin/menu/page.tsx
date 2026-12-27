@@ -1,8 +1,8 @@
-import business from '@/data/business.json'
+import { NOMBRE } from '@/lib/negocio'
 import { MenuEditor } from '@/components/merchant/MenuEditor'
 import { AdminHeader } from '../AdminHeader'
 
-export const metadata = { title: `Menú — ${business.name}`, robots: { index: false } }
+export const metadata = { title: `Menú — ${NOMBRE}`, robots: { index: false } }
 
 export default function AdminMenuPage() {
   return (

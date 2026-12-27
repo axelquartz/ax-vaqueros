@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "alta": "node --experimental-strip-types --no-warnings scripts/alta.mjs",
-    "test:alta": "node --experimental-strip-types --no-warnings --test scripts/alta.test.mjs scripts/marca.test.mjs"
+    "test:alta": "node --experimental-strip-types --no-warnings --test scripts/alta.test.mjs scripts/marca.test.mjs scripts/tienda.test.mjs",
+    "tienda": "node --experimental-strip-types --no-warnings scripts/tienda.mjs"
   },
   "dependencies": {
     "@mercadopago/sdk-react": "1.0.7",

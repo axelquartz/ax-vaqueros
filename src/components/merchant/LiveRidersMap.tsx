@@ -1,4 +1,5 @@
 'use client'
+import { NOMBRE, LOGO_CHICO } from '@/lib/negocio'
 
 import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
@@ -16,7 +17,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
 
 const restaurantIcon = () => L.divIcon({
   className: '',
-  html: `<div style="background:#14100D;border:1px solid #C49B6C;padding:4px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.6);line-height:0"><img src="/images/brand/logo-small.png" alt="Vaquero's" style="height:16px;width:auto;display:block" /></div>`,
+  html: `<div style="background:#14100D;border:1px solid #C49B6C;padding:4px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.6);line-height:0"><img src="${LOGO_CHICO}" alt="${NOMBRE.replace(/"/g, '&quot;')}" style="height:16px;width:auto;display:block" /></div>`,
   iconSize: [56, 28], iconAnchor: [28, 14],
 })
 

@@ -1,3 +1,4 @@
+import { NOMBRE } from '@/lib/negocio'
 import { NextRequest, NextResponse } from 'next/server'
 import { rateLimit, TOO_MANY } from '@/lib/rateLimit'
 import { getStoreStatusText, isStoreOpen } from '@/lib/storeHours'
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
     const payment = await createCardPayment({
       folio: row.id,
       total: row.total,
-      description: `Vaquero's · Pedido ${row.id}`,
+      description: `${NOMBRE} · Pedido ${row.id}`,
       form: {
         token: form.token,
         issuer_id: form.issuer_id,

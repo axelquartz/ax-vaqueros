@@ -52,6 +52,7 @@ export function useNegocio(): NegocioVista {
       name: p.nombre,
       tagline: p.ficha.vende,
       description: p.historia,
+      seoDescription: '', // el texto SEO de Vaquero's no es del prospecto
       founded: '',
       address: p.ficha.direccion,
       phone: '',

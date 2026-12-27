@@ -1,4 +1,5 @@
 'use client'
+import { NOMBRE } from '@/lib/negocio'
 
 import { useState } from 'react'
 
@@ -14,7 +15,7 @@ export function FolioActions({ folio }: { folio: string }) {
   const share = async () => {
     if (navigator.share) {
       await navigator.share({
-        title: "Folio Vaquero's",
+        title: `Folio ${NOMBRE}`,
         text:  `Mi folio de pedido es ${folio}`,
       }).catch(() => null)
     } else {
