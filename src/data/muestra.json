@@ -190,6 +190,461 @@
       "file": "/images/muestra/churros.webp",
       "alt": "Churros (foto de muestra)",
       "origen": "Generada con IA (Gemini/Nano Banana) · Gemini_Generated_Image (39).jpeg"
+    },
+    "tacos-de-birria": {
+      "file": "/images/muestra/tacos-de-birria.webp",
+      "alt": "Tacos de birria (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "tacos-de-carnitas": {
+      "file": "/images/muestra/tacos-de-carnitas.webp",
+      "alt": "Tacos de carnitas (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "tacos-de-pescado": {
+      "file": "/images/muestra/tacos-de-pescado.webp",
+      "alt": "Tacos de pescado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "tacos-de-camaron": {
+      "file": "/images/muestra/tacos-de-camaron.webp",
+      "alt": "Tacos de camarón (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "gringas": {
+      "file": "/images/muestra/gringas.webp",
+      "alt": "Gringas (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "quesadilla-de-queso": {
+      "file": "/images/muestra/quesadilla-de-queso.webp",
+      "alt": "Quesadilla de queso (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "burrito-de-carne": {
+      "file": "/images/muestra/burrito-de-carne.webp",
+      "alt": "Burrito de carne (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "enchiladas-rojas": {
+      "file": "/images/muestra/enchiladas-rojas.webp",
+      "alt": "Enchiladas rojas (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "chilaquiles-rojos": {
+      "file": "/images/muestra/chilaquiles-rojos.webp",
+      "alt": "Chilaquiles rojos (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "esquites-en-vaso": {
+      "file": "/images/muestra/esquites-en-vaso.webp",
+      "alt": "Esquites en vaso (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "elote-asado": {
+      "file": "/images/muestra/elote-asado.webp",
+      "alt": "Elote asado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "nachos-con-queso": {
+      "file": "/images/muestra/nachos-con-queso.webp",
+      "alt": "Nachos con queso (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "guacamole": {
+      "file": "/images/muestra/guacamole.webp",
+      "alt": "Guacamole (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "torta-de-milanesa": {
+      "file": "/images/muestra/torta-de-milanesa.webp",
+      "alt": "Torta de milanesa (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "torta-ahogada": {
+      "file": "/images/muestra/torta-ahogada.webp",
+      "alt": "Torta ahogada (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "carne-en-su-jugo": {
+      "file": "/images/muestra/carne-en-su-jugo.webp",
+      "alt": "Carne en su jugo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pozole-rojo": {
+      "file": "/images/muestra/pozole-rojo.webp",
+      "alt": "Pozole rojo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "birria-de-res": {
+      "file": "/images/muestra/birria-de-res.webp",
+      "alt": "Birria de res en consomé (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "huevos-rancheros": {
+      "file": "/images/muestra/huevos-rancheros.webp",
+      "alt": "Huevos rancheros (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "molletes": {
+      "file": "/images/muestra/molletes.webp",
+      "alt": "Molletes (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "arrachera": {
+      "file": "/images/muestra/arrachera.webp",
+      "alt": "Arrachera (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "costillas-bbq": {
+      "file": "/images/muestra/costillas-bbq.webp",
+      "alt": "Costillas BBQ (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pollo-frito": {
+      "file": "/images/muestra/pollo-frito.webp",
+      "alt": "Pollo frito (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "tiras-de-pollo": {
+      "file": "/images/muestra/tiras-de-pollo.webp",
+      "alt": "Tiras de pollo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "hamburguesa-bbq-bacon": {
+      "file": "/images/muestra/hamburguesa-bbq-bacon.webp",
+      "alt": "Hamburguesa BBQ con tocino (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "hamburguesa-pollo-crispy": {
+      "file": "/images/muestra/hamburguesa-pollo-crispy.webp",
+      "alt": "Hamburguesa de pollo crispy (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "hot-dog-clasico": {
+      "file": "/images/muestra/hot-dog-clasico.webp",
+      "alt": "Hot dog clásico (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "hot-dog-sonora": {
+      "file": "/images/muestra/hot-dog-sonora.webp",
+      "alt": "Hot dog estilo Sonora (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "alitas-bbq": {
+      "file": "/images/muestra/alitas-bbq.webp",
+      "alt": "Alitas BBQ (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "alitas-lemon-pepper": {
+      "file": "/images/muestra/alitas-lemon-pepper.webp",
+      "alt": "Alitas lemon pepper (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "alitas-mango-habanero": {
+      "file": "/images/muestra/alitas-mango-habanero.webp",
+      "alt": "Alitas mango habanero (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "boneless-buffalo": {
+      "file": "/images/muestra/boneless-buffalo.webp",
+      "alt": "Boneless búfalo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "papas-gajo": {
+      "file": "/images/muestra/papas-gajo.webp",
+      "alt": "Papas gajo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "nuggets-de-pollo": {
+      "file": "/images/muestra/nuggets-de-pollo.webp",
+      "alt": "Nuggets de pollo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "camarones-al-mojo-de-ajo": {
+      "file": "/images/muestra/camarones-al-mojo-de-ajo.webp",
+      "alt": "Camarones al mojo de ajo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "camarones-empanizados": {
+      "file": "/images/muestra/camarones-empanizados.webp",
+      "alt": "Camarones empanizados (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "ceviche-de-pescado": {
+      "file": "/images/muestra/ceviche-de-pescado.webp",
+      "alt": "Ceviche de pescado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "ceviche-de-camaron": {
+      "file": "/images/muestra/ceviche-de-camaron.webp",
+      "alt": "Ceviche de camarón (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "tostada-de-camaron": {
+      "file": "/images/muestra/tostada-de-camaron.webp",
+      "alt": "Tostadas de camarón (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "filete-de-pescado": {
+      "file": "/images/muestra/filete-de-pescado.webp",
+      "alt": "Filete de pescado empanizado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "roll-california": {
+      "file": "/images/muestra/roll-california.webp",
+      "alt": "Roll California (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "roll-philadelphia": {
+      "file": "/images/muestra/roll-philadelphia.webp",
+      "alt": "Roll Philadelphia (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "roll-camaron-tempura": {
+      "file": "/images/muestra/roll-camaron-tempura.webp",
+      "alt": "Roll de camarón tempura (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "roll-gratinado": {
+      "file": "/images/muestra/roll-gratinado.webp",
+      "alt": "Roll gratinado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "sashimi-de-salmon": {
+      "file": "/images/muestra/sashimi-de-salmon.webp",
+      "alt": "Sashimi de salmón (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "gyoza": {
+      "file": "/images/muestra/gyoza.webp",
+      "alt": "Gyoza (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "ramen-tonkotsu": {
+      "file": "/images/muestra/ramen-tonkotsu.webp",
+      "alt": "Ramen tonkotsu (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "yakisoba": {
+      "file": "/images/muestra/yakisoba.webp",
+      "alt": "Yakisoba (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "edamame": {
+      "file": "/images/muestra/edamame.webp",
+      "alt": "Edamame (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "bao-de-cerdo": {
+      "file": "/images/muestra/bao-de-cerdo.webp",
+      "alt": "Bao de cerdo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "poke-de-salmon": {
+      "file": "/images/muestra/poke-de-salmon.webp",
+      "alt": "Poke de salmón (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "butter-chicken": {
+      "file": "/images/muestra/butter-chicken.webp",
+      "alt": "Butter chicken (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "biryani-de-pollo": {
+      "file": "/images/muestra/biryani-de-pollo.webp",
+      "alt": "Biryani de pollo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "naan-con-mantequilla": {
+      "file": "/images/muestra/naan-con-mantequilla.webp",
+      "alt": "Naan con mantequilla (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "samosas": {
+      "file": "/images/muestra/samosas.webp",
+      "alt": "Samosas (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "shawarma": {
+      "file": "/images/muestra/shawarma.webp",
+      "alt": "Shawarma (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "latte": {
+      "file": "/images/muestra/latte.webp",
+      "alt": "Latte (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "americano": {
+      "file": "/images/muestra/americano.webp",
+      "alt": "Café americano (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "cafe-frio": {
+      "file": "/images/muestra/cafe-frio.webp",
+      "alt": "Café frío (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "matcha-latte": {
+      "file": "/images/muestra/matcha-latte.webp",
+      "alt": "Matcha latte (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "avocado-toast": {
+      "file": "/images/muestra/avocado-toast.webp",
+      "alt": "Avocado toast (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "sandwich-jamon-queso": {
+      "file": "/images/muestra/sandwich-jamon-queso.webp",
+      "alt": "Sándwich de jamón y queso (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "concha": {
+      "file": "/images/muestra/concha.webp",
+      "alt": "Concha (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pan-dulce-surtido": {
+      "file": "/images/muestra/pan-dulce-surtido.webp",
+      "alt": "Pan dulce surtido (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "muffin-de-arandano": {
+      "file": "/images/muestra/muffin-de-arandano.webp",
+      "alt": "Muffin de arándano (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "hotcakes": {
+      "file": "/images/muestra/hotcakes.webp",
+      "alt": "Hotcakes (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "waffles-con-fruta": {
+      "file": "/images/muestra/waffles-con-fruta.webp",
+      "alt": "Waffles con fruta (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "helado-copa": {
+      "file": "/images/muestra/helado-copa.webp",
+      "alt": "Copa de helado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "brownie-con-helado": {
+      "file": "/images/muestra/brownie-con-helado.webp",
+      "alt": "Brownie con helado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "tiramisu": {
+      "file": "/images/muestra/tiramisu.webp",
+      "alt": "Tiramisú (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "crepa-de-nutella": {
+      "file": "/images/muestra/crepa-de-nutella.webp",
+      "alt": "Crepa de Nutella (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pastel-de-zanahoria": {
+      "file": "/images/muestra/pastel-de-zanahoria.webp",
+      "alt": "Pastel de zanahoria (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pastel-tres-leches": {
+      "file": "/images/muestra/pastel-tres-leches.webp",
+      "alt": "Pastel tres leches (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "donas": {
+      "file": "/images/muestra/donas.webp",
+      "alt": "Donas (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "limonada": {
+      "file": "/images/muestra/limonada.webp",
+      "alt": "Limonada (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "naranjada": {
+      "file": "/images/muestra/naranjada.webp",
+      "alt": "Naranjada (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "cerveza-clara": {
+      "file": "/images/muestra/cerveza-clara.webp",
+      "alt": "Cerveza clara (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "michelada": {
+      "file": "/images/muestra/michelada.webp",
+      "alt": "Michelada (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "margarita": {
+      "file": "/images/muestra/margarita.webp",
+      "alt": "Margarita (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "mojito": {
+      "file": "/images/muestra/mojito.webp",
+      "alt": "Mojito (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "jugo-de-naranja": {
+      "file": "/images/muestra/jugo-de-naranja.webp",
+      "alt": "Jugo de naranja (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "smoothie-de-fresa": {
+      "file": "/images/muestra/smoothie-de-fresa.webp",
+      "alt": "Smoothie de fresa (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "te-helado": {
+      "file": "/images/muestra/te-helado.webp",
+      "alt": "Té helado (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "ensalada-cesar": {
+      "file": "/images/muestra/ensalada-cesar.webp",
+      "alt": "Ensalada César (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "fettuccine-alfredo": {
+      "file": "/images/muestra/fettuccine-alfredo.webp",
+      "alt": "Fettuccine Alfredo (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "lasagna": {
+      "file": "/images/muestra/lasagna.webp",
+      "alt": "Lasagna (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pizza-cuatro-quesos": {
+      "file": "/images/muestra/pizza-cuatro-quesos.webp",
+      "alt": "Pizza cuatro quesos (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pizza-margherita": {
+      "file": "/images/muestra/pizza-margherita.webp",
+      "alt": "Pizza margherita (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pizza-mexicana": {
+      "file": "/images/muestra/pizza-mexicana.webp",
+      "alt": "Pizza mexicana (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "pizza-vegetariana": {
+      "file": "/images/muestra/pizza-vegetariana.webp",
+      "alt": "Pizza vegetariana (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
+    },
+    "spaghetti-bolonesa": {
+      "file": "/images/muestra/spaghetti-bolonesa.webp",
+      "alt": "Spaghetti a la boloñesa (foto de muestra)",
+      "origen": "Generada con IA (Gemini/Nano Banana) · 2026-12-27 · docs/fotos-muestra"
     }
   }
 }

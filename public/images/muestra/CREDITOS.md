@@ -6,3 +6,7 @@ No son fotos de ningún restaurante real ni se copiaron de Google, Unsplash o Pe
 con derechos sobre ellas. Se deben mostrar siempre con la etiqueta "Foto de muestra" sobre cada foto.
 
 Optimizadas a WebP, 720 px máximo. Nombre del archivo = platillo (ver `src/data/muestra.json`).
+
+## Lote 2 (2026-12-27)
+
+84 fotos más, generadas con Nano Banana (Gemini) con los prompts de `docs/fotos-muestra/PROMPTS.md` (prioridad 1). Mismo criterio: IA, sin terceros, siempre con la etiqueta "Foto de muestra".
