@@ -1,0 +1,873 @@
+{
+ "lote": 3,
+ "fecha": "2026-12-27",
+ "etiqueta": "Foto de muestra",
+ "formato": "webp 720x720",
+ "total": 108,
+ "fotos": [
+  {
+   "archivo": "tacos-de-suadero",
+   "nombre": "Tacos de suadero",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "tacos-dorados",
+   "nombre": "Tacos dorados",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "quesadilla-de-flor-de-calabaza",
+   "nombre": "Quesadillas de flor de calabaza",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "burrito-de-pollo",
+   "nombre": "Burrito de pollo",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "enchiladas-verdes",
+   "nombre": "Enchiladas verdes",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "chilaquiles-verdes",
+   "nombre": "Chilaquiles verdes",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "sope-de-carne",
+   "nombre": "Sopes",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "huarache",
+   "nombre": "Huarache",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "flautas-de-pollo",
+   "nombre": "Flautas de pollo",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "tamales",
+   "nombre": "Tamales",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "torta-cubana",
+   "nombre": "Torta cubana",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "caldo-de-res",
+   "nombre": "Caldo de res",
+   "cocina": "mx_plato",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana (platos fuertes)"
+  },
+  {
+   "archivo": "sopa-de-tortilla",
+   "nombre": "Sopa de tortilla",
+   "cocina": "mx_plato",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana (platos fuertes)"
+  },
+  {
+   "archivo": "tostada-de-tinga",
+   "nombre": "Tostadas de tinga",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "huevos-a-la-mexicana",
+   "nombre": "Huevos a la mexicana",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "mole-poblano",
+   "nombre": "Pollo en mole poblano",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "fajitas-mixtas",
+   "nombre": "Fajitas mixtas",
+   "cocina": "mx",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "parrillada-mixta",
+   "nombre": "Parrillada mixta",
+   "cocina": "carnes",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "bistec-a-la-mexicana",
+   "nombre": "Bistec a la mexicana",
+   "cocina": "carnes",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "milanesa-de-res",
+   "nombre": "Milanesa de res",
+   "cocina": "carnes",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "pechuga-a-la-plancha",
+   "nombre": "Pechuga a la plancha",
+   "cocina": "carnes",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "carnitas-plato",
+   "nombre": "Carnitas por orden",
+   "cocina": "carnes",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "pizza-bbq-pollo",
+   "nombre": "Pizza BBQ con pollo",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "pizza-al-pastor",
+   "nombre": "Pizza al pastor",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "pizza-prosciutto-arugula",
+   "nombre": "Pizza prosciutto y arúgula",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "pizza-de-queso",
+   "nombre": "Pizza de queso",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "spaghetti-carbonara",
+   "nombre": "Spaghetti carbonara",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "pasta-pesto",
+   "nombre": "Pasta al pesto",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "bruschetta",
+   "nombre": "Bruschetta",
+   "cocina": "pizza_pasta",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "ensalada-caprese",
+   "nombre": "Ensalada caprese",
+   "cocina": "entradas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Entradas y guarniciones"
+  },
+  {
+   "archivo": "hamburguesa-vegetariana",
+   "nombre": "Hamburguesa vegetariana",
+   "cocina": "burger_snack",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "hamburguesa-hawaiana",
+   "nombre": "Hamburguesa hawaiana",
+   "cocina": "burger_snack",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "hamburguesa-con-champinones",
+   "nombre": "Hamburguesa con champiñones",
+   "cocina": "burger_snack",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "banderilla",
+   "nombre": "Banderilla",
+   "cocina": "burger_snack",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "papas-camote",
+   "nombre": "Papas de camote",
+   "cocina": "burger_snack",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "papas-con-queso-y-tocino",
+   "nombre": "Papas con queso y tocino",
+   "cocina": "burger_snack",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "tostada-de-atun",
+   "nombre": "Tostadas de atún",
+   "cocina": "mariscos",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mariscos"
+  },
+  {
+   "archivo": "pescado-zarandeado",
+   "nombre": "Pescado zarandeado",
+   "cocina": "mariscos",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mariscos"
+  },
+  {
+   "archivo": "pulpo-a-la-parrilla",
+   "nombre": "Pulpo a la parrilla",
+   "cocina": "mariscos",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mariscos"
+  },
+  {
+   "archivo": "camarones-a-la-diabla",
+   "nombre": "Camarones a la diabla",
+   "cocina": "mariscos",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mariscos"
+  },
+  {
+   "archivo": "caldo-de-camaron",
+   "nombre": "Caldo de camarón",
+   "cocina": "mx_plato",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana (platos fuertes)"
+  },
+  {
+   "archivo": "coctel-campechano",
+   "nombre": "Coctel campechano",
+   "cocina": "mariscos",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mariscos"
+  },
+  {
+   "archivo": "roll-spicy-tuna",
+   "nombre": "Roll spicy tuna",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "roll-dragon",
+   "nombre": "Roll dragón",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "nigiri-variado",
+   "nombre": "Nigiri variado",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "pad-thai",
+   "nombre": "Pad thai",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "pollo-teriyaki",
+   "nombre": "Pollo teriyaki",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "tempura-de-camaron",
+   "nombre": "Tempura de camarón",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "dumplings-de-camaron",
+   "nombre": "Dumplings de camarón",
+   "cocina": "asia",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "curry-de-cordero",
+   "nombre": "Curry de cordero",
+   "cocina": "india",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "palak-paneer",
+   "nombre": "Palak paneer",
+   "cocina": "india",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "pollo-tandoori",
+   "nombre": "Pollo tandoori",
+   "cocina": "india",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "kulfi",
+   "nombre": "Kulfi",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "gulab-jamun",
+   "nombre": "Gulab jamun",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "mango-lassi",
+   "nombre": "Lassi de mango",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "falafel",
+   "nombre": "Falafel",
+   "cocina": "india",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "chai-latte",
+   "nombre": "Chai latte",
+   "cocina": "cafe_pan",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Café y panadería"
+  },
+  {
+   "archivo": "mocha",
+   "nombre": "Moka",
+   "cocina": "cafe_pan",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Café y panadería"
+  },
+  {
+   "archivo": "bagel-queso-crema",
+   "nombre": "Bagel con queso crema",
+   "cocina": "cafe_pan",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Café y panadería"
+  },
+  {
+   "archivo": "sandwich-club",
+   "nombre": "Sándwich club",
+   "cocina": "cafe_pan",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Café y panadería"
+  },
+  {
+   "archivo": "panini",
+   "nombre": "Panini",
+   "cocina": "cafe_pan",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Café y panadería"
+  },
+  {
+   "archivo": "smoothie-bowl",
+   "nombre": "Smoothie bowl",
+   "cocina": "cafe_pan",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Café y panadería"
+  },
+  {
+   "archivo": "cupcake",
+   "nombre": "Cupcake",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "banana-split",
+   "nombre": "Banana split",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "fresas-con-crema",
+   "nombre": "Fresas con crema",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "arroz-con-leche",
+   "nombre": "Arroz con leche",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "cheesecake-clasico",
+   "nombre": "Cheesecake clásico",
+   "cocina": "postres",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "agua-de-tamarindo",
+   "nombre": "Agua de tamarindo",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "agua-de-sandia",
+   "nombre": "Agua de sandía",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "cerveza-oscura",
+   "nombre": "Cerveza oscura",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "paloma",
+   "nombre": "Paloma",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "vino-tinto",
+   "nombre": "Copa de vino tinto",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "vino-blanco",
+   "nombre": "Copa de vino blanco",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "refrescos-surtidos",
+   "nombre": "Refrescos surtidos",
+   "cocina": "bebidas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Bebidas"
+  },
+  {
+   "archivo": "ensalada-mixta",
+   "nombre": "Ensalada mixta",
+   "cocina": "entradas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Entradas y guarniciones"
+  },
+  {
+   "archivo": "crema-de-elote",
+   "nombre": "Crema de elote",
+   "cocina": "mx_plato",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana (platos fuertes)"
+  },
+  {
+   "archivo": "arroz-blanco",
+   "nombre": "Arroz blanco",
+   "cocina": "entradas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Entradas y guarniciones"
+  },
+  {
+   "archivo": "frijoles-refritos",
+   "nombre": "Frijoles refritos",
+   "cocina": "entradas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Entradas y guarniciones"
+  },
+  {
+   "archivo": "empanadas",
+   "nombre": "Empanadas",
+   "cocina": "entradas",
+   "prioridad": 2,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Entradas y guarniciones"
+  },
+  {
+   "archivo": "tacos-de-canasta",
+   "nombre": "Tacos de canasta",
+   "cocina": "mx",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "enchiladas-suizas",
+   "nombre": "Enchiladas suizas",
+   "cocina": "mx",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "tlayuda",
+   "nombre": "Tlayuda",
+   "cocina": "mx",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "gorditas",
+   "nombre": "Gorditas",
+   "cocina": "mx",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "pambazo",
+   "nombre": "Pambazo",
+   "cocina": "mx",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "cochinita-pibil",
+   "nombre": "Cochinita pibil",
+   "cocina": "mx",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana"
+  },
+  {
+   "archivo": "filete-de-res",
+   "nombre": "Filete de res",
+   "cocina": "carnes",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "chorizo-asado",
+   "nombre": "Chorizo asado",
+   "cocina": "carnes",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Carnes"
+  },
+  {
+   "archivo": "calzone",
+   "nombre": "Calzone",
+   "cocina": "pizza_pasta",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "pizza-dulce-nutella",
+   "nombre": "Pizza dulce de Nutella",
+   "cocina": "postres",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Postres"
+  },
+  {
+   "archivo": "ravioles",
+   "nombre": "Ravioles",
+   "cocina": "pizza_pasta",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "penne-arrabbiata",
+   "nombre": "Penne arrabbiata",
+   "cocina": "pizza_pasta",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "focaccia",
+   "nombre": "Focaccia",
+   "cocina": "pizza_pasta",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Pizza y pasta"
+  },
+  {
+   "archivo": "pops-de-pan",
+   "nombre": "Pops de pan",
+   "cocina": "burger_snack",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Hamburguesas y snacks"
+  },
+  {
+   "archivo": "sopa-de-mariscos",
+   "nombre": "Sopa de mariscos",
+   "cocina": "mx_plato",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mexicana (platos fuertes)"
+  },
+  {
+   "archivo": "ostiones",
+   "nombre": "Ostiones",
+   "cocina": "mariscos",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Mariscos"
+  },
+  {
+   "archivo": "sashimi-mixto",
+   "nombre": "Sashimi mixto",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "temaki",
+   "nombre": "Temaki (hand roll)",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "udon",
+   "nombre": "Udon",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "pollo-agridulce",
+   "nombre": "Pollo agridulce",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "chow-mein",
+   "nombre": "Chow mein",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "sopa-miso",
+   "nombre": "Sopa miso",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "rollitos-primavera",
+   "nombre": "Rollitos primavera",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "bibimbap",
+   "nombre": "Bibimbap",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "katsu-curry",
+   "nombre": "Katsu curry",
+   "cocina": "asia",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "Asiática"
+  },
+  {
+   "archivo": "dal-tadka",
+   "nombre": "Dal tadka",
+   "cocina": "india",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "chana-masala",
+   "nombre": "Chana masala",
+   "cocina": "india",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "pakoras",
+   "nombre": "Pakoras",
+   "cocina": "india",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  },
+  {
+   "archivo": "hummus",
+   "nombre": "Hummus con pan pita",
+   "cocina": "india",
+   "prioridad": 3,
+   "etiqueta": "Foto de muestra",
+   "cocina_nombre": "India y medio oriente"
+  }
+ ]
+}

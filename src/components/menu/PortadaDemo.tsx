@@ -36,7 +36,9 @@ export function PortadaDemo() {
   if (estilo === 'cafe') {
     return (
       <section aria-label={nombre} className="relative overflow-hidden" style={{ background: 'var(--text)' }}>
-        {foto && <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+        {foto && <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />}
+        {/* Velo oscuro: el texto claro se lee aunque la foto sea muy clara o tenga mucho dibujo */}
+        {foto && <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/20" />}
         <div className="relative mx-auto flex max-w-[90vw] flex-col gap-1 px-4 py-8" style={{ color: 'var(--bg-base)' }}>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-75">Pide en línea</p>
           <h1 className="font-display text-3xl font-extrabold leading-tight">{nombre}</h1>
