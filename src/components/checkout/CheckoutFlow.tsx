@@ -322,7 +322,7 @@ function StepCustomer({ form, errors, deliveryMethod, onChange, onAddressChange,
 
 // ─── Guardar pedido + ir a la confirmación ───────────────
 function toSavedItems(items: CartItem[]) {
-  return items.map(i => ({ name: i.name, quantity: i.quantity, subtotal: i.subtotal, variants: i.variantLabels }))
+  return items.map(i => ({ name: i.name, quantity: i.quantity, subtotal: i.subtotal, variants: i.variantLabels, productId: i.productId, selectedVariants: i.selectedVariants }))
 }
 
 interface PaymentFormProps {

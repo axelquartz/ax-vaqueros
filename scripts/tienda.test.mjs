@@ -97,3 +97,13 @@ test('sin logo usa el nombre como logo, un ícono propio y deja fuera las fotos 
   assert.equal(conLogo.datos['src/data/brand.json'].logoTexto, false)
   assert.match(iconoSvg('<Tacos & Co>', 'rojo'), /&lt;/)
 })
+
+test('la tienda nueva enciende las funciones nuevas y recibe un secreto propio para el resumen semanal', () => {
+  const sin = planTienda(ejemplo())
+  assert.equal(sin.variables.find(x => x.nombre === 'NEXT_PUBLIC_FUNCIONES_NUEVAS')?.valor, '1')
+  assert.equal(sin.variables.find(x => x.nombre === 'CRON_SECRET')?.valor, undefined) // se genera al publicar, nunca viene en el plan
+  const con = planTienda(ejemplo(), { TIENDA_CRON_SECRET: 'secreto-generado-1234567890' })
+  const cmd = con.netlify.find(c => c.comando.includes('CRON_SECRET'))
+  assert.ok(cmd, 'se configura en Netlify'); assert.ok(cmd.comando.includes('<oculta>') && cmd.comando.includes('--secret'), 'como secreto, sin imprimirlo')
+  assert.ok(!reportePlan(con).includes('secreto-generado-1234567890'), 'el valor nunca aparece en el reporte')
+})

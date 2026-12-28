@@ -8,6 +8,8 @@ import { RefundsPanel } from '@/components/merchant/RefundsPanel'
 import { PushToggle } from '@/components/PushToggle'
 import { AdminHeader } from './AdminHeader'
 import { IS_DEMO } from '@/lib/demo'
+import { FUNCIONES_NUEVAS } from '@/lib/funciones'
+import { ResumenSemanal } from '@/components/merchant/ResumenSemanal'
 
 export const metadata = { title: `Admin — ${NOMBRE}`, robots: { index: false } }
 
@@ -27,6 +29,7 @@ export default function AdminPage() {
       )}
       {online && <RefundsPanel />}
       <MerchantPanel toolbar={online ? <><StorePauseToggle /><PushToggle mode="staff" /></> : undefined} />
+      {FUNCIONES_NUEVAS && <ResumenSemanal />}
       <PerformanceDashboard />
       {online && <ReviewsPanel />}
     </div>

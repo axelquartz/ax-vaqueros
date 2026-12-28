@@ -36,9 +36,11 @@ interface OrderCardProps {
   /** Repartidores disponibles; si hay, se muestra el selector de asignación */
   riders?: Rider[]
   onAssign?: (id: string, riderId: string | null) => void
+  /** Imprimir el ticket del pedido (solo si la función está activa en esta tienda) */
+  onPrint?: (order: Order) => void
 }
 
-export function OrderCard({ order, now, isNew = false, onAdvance, onCancel, riders = [], onAssign }: OrderCardProps) {
+export function OrderCard({ order, now, isNew = false, onAdvance, onCancel, riders = [], onAssign, onPrint }: OrderCardProps) {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const method  = ordersData.deliveryMethods.find(m => m.id === order.deliveryMethod)
   const next    = nextStatus(order.status)
@@ -146,6 +148,14 @@ export function OrderCard({ order, now, isNew = false, onAdvance, onCancel, ride
       {/* Repartidor: compartir GPS con el cliente mientras va en camino */}
       {order.deliveryMethod === 'delivery' && order.status === 'ready' && isSupabaseConfigured() && (
         <RiderShare orderId={order.id} />
+      )}
+
+      {onPrint && (
+        <div className="mt-3 px-4 text-right print:hidden">
+          <button type="button" onClick={() => onPrint(order)} className="text-muted text-xs underline underline-offset-2 hover:text-foreground transition-colors">
+            Imprimir ticket
+          </button>
+        </div>
       )}
 
       {/* Total + acciones */}

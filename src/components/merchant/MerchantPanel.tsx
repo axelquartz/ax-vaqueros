@@ -3,7 +3,7 @@ import { NOMBRE } from '@/lib/negocio'
 
 import { useNegocio } from '@/lib/demoCliente'
 import type { ReactNode } from 'react'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useNow } from '@/hooks/useNow'
 import { useOrders } from '@/hooks/useOrders'
 import { clearRepositoryError, getOrderRepository, getRepositoryError, subscribeRepositoryError } from '@/lib/orders/repository'
@@ -51,6 +51,9 @@ function playChime(ctx: AudioContext) {
   })
 }
 
+import { TicketImpresion } from '@/components/merchant/TicketImpresion'
+import { FUNCIONES_NUEVAS } from '@/lib/funciones'
+
 export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
   const business = useNegocio()
   const orders = useOrders()
@@ -64,6 +67,14 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
   const [newIds, setNewIds] = useState<Set<string>>(() => new Set())
   const [soundOn, setSoundOn] = useState(false)
   const audio = useRef<AudioContext | null>(null)
+  // ── Ticket imprimible: a mano desde cada pedido, o solo al llegar uno nuevo si el dueño lo activa (se recuerda en este navegador)
+  const [ticket, setTicket] = useState<Order | null>(null)
+  const cola = useRef<Order[]>([])
+  const [autoTicket, setAutoTicket] = useState(false)
+  useEffect(() => { try { setAutoTicket(localStorage.getItem('ax_auto_ticket') === '1') } catch { /* sin almacenamiento */ } }, [])
+  const alternarAuto = () => setAutoTicket(a => { const n = !a; try { localStorage.setItem('ax_auto_ticket', n ? '1' : '0') } catch { /* nada */ } return n })
+  const imprimir = (o: Order) => { if (ticket) cola.current.push(o); else setTicket(o) }
+  const ticketListo = useCallback(() => setTicket(cola.current.shift() ?? null), [])
 
   useEffect(() => {
     if (orders.length === 0) return
@@ -76,6 +87,8 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
     arrived.forEach(o => seen.current!.add(o.id))
     setNewIds(prev => new Set([...prev, ...arrived.map(o => o.id)]))
     if (soundOn && audio.current) playChime(audio.current)
+    if (FUNCIONES_NUEVAS && autoTicket) arrived.forEach(o => imprimir(o))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orders, soundOn])
 
   const toggleSound = async () => {
@@ -129,7 +142,7 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
   }
 
   const card = (o: Order) => (
-    <OrderCard key={o.id} order={o} now={now} isNew={newIds.has(o.id)} onAdvance={advance} onCancel={cancel} riders={riders} onAssign={assign} />
+    <OrderCard key={o.id} order={o} now={now} isNew={newIds.has(o.id)} onAdvance={advance} onCancel={cancel} riders={riders} onAssign={assign} onPrint={FUNCIONES_NUEVAS ? imprimir : undefined} />
   )
 
   return (
@@ -159,6 +172,20 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
         >
           {soundOn ? 'Sonido activado' : 'Activar sonido'}
         </button>
+        {FUNCIONES_NUEVAS && (
+          <button
+            type="button"
+            onClick={alternarAuto}
+            aria-pressed={autoTicket}
+            title="Abre la impresión de cada pedido nuevo. Para que salga sin preguntar, abre el navegador con la opción de impresión directa (kiosco)."
+            className={[
+              'shrink-0 min-h-10 px-4 rounded-full text-sm font-medium border transition-colors',
+              autoTicket ? 'bg-brand/10 border-brand/40 text-brand-ink' : 'bg-surface border-border text-secondary hover:border-border-strong',
+            ].join(' ')}
+          >
+            {autoTicket ? 'Ticket automático: sí' : 'Ticket automático: no'}
+          </button>
+        )}
         </div>
       </div>
 
@@ -231,6 +258,7 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
       <p className="sr-only" aria-live="assertive">
         {newIds.size > 0 ? `Llegó un pedido nuevo. ${statusLabel('pending')}.` : ''}
       </p>
+      {FUNCIONES_NUEVAS && <TicketImpresion order={ticket} negocio={business.name} onListo={ticketListo} />}
     </div>
   )
 }

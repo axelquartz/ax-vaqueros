@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Logo } from '@/components/brand/Logo'
 import { LogoutButton } from './LogoutButton'
+import { FUNCIONES_NUEVAS } from '@/lib/funciones'
 
 const LINKS = [
   { href: '/admin', label: 'Pedidos' },
@@ -12,6 +13,7 @@ const LINKS = [
   { href: '/admin/envio', label: 'Envío' },
   { href: '/admin/qr', label: 'QR' },
   { href: '/admin/kit', label: 'Kit' },
+  ...(FUNCIONES_NUEVAS ? [{ href: '/admin/visibilidad', label: 'Google e Instagram' }] : []),
 ]
 
 /** Barra común del panel: las tres secciones siempre a un toque, sin botón de regreso */

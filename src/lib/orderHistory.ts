@@ -7,6 +7,9 @@ export interface SavedOrderItem {
   quantity: number
   subtotal: number
   variants: Record<string, string>
+  /** Para repetir el pedido con el menú de hoy (los guardados antes no lo traen: se busca por nombre y etiquetas). */
+  productId?: string
+  selectedVariants?: Record<string, string>
 }
 
 export interface SavedOrder {

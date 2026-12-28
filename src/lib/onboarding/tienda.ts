@@ -146,6 +146,8 @@ export function planTienda(a: ArchivosAlta, entorno: Record<string, string | und
     v('MERCADOPAGO_WEBHOOK_SECRET', 'restaurante', true, true, 'Firma de los avisos de pago de Mercado Pago.'),
     v('NEXT_PUBLIC_VAPID_PUBLIC_KEY', 'script', false, false, 'Avisos push: el script genera una pareja por tienda.'),
     v('VAPID_PRIVATE_KEY', 'script', false, true, 'Avisos push: pareja privada de la llave anterior.'),
+    v('NEXT_PUBLIC_FUNCIONES_NUEVAS', 'script', false, false, 'Enciende repetir pedido, ticket imprimible, resumen semanal y la guía de Google e Instagram.', '1'),
+    v('CRON_SECRET', 'script', false, true, 'Secreto del resumen semanal: el script genera uno por tienda.'),
     v('NEXT_PUBLIC_MAPBOX_TOKEN', 'axel', false, false, 'Mapa del repartidor y de entrega; puede ser el mismo de Vaquero.'),
   ]
   for (const x of variables) {

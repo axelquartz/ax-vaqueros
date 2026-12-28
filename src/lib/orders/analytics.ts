@@ -84,7 +84,7 @@ export function inRange(orders: Order[], { start, end }: Range): Order[] {
   })
 }
 
-const isSale = (o: Order) => o.status !== 'cancelled' && !o.refundedAt
+export const isSale = (o: Order) => o.status !== 'cancelled' && !o.refundedAt
 
 export interface Summary {
   revenue: number

@@ -38,6 +38,8 @@ if (publicar) {
   const { publicKey, privateKey } = webpush.generateVAPIDKeys()
   entorno.TIENDA_NEXT_PUBLIC_VAPID_PUBLIC_KEY = publicKey
   entorno.TIENDA_VAPID_PRIVATE_KEY = privateKey
+  // Secreto propio de la tienda para el resumen semanal (solo en memoria)
+  entorno.TIENDA_CRON_SECRET = (await import('node:crypto')).randomBytes(24).toString('hex')
 }
 
 // Ubicación del local: TIENDA_COORDS="lat,lng" o búsqueda de la dirección en OpenStreetMap (Photon, sin llave)
