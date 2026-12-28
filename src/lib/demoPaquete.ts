@@ -29,6 +29,8 @@ export interface PaqueteDemo {
   fotos: { url: string; descripcion: string }[]
   /** Logo para fondos claros (data URL); se usa cuando hay estilo claro. */
   logoClaro?: string
+  /** Solo en la vista previa (nunca viene de la base): el logo va dentro del paquete y no se pide a /api/demo/logo. */
+  previa?: boolean
   /** Estilo visual claro del demo; sin él, la paleta oscura de siempre. */
   estilo?: EstiloId
   /** Solo v2: menú propio del negocio (categorías, platillos con precio y foto, opciones). */

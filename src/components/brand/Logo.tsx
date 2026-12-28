@@ -27,7 +27,9 @@ export function Logo({ variant = 'long', className = '', demoClassName }: LogoPr
   const demo = useDemo()
   // Sitio de demos con un demo abierto: el logo del prospecto (se sirve desde /api/demo/logo)
   if (demo) {
-    return <img src="/api/demo/logo" alt={demo.nombre} className={`w-auto select-none object-contain ${demoClassName ?? className}`} draggable={false} />
+    // Vista previa sin publicar: el logo viaja dentro del paquete (data URL ya validada); un demo publicado lo pide al servidor.
+    const src = demo.previa ? (demo.estilo && demo.logoClaro ? demo.logoClaro : demo.logo) : '/api/demo/logo'
+    return <img src={src} alt={demo.nombre} className={`w-auto select-none object-contain ${demoClassName ?? className}`} draggable={false} />
   }
   if (marca.logo) {
     return (
