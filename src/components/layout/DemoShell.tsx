@@ -25,7 +25,7 @@ export async function DemoShell({ children }: { children: ReactNode }) {
   const css = (estilo ? cssDeEstilo(color, estilo) : (cssDeMarca({ color }) ?? '')) + ENCABEZADO_DEMO
   return (
     <>
-      <DemoBanner giros={false} />
+      <DemoBanner giros={false} cta />
       {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
       <DemoProvider paquete={lectura.paquete}>{children}</DemoProvider>
     </>

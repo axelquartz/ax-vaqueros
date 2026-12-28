@@ -2,9 +2,10 @@ import Link from 'next/link'
 import { IS_DEMO } from '@/lib/demo'
 import { DEMO_SKIN } from '@/lib/basePath'
 import { GIROS } from '@/lib/giros'
+import { DemoCta } from '@/components/layout/DemoCta'
 
 /** Cinta del demo: avisa que todo es simulado, da acceso directo a los tres recorridos y deja cambiar de giro */
-export function DemoBanner({ giros = true }: { giros?: boolean } = {}) {
+export function DemoBanner({ giros = true, cta = false }: { giros?: boolean; cta?: boolean } = {}) {
   if (!IS_DEMO) return null
   const actual = DEMO_SKIN || 'vaquero'
   return (
@@ -26,6 +27,8 @@ export function DemoBanner({ giros = true }: { giros?: boolean } = {}) {
           </a>
         ))}
       </nav>}
+      {/* Solo en el demo publicado de un prospecto: el paso siguiente a un clic */}
+      {cta && <DemoCta />}
     </div>
   )
 }
