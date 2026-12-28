@@ -55,3 +55,14 @@ export function combos(menu: MenuData, max = 3): Combo[] {
   }
   return salida.length >= 2 ? salida : []
 }
+
+/** Hasta `max` platillos para una muestra visual del menú (el comparador de planes): los marcados como populares y, después, la comida con foto de mayor precio;
+ *  las bebidas y los postres solo completan. Siempre platillos reales de su carta. */
+export function muestraDeMenu(menu: MenuData, max = 4): Product[] {
+  const etiqueta = new Map(menu.categories.map(c => [c.id, tipoDe(c.label)]))
+  const lista = disponibles(menu)
+  const orden = (a: Product, b: Product) => Number(b.featured) - Number(a.featured) || Number(!!b.image) - Number(!!a.image) || b.price - a.price
+  const comida = lista.filter(p => etiqueta.get(p.categoryId) === 'principal').sort(orden)
+  const resto = lista.filter(p => etiqueta.get(p.categoryId) !== 'principal' && etiqueta.get(p.categoryId) !== 'aparte').sort(orden)
+  return [...comida, ...resto, ...lista.filter(p => etiqueta.get(p.categoryId) === 'aparte')].slice(0, max)
+}

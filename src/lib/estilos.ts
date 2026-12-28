@@ -107,18 +107,20 @@ export function paletaEstilo(color: string, estilo: EstiloId): PaletaEstilo {
 }
 const luminanciaAlta = (hex: string): boolean => contraste(hex, '#FFFFFF') < contraste(hex, '#000000')
 
-/** CSS que pinta todo el sitio con el estilo y el color del negocio (sustituye a cssDeMarca). */
-export function cssDeEstilo(color: string, estilo: EstiloId): string {
+/** CSS que pinta todo el sitio con el estilo y el color del negocio (sustituye a cssDeMarca). Con `alcance` distinto de :root solo pinta ese contenedor
+ *  (para mostrar dos estilos a la vez, como en el comparador de planes): sin tocar el resto de la página. */
+export function cssDeEstilo(color: string, estilo: EstiloId, alcance = ':root'): string {
   const e = DEFINICION[estilo]
   const p = paletaEstilo(color, estilo)
   const [sm, md, lg, xl, x2] = e.radios
-  return `:root{--brand:${p.brand};--brand-ink:${p.tinta};--brand-light:${p.brandLight};--brand-muted:${p.brandMuted};`
+  const vars = `--brand:${p.brand};--brand-ink:${p.tinta};--brand-light:${p.brandLight};--brand-muted:${p.brandMuted};`
     + `--bg-base:${p.base};--bg-surface:${p.surface};--bg-elevated:${p.elevated};--bg-overlay:${p.overlay};`
     + `--border-subtle:${e.subtle};--border:${e.border};--border-strong:${e.strong};`
     + `--text:${e.text};--text-secondary:${e.secondary};--text-muted:${e.muted};--text-inverse:${p.inverso};`
     + (e.oscuro ? `--success:#6DB38A;--error:#DE6A55;--warning:#D9AA55;` : `--success:#2F7D4F;--error:#B3402D;--warning:#9A6A12;`)
     + `--f-display:${e.display};--f-sans:${e.sans};`
     + `--r-sm:${sm};--r-md:${md};--r-lg:${lg};--r-xl:${xl};--r-2xl:${x2};`
-    + `--card-sombra:${e.cardSombra};--card-borde:${e.cardBorde};}`
-    + `html{color-scheme:${e.oscuro ? 'dark' : 'light'} !important}body{font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
+    + `--card-sombra:${e.cardSombra};--card-borde:${e.cardBorde};`
+  if (alcance !== ':root') return `${alcance}{${vars}color-scheme:${e.oscuro ? 'dark' : 'light'};background:${p.base};color:${e.text};font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
+  return `:root{${vars}}html{color-scheme:${e.oscuro ? 'dark' : 'light'} !important}body{font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
 }

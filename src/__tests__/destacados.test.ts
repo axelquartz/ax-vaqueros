@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { combos, destacados } from '@/lib/destacados'
+import { combos, destacados, muestraDeMenu } from '@/lib/destacados'
 import type { MenuData, Product } from '@/types/menu'
 
 const p = (id: string, categoryId: string, price: number, extra: Partial<Product> = {}): Product =>
@@ -53,5 +53,14 @@ describe('destacados: la comida antes que las bebidas', () => {
     const ids = destacados(m).map(x => x.id)
     expect(ids).toEqual(['p1', 's1', 'c1'])
     expect(ids.indexOf('c1')).toBeGreaterThan(ids.indexOf('s1'))
+  })
+})
+
+describe('muestra del menú para el comparador', () => {
+  it('prefiere la comida (marcados y de mayor precio con foto) antes que las bebidas', () => {
+    const cats = [{ id: 'todos', label: 'Todos', emoji: '' }, { id: 'parrilla', label: 'Parrilla', emoji: '' }, { id: 'cocteles', label: 'Coctelería', emoji: '' }]
+    const m = { categories: cats, variants: {}, products: [p('w1', 'cocteles', 400), p('p1', 'parrilla', 250), p('p2', 'parrilla', 180, { featured: true }), p('p3', 'parrilla', 120), p('p4', 'parrilla', 90), p('w2', 'cocteles', 350)] } as MenuData
+    expect(muestraDeMenu(m).map(x => x.id)).toEqual(['p2', 'p1', 'p3', 'p4'])
+    expect(muestraDeMenu({ ...m, products: m.products.slice(0, 2) } as MenuData, 4).map(x => x.id)).toEqual(['p1', 'w1'])
   })
 })

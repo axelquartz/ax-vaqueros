@@ -1,9 +1,10 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { useDemo } from '@/lib/demoCliente'
+import { URL_EMPEZAR, urlEmpezar } from '@/lib/empezar'
 
-/** Dirección a la que manda el botón de los demos de prospectos. */
-export const URL_EMPEZAR = 'https://axrobles.com/empezar'
+export { URL_EMPEZAR }
 
 /** Rutas del pedido de prueba: ahí el botón no aparece, para no distraer ni tapar nada mientras se prueba el flujo. */
 const RUTAS_DE_PEDIDO = /^\/(?:checkout|order)(?:\/|$)/
@@ -14,10 +15,11 @@ const RUTAS_DE_PEDIDO = /^\/(?:checkout|order)(?:\/|$)/
  */
 export function DemoCta() {
   const ruta = usePathname() ?? ''
+  const demo = useDemo()
   if (RUTAS_DE_PEDIDO.test(ruta)) return null
   return (
     <a
-      href={URL_EMPEZAR}
+      href={urlEmpezar(demo?.nombre)}
       target="_blank"
       rel="noopener"
       className="inline-flex items-center gap-1 rounded-full bg-brand px-3.5 py-1.5 text-xs font-bold text-inverse shadow-sm transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
