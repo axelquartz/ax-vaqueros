@@ -5,12 +5,14 @@
  */
 import { aHex, aRgb, contraste, hexValido, mezclar } from '@/lib/brand'
 
-export const ESTILOS = ['cremoso', 'cafe', 'mesa'] as const
+export const ESTILOS = ['cremoso', 'cafe', 'mesa', 'oscuro'] as const
 export type EstiloId = (typeof ESTILOS)[number]
 export const estiloValido = (s: unknown): EstiloId | null => ((ESTILOS as readonly string[]).includes(s as string) ? (s as EstiloId) : null)
 
 interface Estilo {
   nombre: string
+  /** Paleta oscura: el color de marca se ACLARA para leerse (en los claros se oscurece) y el navegador pinta controles oscuros. */
+  oscuro?: boolean
   base: string; surface: string; elevated: string; overlay: string
   subtle: string; border: string; strong: string
   text: string; secondary: string; muted: string
@@ -23,6 +25,16 @@ interface Estilo {
 }
 
 export const DEFINICION: Record<EstiloId, Estilo> = {
+  oscuro: {
+    nombre: 'Oscuro brasa',
+    oscuro: true,
+    base: '#15120F', surface: '#1E1915', elevated: '#2A231D', overlay: '#352C24',
+    subtle: '#241E19', border: '#3A3028', strong: '#54483B',
+    text: '#F4ECE0', secondary: '#C9BCA8', muted: '#B5A894',
+    display: 'var(--font-big-shoulders)', sans: 'var(--font-instrument-sans)',
+    radios: ['0.25rem', '0.5rem', '0.75rem', '1rem', '1rem'],
+    tinte: 0.07, cardSombra: 'none', cardBorde: 'var(--border-subtle)',
+  },
   cremoso: {
     nombre: 'Cremoso pastel',
     base: '#FFF8F3', surface: '#FFFFFF', elevated: '#FBEFE8', overlay: '#F4E4DB',
@@ -88,8 +100,10 @@ export function paletaEstilo(color: string, estilo: EstiloId): PaletaEstilo {
   }
   let tinta = brand
   const peor = [fondos.base, fondos.surface, fondos.elevated, fondos.overlay]
-  for (let paso = 1; Math.min(...peor.map(f => contraste(tinta, f))) < 4.5 && paso <= 25; paso++) tinta = mezclar(base, -paso * 0.04)
-  return { brand, tinta, brandLight: mezclar(brand, 0.15), brandMuted: mezclar(tinta, 0.35), inverso: mejor(brand), ...fondos }
+  // Fondo claro: la tinta se oscurece; fondo oscuro: se aclara.
+  const signo = e.oscuro ? 1 : -1
+  for (let paso = 1; Math.min(...peor.map(f => contraste(tinta, f))) < 4.5 && paso <= 25; paso++) tinta = mezclar(base, signo * paso * 0.04)
+  return { brand, tinta, brandLight: mezclar(brand, e.oscuro ? 0.18 : 0.15), brandMuted: mezclar(tinta, e.oscuro ? -0.3 : 0.35), inverso: mejor(brand), ...fondos }
 }
 const luminanciaAlta = (hex: string): boolean => contraste(hex, '#FFFFFF') < contraste(hex, '#000000')
 
@@ -102,9 +116,9 @@ export function cssDeEstilo(color: string, estilo: EstiloId): string {
     + `--bg-base:${p.base};--bg-surface:${p.surface};--bg-elevated:${p.elevated};--bg-overlay:${p.overlay};`
     + `--border-subtle:${e.subtle};--border:${e.border};--border-strong:${e.strong};`
     + `--text:${e.text};--text-secondary:${e.secondary};--text-muted:${e.muted};--text-inverse:${p.inverso};`
-    + `--success:#2F7D4F;--error:#B3402D;--warning:#9A6A12;`
+    + (e.oscuro ? `--success:#6DB38A;--error:#DE6A55;--warning:#D9AA55;` : `--success:#2F7D4F;--error:#B3402D;--warning:#9A6A12;`)
     + `--f-display:${e.display};--f-sans:${e.sans};`
     + `--r-sm:${sm};--r-md:${md};--r-lg:${lg};--r-xl:${xl};--r-2xl:${x2};`
     + `--card-sombra:${e.cardSombra};--card-borde:${e.cardBorde};}`
-    + `html{color-scheme:light !important}body{font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
+    + `html{color-scheme:${e.oscuro ? 'dark' : 'light'} !important}body{font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
 }

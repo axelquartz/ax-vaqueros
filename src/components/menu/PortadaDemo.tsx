@@ -77,6 +77,21 @@ export function PortadaDemo() {
     )
   }
 
+  if (estilo === 'oscuro') {
+    return (
+      <section aria-label={nombre} className="relative overflow-hidden border-b-4" style={{ borderColor: 'var(--brand)', background: 'radial-gradient(120% 140% at 85% 0%, color-mix(in srgb, var(--brand) 34%, var(--bg-base)) 0%, var(--bg-base) 62%)' }}>
+        {foto && <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
+        {foto && <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent" />}
+        <div className="relative mx-auto flex max-w-[90vw] flex-col gap-2 px-4 py-9 sm:py-12">
+          <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand-ink">Pide en línea</p>
+          <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-wide text-foreground sm:text-6xl">{nombre}</h1>
+          {vende && <p className="max-w-md text-sm text-secondary">{vende}</p>}
+          {horario && <p className="mt-1 inline-flex w-fit rounded-full border border-border-strong px-3 py-1 text-xs text-secondary">{horario}</p>}
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section aria-label={nombre} className="mx-auto w-full max-w-[90vw] px-4 pt-6 text-center">
       {foto && <img src={foto} alt="" className="mb-5 aspect-[16/7] w-full rounded-[var(--radius-md)] object-cover" />}

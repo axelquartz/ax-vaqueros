@@ -34,9 +34,10 @@ describe.each(ESTILOS)('estilo %s', est => {
 })
 
 describe('estiloValido', () => {
-  it('solo acepta los 3 estilos', () => {
+  it('solo acepta los 4 estilos', () => {
     expect(estiloValido('mesa')).toBe('mesa')
-    expect(estiloValido('oscuro')).toBeNull()
+    expect(estiloValido('oscuro')).toBe('oscuro')
+    expect(estiloValido('neon')).toBeNull()
     expect(estiloValido(undefined)).toBeNull()
   })
 })
