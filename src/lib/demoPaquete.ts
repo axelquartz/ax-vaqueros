@@ -30,6 +30,8 @@ export interface PaqueteDemo {
   fotos: { url: string; descripcion: string }[]
   /** Logo para fondos claros (data URL); se usa cuando hay estilo claro. */
   logoClaro?: string
+  /** Demo nuevo con el recorrido guiado: al terminar el pedido de prueba, un botón lleva al Panel con ese pedido y de ahí al Repartidor. Los demos anteriores no lo traen. */
+  guiaPanel?: true
   /** Partes de ejemplo (simuladas) porque no se encontraron los datos reales del negocio: el demo lo dice abiertamente. */
   simulado?: { menu?: true; textos?: true }
   /** Marca leída del negocio (colores, fondo, carácter de su letra y formas) para un estilo a su medida; sin ella, el estilo sale del giro. */
@@ -155,6 +157,7 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     historia: limpiarNotas(texto(r.historia, 700), false),
     ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     fotos,
+    ...(r.guiaPanel === true ? { guiaPanel: true as const } : {}),
     ...simuladoDe(r.simulado),
     ...perfilDe(r.perfil),
     ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),

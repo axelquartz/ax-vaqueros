@@ -5,6 +5,7 @@ import { RiderShare } from '@/components/merchant/RiderShare'
 import { useOrders } from '@/hooks/useOrders'
 import { getOrderRepository } from '@/lib/orders/repository'
 import { isActive, statusLabel } from '@/lib/orders/status'
+import { GuiaPedidoRepartidor } from '@/components/rider/GuiaPedidoRepartidor'
 import { isSupabaseConfigured } from '@/lib/supabase/config'
 import { DEMO_RIDER, IS_DEMO } from '@/lib/demo'
 import type { Order } from '@/types/order'
@@ -28,6 +29,7 @@ export function RiderOrders() {
 
   return (
     <main className="max-w-xl mx-auto px-4 py-6 space-y-4">
+      <GuiaPedidoRepartidor />
       <p className="text-muted text-xs">Mantén esta página abierta y la pantalla encendida mientras haces entregas.</p>
       {mine.length === 0 ? (
         <p className="text-muted text-sm py-16 text-center">No tienes entregas asignadas. Aparecerán aquí al instante.</p>

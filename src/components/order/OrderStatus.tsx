@@ -10,6 +10,7 @@ import { ReviewCard } from './ReviewCard'
 import { RefundCard } from './RefundCard'
 import { PushToggle } from '@/components/PushToggle'
 import { FolioActions } from './FolioActions'
+import { MiraComoTeLlega } from './MiraComoTeLlega'
 import { PaymentSuccess } from './PaymentSuccess'
 import { findOrder } from '@/lib/orderHistory'
 import { useOrder } from '@/hooks/useOrders'
@@ -115,6 +116,8 @@ export function OrderStatus({ order: baseOrder, justPaid = false }: OrderStatusP
           <p className="text-secondary text-xs italic">“{order.customer.notes}”</p>
         )}
       </div>
+
+      <MiraComoTeLlega folio={order.id} />
 
       {remote.state === 'unpaid' && (
         <p role="status" className="bg-surface border border-border rounded-xl px-4 py-3 text-secondary text-sm text-center">

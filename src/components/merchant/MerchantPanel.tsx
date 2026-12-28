@@ -52,6 +52,7 @@ function playChime(ctx: AudioContext) {
 }
 
 import { TicketImpresion } from '@/components/merchant/TicketImpresion'
+import { GuiaPedidoPanel, folioDeLaLiga } from '@/components/merchant/GuiaPedidoPanel'
 import { FUNCIONES_NUEVAS } from '@/lib/funciones'
 
 export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
@@ -90,6 +91,12 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
     if (FUNCIONES_NUEVAS && autoTicket) arrived.forEach(o => imprimir(o))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orders, soundOn])
+
+  // Demo con recorrido guiado: el pedido de la liga (?pedido=…) aparece resaltado
+  useEffect(() => {
+    const f = folioDeLaLiga(window.location.search)
+    if (f && orders.some(o => o.id === f)) setNewIds(prev => (prev.has(f) ? prev : new Set([...prev, f])))
+  }, [orders])
 
   const toggleSound = async () => {
     const next = !soundOn
@@ -148,6 +155,7 @@ export function MerchantPanel({ toolbar }: { toolbar?: ReactNode }) {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-5">
       <SyncError />
+      <GuiaPedidoPanel orders={orders} />
 
       {/* Encabezado */}
       <div className="flex items-end justify-between gap-4">
