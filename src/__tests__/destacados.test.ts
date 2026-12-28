@@ -15,11 +15,11 @@ describe('destacados', () => {
     const m = menu([...completo.products.map(x => ({ ...x, featured: x.id === 't1' || x.id === 'd1' }))])
     expect(destacados(m).map(x => x.id).sort()).toEqual(['d1', 't1'])
   })
-  it('sin marcados, uno por categoría con foto y precio más alto; solo platillos reales', () => {
+  it('sin marcados, la comida con foto y mayor precio primero; solo platillos reales', () => {
     const ids = new Set(completo.products.map(x => x.id))
     const r = destacados(menu(completo.products.map(x => ({ ...x, featured: false }))))
     expect(r.length).toBeGreaterThanOrEqual(2)
-    expect(new Set(r.map(x => x.categoryId)).size).toBe(r.length)
+    expect(r.every(x => x.categoryId === 'tacos')).toBe(true) // la comida primero, aunque sea de una sola categoría
     for (const x of r) expect(ids.has(x.id)).toBe(true)
   })
   it('carta chica (menos de 6 platillos): nada', () => { expect(destacados(menu(completo.products.slice(0, 4)))).toEqual([]) })
@@ -51,8 +51,7 @@ describe('destacados: la comida antes que las bebidas', () => {
     const cats = [{ id: 'todos', label: 'Todos', emoji: '' }, { id: 'parrilla', label: 'Parrilla', emoji: '' }, { id: 'sopas', label: 'Sopas', emoji: '' }, { id: 'cocteles', label: 'Coctelería clásica', emoji: '' }]
     const m = { categories: cats, variants: {}, products: [p('p1', 'parrilla', 250), p('p2', 'parrilla', 180), p('s1', 'sopas', 120), p('s2', 'sopas', 100), p('c1', 'cocteles', 300), p('c2', 'cocteles', 280)] } as MenuData
     const ids = destacados(m).map(x => x.id)
-    expect(ids).toEqual(['p1', 's1', 'c1'])
-    expect(ids.indexOf('c1')).toBeGreaterThan(ids.indexOf('s1'))
+    expect(ids).toEqual(['p1', 's1', 'p2', 's2']) // comida repartida entre categorías; la coctelería (c1, c2) no entra mientras haya comida
   })
 })
 

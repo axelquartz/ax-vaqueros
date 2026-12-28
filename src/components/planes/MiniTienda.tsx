@@ -1,7 +1,7 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { cssDeEstilo, type EstiloId } from '@/lib/estilos'
+import { cssDeEstilo, type EstiloId, type PerfilMarca } from '@/lib/estilos'
 import type { Product } from '@/types/menu'
 
 interface Props {
@@ -13,6 +13,8 @@ interface Props {
   monograma?: string
   color: string
   estilo: EstiloId
+  /** Marca leída del negocio (solo en el lado que muestra su marca de hoy). */
+  perfil?: PerfilMarca | null
   categorias: string[]
   productos: Product[]
 }
@@ -21,7 +23,7 @@ interface Props {
  * Teléfono con una versión compacta de la tienda (encabezado, categorías, 4 platillos y el botón del pedido) pintada con SU propio estilo y color.
  * El CSS de cada estilo se limita al contenedor, así caben dos estilos distintos en la misma pantalla.
  */
-export function MiniTienda({ id, nombre, logo, monograma, color, estilo, categorias, productos }: Props) {
+export function MiniTienda({ id, nombre, logo, monograma, color, estilo, perfil, categorias, productos }: Props) {
   const alcance = `[data-tema="${id}"]`
   return (
     <div
@@ -29,7 +31,7 @@ export function MiniTienda({ id, nombre, logo, monograma, color, estilo, categor
       className="mx-auto w-full max-w-[19rem] overflow-hidden rounded-[2rem] border-[6px] border-[#2b2623] shadow-xl"
       style={{ background: 'var(--bg-base)', color: 'var(--text)', fontFamily: 'var(--f-sans)' }}
     >
-      <style dangerouslySetInnerHTML={{ __html: cssDeEstilo(color, estilo, alcance) }} />
+      <style dangerouslySetInnerHTML={{ __html: cssDeEstilo(color, estilo, alcance, perfil) }} />
       <div className="flex items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
           {monograma && <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-[11px] font-bold text-inverse">{monograma}</span>}

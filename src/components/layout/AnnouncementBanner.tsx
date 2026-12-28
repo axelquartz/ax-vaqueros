@@ -16,33 +16,42 @@ const styles: Record<BannerType, string> = {
 
 const DISMISS_KEY = storageKey('ax_banner_dismissed')
 
+/** El texto del aviso: en un demo de prospecto, corto y con lo que de verdad aplica a ese demo (menú o textos de ejemplo, menú parcial). */
+export function mensajeDelAviso(demo: { menuParcial?: boolean; simulado?: { menu?: boolean; textos?: boolean } } | null, base: string, nombreBase: string): string {
+  if (!demo) return base.split(nombreBase).join(nombreBase)
+  const partes = ['Demo de ejemplo: todo es simulado, no se cobra nada.']
+  if (demo.simulado?.menu && demo.simulado.textos) partes.push('Menú y textos de ejemplo.')
+  else if (demo.simulado?.menu) partes.push('Menú de ejemplo: platillos y precios ilustrativos.')
+  else if (demo.simulado?.textos) partes.push('Algunos textos son de ejemplo.')
+  else if (demo.menuParcial) partes.push('Menú parcial.')
+  return partes.join(' ')
+}
+
 export function AnnouncementBanner() {
   const [visible, setVisible] = useState(false)
   const demo = useDemo()
-  // El aviso de cada giro nombra a su negocio de ejemplo: en el demo de un prospecto va el nombre del prospecto
-  const base = demo ? announcementsData.message.split(business.name).join(demo.nombre) : announcementsData.message
-  // Un menú propio con pocos platillos con precio se avisa: el de su tienda se arma completo
-  const mensaje = demo?.menuParcial ? `${base} Menú parcial: aquí van solo algunos platillos; en tu tienda va completo.` : base
-
+  // UN solo aviso corto y cerrable: "demo" y, si aplica, que el menú o los textos son de ejemplo o que el menú es parcial.
+  const mensaje = mensajeDelAviso(demo, announcementsData.message, business.name)
   useEffect(() => {
     if (!announcementsData.active || !announcementsData.message) return
     // Re-muestra si el mensaje cambió desde la última vez que se cerró
-    const dismissed = localStorage.getItem(DISMISS_KEY)
-    if (dismissed !== announcementsData.message) setVisible(true)
-  }, [])
+    let cerrado = false
+    try { cerrado = localStorage.getItem(DISMISS_KEY) === mensaje } catch { /* sin almacenamiento: se muestra */ }
+    setVisible(!cerrado)
+  }, [mensaje])
 
   if (!visible) return null
 
   const type = (announcementsData.type as BannerType) ?? 'info'
 
   const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, announcementsData.message)
+    try { localStorage.setItem(DISMISS_KEY, mensaje) } catch { /* nada que guardar */ }
     setVisible(false)
   }
 
   return (
-    <div className={`border-b px-4 py-2.5 flex items-center gap-3 animate-fade-in ${styles[type]}`}>
-      <p className="flex-1 text-xs font-medium leading-snug">
+    <div className={`border-b px-4 py-1.5 flex items-center gap-3 animate-fade-in ${styles[type]}`}>
+      <p className="flex-1 text-[11px] font-medium leading-snug">
         {mensaje}
       </p>
       {announcementsData.dismissible && (

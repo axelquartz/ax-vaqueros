@@ -8,7 +8,8 @@
  * El formato (v: 1) es un contrato con AxOps (lib/demoPublicar.ts). Todo lo que llega se valida y se recorta: lo que no cumple se descarta.
  */
 import { hexValido } from '@/lib/brand'
-import { estiloValido, type EstiloId } from '@/lib/estilos'
+import { estiloValido, FORMAS, TIPOGRAFIAS, type EstiloId, type PerfilMarca } from '@/lib/estilos'
+import { limpiarNotas } from '@/lib/textoPublico'
 import { GIROS } from '@/lib/giros'
 import type { MenuData } from '@/types/menu'
 
@@ -31,6 +32,8 @@ export interface PaqueteDemo {
   logoClaro?: string
   /** Partes de ejemplo (simuladas) porque no se encontraron los datos reales del negocio: el demo lo dice abiertamente. */
   simulado?: { menu?: true; textos?: true }
+  /** Marca leída del negocio (colores, fondo, carácter de su letra y formas) para un estilo a su medida; sin ella, el estilo sale del giro. */
+  perfil?: PerfilMarca
   /** Solo en la vista previa (nunca viene de la base): el logo va dentro del paquete y no se pide a /api/demo/logo. */
   previa?: boolean
   /** Estilo visual claro del demo; sin él, la paleta oscura de siempre. */
@@ -109,6 +112,18 @@ export function sanearMenu(raw: unknown): MenuData | null {
   return { categories: cats.slice(0, MAX_CATEGORIAS), variants, products }
 }
 
+/** Perfil de marca validado: solo valores conocidos; lo que no cumple se descarta (y el demo cae al estilo por giro). */
+function perfilDe(v: unknown): { perfil?: PerfilMarca } {
+  const o = obj(v)
+  const fondo = o.fondo === 'claro' || o.fondo === 'oscuro' ? o.fondo : null
+  const fuente = ['logo', 'sitio', 'logo+sitio', 'giro'].includes(o.fuente as string) ? (o.fuente as PerfilMarca['fuente']) : null
+  if (!fondo || !fuente) return {}
+  const tipografia = (TIPOGRAFIAS as readonly string[]).includes(o.tipografia as string) ? (o.tipografia as PerfilMarca['tipografia']) : undefined
+  const formas = (FORMAS as readonly string[]).includes(o.formas as string) ? (o.formas as PerfilMarca['formas']) : undefined
+  const color2 = hexValido(typeof o.color2 === 'string' ? o.color2 : null) ?? undefined
+  return { perfil: { fuente, fondo, ...(color2 ? { color2 } : {}), ...(tipografia ? { tipografia } : {}), ...(formas ? { formas } : {}) } }
+}
+
 /** Solo se aceptan los dos avisos conocidos, y solo si valen exactamente true. */
 function simuladoDe(v: unknown): { simulado?: { menu?: true; textos?: true } } {
   const o = obj(v), menu = o.menu === true, textos = o.textos === true
@@ -136,10 +151,12 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     nombre,
     color,
     logo,
-    historia: texto(r.historia, 700),
-    ficha: { vende: texto(f.vende, 240), direccion: texto(f.direccion, 240), horario: texto(f.horario, 240) },
+    // Ninguna nota interna de investigación llega al demo: se limpian aquí aunque el paquete ya publicado las traiga.
+    historia: limpiarNotas(texto(r.historia, 700), false),
+    ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     fotos,
     ...simuladoDe(r.simulado),
+    ...perfilDe(r.perfil),
     ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),
     ...(estiloValido(r.estilo) ? { estilo: estiloValido(r.estilo)! } : {}),
     ...(menu ? { menu } : {}),

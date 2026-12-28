@@ -168,3 +168,16 @@ describe('logo para fondo claro', () => {
     expect(sanearPaquete({ ...base, logoClaro: 'data:image/svg+xml;base64,AAAA', estilo: 'xx' })!.logoClaro).toBeUndefined()
   })
 })
+
+describe('notas internas nunca llegan al demo', () => {
+  const png = 'data:image/png;base64,iVBORw0KGgo='
+  it('el paquete saneado no trae notas de fuente en horario, dirección, qué vende ni historia', async () => {
+    const { sanearPaquete } = await import('@/lib/demoPaquete')
+    const p = sanearPaquete({ v: 1, nombre: 'La Hermana María', giro: 'dulce', color: '#8B5A2B', logo: png, fotos: [],
+      historia: 'Una fonda de barrio. Su ficha de Wanderlog dice otra cosa.',
+      ficha: { vende: 'Comida casera (según su sitio)', direccion: 'Av. Vallarta 100 (verificar en Google Maps)', horario: 'Lunes a domingo 13:00 a 22:00 (según su sitio; la ficha de Wanderlog muestra otro horario, conviene verificarlo)' } })!
+    expect(p.ficha.horario).toBe('Lunes a domingo 13:00 a 22:00'); expect(p.ficha.vende).toBe('Comida casera'); expect(p.ficha.direccion).toBe('Av. Vallarta 100')
+    expect(p.historia).toBe('Una fonda de barrio.')
+    expect(JSON.stringify(p)).not.toMatch(/wanderlog|según|ficha de|verificar/i)
+  })
+})

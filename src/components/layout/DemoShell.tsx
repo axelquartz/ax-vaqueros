@@ -13,16 +13,16 @@ import { DemoBanner } from '@/components/layout/DemoBanner'
  * genérico del giro. También pinta la cinta del demo: con un demo de prospecto abierto no lleva el selector de giro.
  * Debe renderizarse dentro de <Suspense>: lee la cookie de la visita.
  */
-/** Encabezado más alto solo en los demos de prospecto, para que su logo (a menudo un emblema redondo) se lea: logo de 44 px en celular y 68 px en pantallas anchas. */
-const ENCABEZADO_DEMO = ':root{--alto-encabezado:4rem}@media (min-width:640px){:root{--alto-encabezado:5rem}}'
+/** Encabezado compacto en los demos de prospecto: logo de 32 px en celular y 40 px en pantallas anchas, para dejar el espacio al menú. */
+const ENCABEZADO_DEMO = ':root{--alto-encabezado:3.25rem}@media (min-width:640px){:root{--alto-encabezado:3.75rem}}'
 
 export async function DemoShell({ children }: { children: ReactNode }) {
   const clave = (await cookies()).get(COOKIE_DEMO)?.value
   await connection() // a partir de aquí todo es de la visita (leer la hora, consultar la base)
   const lectura = claveValida(clave) ? await leerPaquete(clave) : null
   if (!lectura || lectura.estado !== 'ok') return <><DemoBanner />{children}</>
-  const { color, estilo } = lectura.paquete
-  const css = (estilo ? cssDeEstilo(color, estilo) : (cssDeMarca({ color }) ?? '')) + ENCABEZADO_DEMO
+  const { color, estilo, perfil } = lectura.paquete
+  const css = (estilo ? cssDeEstilo(color, estilo, ':root', perfil) : (cssDeMarca({ color }) ?? '')) + ENCABEZADO_DEMO
   return (
     <>
       <DemoBanner giros={false} cta />

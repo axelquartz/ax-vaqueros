@@ -14,7 +14,6 @@ import type { Product } from '@/types/menu'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { PortadaDemo } from '@/components/menu/PortadaDemo'
 import { Destacados } from '@/components/menu/Destacados'
-import { AvisoDeEjemplo } from '@/components/menu/AvisoDeEjemplo'
 import { BotonVerPlanes } from '@/components/planes/BotonVerPlanes'
 import { useDemo } from '@/lib/demoCliente'
 
@@ -31,7 +30,8 @@ export default function MenuPage() {
   }, [])
 
   const menuData = useCatalogo()
-  const estilo = useDemo()?.estilo
+  const demo = useDemo()
+  const estilo = demo?.estilo
   const { products: catalog, ordersPaused } = useMenu()
   const products = catalog.filter(
     p => (activeCategory === 'todos' || p.categoryId === activeCategory) && p.available
@@ -41,7 +41,8 @@ export default function MenuPage() {
     <div className="min-h-screen flex flex-col">
 
       <SiteHeader
-        status={storeStatus && (
+        // En el demo de un prospecto el estado va en la portada con SU horario; el de aquí es el de Vaquero's.
+        status={!demo && storeStatus && (
           <span className={`text-xs font-medium ${storeOpen ? 'text-success' : 'text-muted'}`}>
             {storeOpen ? '● Abierto' : '● Cerrado'}
           </span>
@@ -56,7 +57,6 @@ export default function MenuPage() {
       <TopBanner />
       <AnnouncementBanner />
       <PortadaDemo />
-      <AvisoDeEjemplo />
 
       {/* Categorías */}
       <div className="sticky top-[var(--alto-encabezado,3.5rem)] z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">

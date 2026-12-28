@@ -9,6 +9,35 @@ export const ESTILOS = ['cremoso', 'cafe', 'mesa', 'oscuro'] as const
 export type EstiloId = (typeof ESTILOS)[number]
 export const estiloValido = (s: unknown): EstiloId | null => ((ESTILOS as readonly string[]).includes(s as string) ? (s as EstiloId) : null)
 
+/** Lo que se leyó de la marca del negocio (logo, sitio) para armar un estilo a su medida; lo calcula AxOps y viaja en el paquete. */
+export const TIPOGRAFIAS = ['formal', 'rustica', 'moderna', 'condensada'] as const
+export const FORMAS = ['angulares', 'suaves', 'redondas'] as const
+export type Tipografia = (typeof TIPOGRAFIAS)[number]
+export type Formas = (typeof FORMAS)[number]
+export interface PerfilMarca {
+  /** De dónde salió: la marca leída, o el giro si no hubo nada que leer. */
+  fuente: 'logo' | 'sitio' | 'logo+sitio' | 'giro'
+  fondo: 'claro' | 'oscuro'
+  /** Segundo color de la marca (acentos). */
+  color2?: string
+  tipografia?: Tipografia
+  formas?: Formas
+}
+
+/** Tipografías por carácter de la marca: título y texto (variables de next/font definidas en el layout). */
+const TIPOS: Record<Tipografia, { display: string; sans: string }> = {
+  formal: { display: 'var(--font-playfair)', sans: 'var(--font-manrope)' },
+  rustica: { display: 'var(--font-roboto-slab)', sans: 'var(--font-nunito)' },
+  moderna: { display: 'var(--font-poppins)', sans: 'var(--font-manrope)' },
+  condensada: { display: 'var(--font-big-shoulders)', sans: 'var(--font-instrument-sans)' },
+}
+/** Forma de las tarjetas: radios [sm, md, lg, xl, 2xl], sombra y borde. */
+const FORMAS_DE: Record<Formas, { radios: [string, string, string, string, string]; sombra: string; borde: string }> = {
+  angulares: { radios: ['0.125rem', '0.25rem', '0.375rem', '0.5rem', '0.25rem'], sombra: 'none', borde: 'var(--border-strong)' },
+  suaves: { radios: ['0.375rem', '0.625rem', '0.875rem', '1.125rem', '0.875rem'], sombra: 'none', borde: 'var(--border)' },
+  redondas: { radios: ['0.5rem', '0.875rem', '1.25rem', '1.75rem', '1.75rem'], sombra: '0 10px 22px -12px rgba(60,40,40,.35)', borde: 'transparent' },
+}
+
 interface Estilo {
   nombre: string
   /** Paleta oscura: el color de marca se ACLARA para leerse (en los claros se oscurece) y el navegador pinta controles oscuros. */
@@ -109,18 +138,22 @@ const luminanciaAlta = (hex: string): boolean => contraste(hex, '#FFFFFF') < con
 
 /** CSS que pinta todo el sitio con el estilo y el color del negocio (sustituye a cssDeMarca). Con `alcance` distinto de :root solo pinta ese contenedor
  *  (para mostrar dos estilos a la vez, como en el comparador de planes): sin tocar el resto de la página. */
-export function cssDeEstilo(color: string, estilo: EstiloId, alcance = ':root'): string {
+export function cssDeEstilo(color: string, estilo: EstiloId, alcance = ':root', perfil?: PerfilMarca | null): string {
   const e = DEFINICION[estilo]
   const p = paletaEstilo(color, estilo)
-  const [sm, md, lg, xl, x2] = e.radios
-  const vars = `--brand:${p.brand};--brand-ink:${p.tinta};--brand-light:${p.brandLight};--brand-muted:${p.brandMuted};`
+  // A la medida: la marca leída manda sobre el estilo base en tipografía, forma de tarjetas y segundo color.
+  const tipo = perfil?.tipografia ? TIPOS[perfil.tipografia] : { display: e.display, sans: e.sans }
+  const forma = perfil?.formas ? FORMAS_DE[perfil.formas] : null
+  const [sm, md, lg, xl, x2] = forma?.radios ?? e.radios
+  const color2 = hexValido(perfil?.color2) ?? p.brand
+  const vars = `--brand:${p.brand};--brand-ink:${p.tinta};--brand-light:${p.brandLight};--brand-muted:${p.brandMuted};--brand-2:${color2};`
     + `--bg-base:${p.base};--bg-surface:${p.surface};--bg-elevated:${p.elevated};--bg-overlay:${p.overlay};`
     + `--border-subtle:${e.subtle};--border:${e.border};--border-strong:${e.strong};`
     + `--text:${e.text};--text-secondary:${e.secondary};--text-muted:${e.muted};--text-inverse:${p.inverso};`
     + (e.oscuro ? `--success:#6DB38A;--error:#DE6A55;--warning:#D9AA55;` : `--success:#2F7D4F;--error:#B3402D;--warning:#9A6A12;`)
-    + `--f-display:${e.display};--f-sans:${e.sans};`
+    + `--f-display:${tipo.display};--f-sans:${tipo.sans};`
     + `--r-sm:${sm};--r-md:${md};--r-lg:${lg};--r-xl:${xl};--r-2xl:${x2};`
-    + `--card-sombra:${e.cardSombra};--card-borde:${e.cardBorde};`
-  if (alcance !== ':root') return `${alcance}{${vars}color-scheme:${e.oscuro ? 'dark' : 'light'};background:${p.base};color:${e.text};font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
-  return `:root{${vars}}html{color-scheme:${e.oscuro ? 'dark' : 'light'} !important}body{font-family:${e.sans},ui-sans-serif,system-ui,sans-serif}`
+    + `--card-sombra:${forma?.sombra ?? e.cardSombra};--card-borde:${forma?.borde ?? e.cardBorde};`
+  if (alcance !== ':root') return `${alcance}{${vars}color-scheme:${e.oscuro ? 'dark' : 'light'};background:${p.base};color:${e.text};font-family:${tipo.sans},ui-sans-serif,system-ui,sans-serif}`
+  return `:root{${vars}}html{color-scheme:${e.oscuro ? 'dark' : 'light'} !important}body{font-family:${tipo.sans},ui-sans-serif,system-ui,sans-serif}`
 }

@@ -22,15 +22,17 @@ export function destacados(menu: MenuData, max = 4): Product[] {
   if (lista.length < 6) return []
   const marcados = lista.filter(p => p.featured).slice(0, max)
   if (marcados.length >= 2) return marcados
-  // Sin marcados: uno por categoría (el de mayor precio con foto), empezando por la comida; las bebidas y los postres solo completan si hacen falta.
+  // Sin marcados: la comida primero, repartida entre sus categorías (el de mayor precio con foto de cada una, luego el segundo…); las bebidas y los postres solo completan.
   const etiqueta = new Map(menu.categories.map(c => [c.id, tipoDe(c.label)]))
-  const porCategoria = (cuales: (t: string | undefined) => boolean) => {
-    const m = new Map<string, Product>()
-    for (const p of lista.filter(x => x.image && cuales(etiqueta.get(x.categoryId))).sort((a, b) => b.price - a.price)) if (!m.has(p.categoryId)) m.set(p.categoryId, p)
-    return [...m.values()]
+  const repartir = (cuales: (t: string | undefined) => boolean): Product[] => {
+    const porCat = new Map<string, Product[]>()
+    for (const p of lista.filter(x => x.image && cuales(etiqueta.get(x.categoryId))).sort((a, b) => b.price - a.price)) porCat.set(p.categoryId, [...(porCat.get(p.categoryId) ?? []), p])
+    const filas = [...porCat.values()], out: Product[] = []
+    for (let ronda = 0; out.length < max && filas.some(f => f[ronda]); ronda++) for (const f of filas) if (f[ronda] && out.length < max) out.push(f[ronda])
+    return out
   }
-  const comida = porCategoria(t => t === 'principal')
-  const elegidos = [...comida, ...porCategoria(t => t !== 'principal' && t !== 'aparte')].slice(0, max)
+  const comida = repartir(t => t === 'principal')
+  const elegidos = (comida.length >= 2 ? comida : [...comida, ...repartir(t => t !== 'principal' && t !== 'aparte')]).slice(0, max)
   return elegidos.length >= 2 ? elegidos : []
 }
 

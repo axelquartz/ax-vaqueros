@@ -4,6 +4,9 @@ vi.mock('next/font/google', () => ({
   Nunito: () => ({ variable: 'nunito' }),
   Manrope: () => ({ variable: 'manrope' }),
   Fraunces: () => ({ variable: 'fraunces' }),
+  Playfair_Display: () => ({ variable: 'playfair' }),
+  Roboto_Slab: () => ({ variable: 'roboto-slab' }),
+  Poppins: () => ({ variable: 'poppins' }),
 }))
 
 import { renderToStaticMarkup } from 'react-dom/server'

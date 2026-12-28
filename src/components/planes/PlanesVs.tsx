@@ -63,7 +63,7 @@ export function PlanesVs() {
           <h2 className="text-center font-display text-2xl font-bold text-foreground">Vende Directo</h2>
           <p className="mt-1 text-center text-sm text-secondary">Tu menú con tu logo y tus colores de hoy.</p>
           <div className="mt-5">
-            <MiniTienda id="sencillo" nombre={demo.nombre} logo={logoDelPaquete(demo)} color={demo.color} estilo={estiloActual} categorias={categorias} productos={productos} />
+            <MiniTienda id="sencillo" nombre={demo.nombre} logo={logoDelPaquete(demo)} color={demo.color} estilo={estiloActual} perfil={demo.perfil} categorias={categorias} productos={productos} />
           </div>
           <ul className="mx-auto mt-6 max-w-[19rem] space-y-2 text-sm text-secondary">
             <li>✓ Tu logo y tus colores</li>

@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Big_Shoulders, Instrument_Sans, Nunito, Manrope, Fraunces } from 'next/font/google'
+import { Big_Shoulders, Instrument_Sans, Nunito, Manrope, Fraunces, Playfair_Display, Roboto_Slab, Poppins } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/context/CartContext'
 import { HostBadgeInset } from '@/components/layout/HostBadgeInset'
@@ -20,6 +20,10 @@ const nunito   = Nunito({ variable: '--font-nunito', subsets: ['latin'], weight:
 const manrope  = Manrope({ variable: '--font-manrope', subsets: ['latin'], weight: ['500', '700', '800'], preload: false })
 const fraunces = Fraunces({ variable: '--font-fraunces', subsets: ['latin'], weight: ['500', '600', '700'], preload: false })
 
+const playfair = Playfair_Display({ variable: '--font-playfair', subsets: ['latin'], weight: ['500', '600', '700'], preload: false })
+const robotoSlab = Roboto_Slab({ variable: '--font-roboto-slab', subsets: ['latin'], weight: ['500', '700'], preload: false })
+const poppins = Poppins({ variable: '--font-poppins', subsets: ['latin'], weight: ['500', '600', '700'], preload: false })
+
 const marca = marcaJson as Marca
 const cssMarca = cssDeMarca(marca)
 
@@ -37,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" style={{ colorScheme: 'dark' }} className={`dark ${display.variable} ${sans.variable} ${nunito.variable} ${manrope.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="es" style={{ colorScheme: 'dark' }} className={`dark ${display.variable} ${sans.variable} ${nunito.variable} ${manrope.variable} ${fraunces.variable} ${playfair.variable} ${robotoSlab.variable} ${poppins.variable} h-full antialiased`}>
       {/* Capa de marca: el color del restaurante (src/data/brand.json) reemplaza la paleta de Vaquero's */}
       {cssMarca && <head><style dangerouslySetInnerHTML={{ __html: cssMarca }} /></head>}
       {/* pb: el final de la página nunca queda bajo la insignia del hosting */}

@@ -91,3 +91,16 @@ describe('comparador de planes', () => {
     expect(container.textContent).toMatch(/Abre esta página desde la liga/)
   })
 })
+
+describe('un solo aviso corto', () => {
+  it('junta "demo de ejemplo" con lo que aplica a ese demo', async () => {
+    const { mensajeDelAviso } = await import('@/components/layout/AnnouncementBanner')
+    expect(mensajeDelAviso({}, 'x', 'Y')).toBe('Demo de ejemplo: todo es simulado, no se cobra nada.')
+    expect(mensajeDelAviso({ simulado: { menu: true } }, 'x', 'Y')).toBe('Demo de ejemplo: todo es simulado, no se cobra nada. Menú de ejemplo: platillos y precios ilustrativos.')
+    expect(mensajeDelAviso({ simulado: { menu: true, textos: true } }, 'x', 'Y')).toContain('Menú y textos de ejemplo.')
+    expect(mensajeDelAviso({ simulado: { textos: true } }, 'x', 'Y')).toContain('Algunos textos son de ejemplo.')
+    expect(mensajeDelAviso({ menuParcial: true }, 'x', 'Y')).toContain('Menú parcial.')
+    expect(mensajeDelAviso({ simulado: { menu: true } }, 'x', 'Y').length).toBeLessThan(120)
+    expect(mensajeDelAviso(null, 'Demo de ejemplo de Brasa Burger: todo es simulado.', 'Brasa Burger')).toBe('Demo de ejemplo de Brasa Burger: todo es simulado.')
+  })
+})
