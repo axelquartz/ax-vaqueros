@@ -6,6 +6,7 @@ import marcaJson from '@/data/brand.json'
 import business from '@/data/business.json'
 import type { Marca } from '@/lib/brand'
 import { useDemo } from '@/lib/demoCliente'
+import { logoDelPaquete } from '@/lib/demoPaquete'
 
 type LogoProps = {
   /** long: cuerno + "VAQUERO'S" · small: solo el cuerno */
@@ -28,7 +29,7 @@ export function Logo({ variant = 'long', className = '', demoClassName }: LogoPr
   // Sitio de demos con un demo abierto: el logo del prospecto (se sirve desde /api/demo/logo)
   if (demo) {
     // Vista previa sin publicar: el logo viaja dentro del paquete (data URL ya validada); un demo publicado lo pide al servidor.
-    const src = demo.previa ? (demo.estilo && demo.logoClaro ? demo.logoClaro : demo.logo) : '/api/demo/logo'
+    const src = demo.previa ? logoDelPaquete(demo) : '/api/demo/logo'
     return <img src={src} alt={demo.nombre} className={`w-auto select-none object-contain ${demoClassName ?? className}`} draggable={false} />
   }
   if (marca.logo) {

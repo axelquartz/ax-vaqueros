@@ -45,3 +45,13 @@ describe('combos', () => {
     expect(combos(menu([p('t1', 'tacos', 90), p('b1', 'bebidas', 30)]))).toEqual([])
   })
 })
+
+describe('destacados: la comida antes que las bebidas', () => {
+  it('sin marcados, elige primero de las categorías de comida aunque una bebida cueste más', () => {
+    const cats = [{ id: 'todos', label: 'Todos', emoji: '' }, { id: 'parrilla', label: 'Parrilla', emoji: '' }, { id: 'sopas', label: 'Sopas', emoji: '' }, { id: 'cocteles', label: 'Coctelería clásica', emoji: '' }]
+    const m = { categories: cats, variants: {}, products: [p('p1', 'parrilla', 250), p('p2', 'parrilla', 180), p('s1', 'sopas', 120), p('s2', 'sopas', 100), p('c1', 'cocteles', 300), p('c2', 'cocteles', 280)] } as MenuData
+    const ids = destacados(m).map(x => x.id)
+    expect(ids).toEqual(['p1', 's1', 'c1'])
+    expect(ids.indexOf('c1')).toBeGreaterThan(ids.indexOf('s1'))
+  })
+})

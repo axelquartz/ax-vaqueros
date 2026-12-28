@@ -5,7 +5,7 @@
  */
 import type { MenuData, Product } from '@/types/menu'
 
-const BEBIDA = /bebida|caf[eé]|agua|refresco|malteada|licuado|jugo|cerveza|t[eé]\b|limonada|smoothie|frapp/i
+const BEBIDA = /bebida|caf[eé]|agua|refresco|malteada|licuado|jugo|cerveza|t[eé]\b|limonada|smoothie|frapp|coctel|licor|destilad|vino|soju|michelada|whisk|tequila|mezcal/i
 const POSTRE = /postre|helado|pastel|dulce|paleta|galleta|\bpay\b|nieve|pan dulce|flan|brownie/i
 const APARTE = /extra|salsa|complemento|guarnici|todos/i
 
@@ -22,9 +22,15 @@ export function destacados(menu: MenuData, max = 4): Product[] {
   if (lista.length < 6) return []
   const marcados = lista.filter(p => p.featured).slice(0, max)
   if (marcados.length >= 2) return marcados
-  const porCategoria = new Map<string, Product>()
-  for (const p of lista.filter(x => x.image).sort((a, b) => b.price - a.price)) if (!porCategoria.has(p.categoryId)) porCategoria.set(p.categoryId, p)
-  const elegidos = [...porCategoria.values()].slice(0, max)
+  // Sin marcados: uno por categoría (el de mayor precio con foto), empezando por la comida; las bebidas y los postres solo completan si hacen falta.
+  const etiqueta = new Map(menu.categories.map(c => [c.id, tipoDe(c.label)]))
+  const porCategoria = (cuales: (t: string | undefined) => boolean) => {
+    const m = new Map<string, Product>()
+    for (const p of lista.filter(x => x.image && cuales(etiqueta.get(x.categoryId))).sort((a, b) => b.price - a.price)) if (!m.has(p.categoryId)) m.set(p.categoryId, p)
+    return [...m.values()]
+  }
+  const comida = porCategoria(t => t === 'principal')
+  const elegidos = [...comida, ...porCategoria(t => t !== 'principal' && t !== 'aparte')].slice(0, max)
   return elegidos.length >= 2 ? elegidos : []
 }
 

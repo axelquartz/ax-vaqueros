@@ -25,3 +25,13 @@ describe('vista previa sin publicar (hash)', () => {
     expect(await paqueteDeHash('#p=' + gzipSync(Buffer.alloc(7_000_000, 'a')).toString('base64url'))).toBeNull()
   })
 })
+
+describe('logo según el estilo', () => {
+  it('el logo para fondo claro solo en los estilos claros; en el oscuro va el original', async () => {
+    const { logoDelPaquete } = await import('@/lib/demoPaquete')
+    const p = { logo: 'ORIGINAL', logoClaro: 'OSCURA' }
+    for (const e of ['cremoso', 'cafe', 'mesa'] as const) expect(logoDelPaquete({ ...p, estilo: e })).toBe('OSCURA')
+    expect(logoDelPaquete({ ...p, estilo: 'oscuro' })).toBe('ORIGINAL')
+    expect(logoDelPaquete({ ...p })).toBe('ORIGINAL'); expect(logoDelPaquete({ logo: 'X', estilo: 'mesa' })).toBe('X')
+  })
+})

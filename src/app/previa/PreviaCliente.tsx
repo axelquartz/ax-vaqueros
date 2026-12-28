@@ -24,7 +24,7 @@ export function PreviaCliente() {
   const css = paquete.estilo ? cssDeEstilo(paquete.color, paquete.estilo) : (cssDeMarca({ color: paquete.color }) ?? '')
   return (
     <>
-      {css && <style dangerouslySetInnerHTML={{ __html: css + ':root{--alto-encabezado:4rem}@media (min-width:640px){:root{--alto-encabezado:5rem}}' }} />}
+      {css && <style dangerouslySetInnerHTML={{ __html: css + ':root{--alto-encabezado:4rem}@media (min-width:640px){:root{--alto-encabezado:5rem}}nav[aria-label="Giros del demo"]{display:none}' }} />}
       <div role="note" className="bg-warning/15 border-b border-warning/40 text-foreground text-xs px-4 py-2 text-center">
         <strong>Vista previa</strong> · {paquete.estilo ? `estilo ${paquete.estilo}` : 'sin estilo claro'} · No está publicada: solo la ves tú, en tu navegador.
       </div>

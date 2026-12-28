@@ -218,10 +218,13 @@ export async function registrarApertura(clave: string, veces: number, ahora: Dat
   } catch { /* no crítico */ }
 }
 
+/** El logo que le toca al estilo: la versión para fondo claro solo en los estilos claros (en el oscuro va el logo original, que suele ser claro). */
+export const logoDelPaquete = (p: Pick<PaqueteDemo, 'estilo' | 'logo' | 'logoClaro'>): string => (p.estilo && p.estilo !== 'oscuro' && p.logoClaro ? p.logoClaro : p.logo)
+
 /** Bytes de la imagen del logo de un paquete (para servirla como imagen normal). */
 export function logoComoImagen(paquete: PaqueteDemo): { tipo: string; bytes: Buffer } | null {
   // Con estilo claro se usa la versión del logo para fondo claro, si el negocio la tiene.
-  const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(paquete.estilo && paquete.logoClaro ? paquete.logoClaro : paquete.logo)
+  const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(logoDelPaquete(paquete))
   return m ? { tipo: m[1], bytes: Buffer.from(m[2], 'base64') } : null
 }
 
