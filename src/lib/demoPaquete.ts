@@ -29,6 +29,8 @@ export interface PaqueteDemo {
   fotos: { url: string; descripcion: string }[]
   /** Logo para fondos claros (data URL); se usa cuando hay estilo claro. */
   logoClaro?: string
+  /** Partes de ejemplo (simuladas) porque no se encontraron los datos reales del negocio: el demo lo dice abiertamente. */
+  simulado?: { menu?: true; textos?: true }
   /** Solo en la vista previa (nunca viene de la base): el logo va dentro del paquete y no se pide a /api/demo/logo. */
   previa?: boolean
   /** Estilo visual claro del demo; sin él, la paleta oscura de siempre. */
@@ -107,6 +109,12 @@ export function sanearMenu(raw: unknown): MenuData | null {
   return { categories: cats.slice(0, MAX_CATEGORIAS), variants, products }
 }
 
+/** Solo se aceptan los dos avisos conocidos, y solo si valen exactamente true. */
+function simuladoDe(v: unknown): { simulado?: { menu?: true; textos?: true } } {
+  const o = obj(v), menu = o.menu === true, textos = o.textos === true
+  return menu || textos ? { simulado: { ...(menu ? { menu: true as const } : {}), ...(textos ? { textos: true as const } : {}) } } : {}
+}
+
 /** Convierte lo que llegó de la base en un paquete seguro, o null si no sirve (formato, color o logo inválidos). */
 export function sanearPaquete(raw: unknown): PaqueteDemo | null {
   const r = obj(raw)
@@ -131,6 +139,7 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     historia: texto(r.historia, 700),
     ficha: { vende: texto(f.vende, 240), direccion: texto(f.direccion, 240), horario: texto(f.horario, 240) },
     fotos,
+    ...simuladoDe(r.simulado),
     ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),
     ...(estiloValido(r.estilo) ? { estilo: estiloValido(r.estilo)! } : {}),
     ...(menu ? { menu } : {}),

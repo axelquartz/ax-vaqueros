@@ -3,7 +3,7 @@
 import { withBase } from '@/lib/basePath'
 import { SampleTag } from '@/components/menu/SampleTag'
 import dynamic from 'next/dynamic'
-import { useNegocio } from '@/lib/demoCliente'
+import { useNegocio, useDemo } from '@/lib/demoCliente'
 import hoursData from '@/data/hours.json'
 import { ALWAYS_OPEN } from '@/lib/storeHours'
 import { SiteHeader } from '@/components/layout/SiteHeader'
@@ -47,6 +47,7 @@ function galleryPhotos(data: { name: string; gallery: string[]; galleryPhotos?: 
 
 export default function NosotrosPage() {
   const businessData = useNegocio()
+  const ejemplo = useDemo()?.simulado?.textos
   const { coords } = businessData
   const photos = galleryPhotos(businessData)
   const heroPhotos = photos.slice(0, 2)
@@ -99,6 +100,7 @@ export default function NosotrosPage() {
         <div className="space-y-3 px-1">
           <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>
           <p className="text-secondary text-sm sm:text-base leading-relaxed max-w-xl">{businessData.description}</p>
+          {ejemplo && <p role="note" className="max-w-xl rounded-[var(--radius-md)] border border-warning/50 bg-warning/10 px-3 py-2 text-xs text-foreground"><strong>Texto de ejemplo.</strong> Algunos textos de esta página (historia, qué vende u horario) son ilustrativos porque no se encontraron los reales.</p>}
           {businessData.founded && <p className="text-muted text-xs">Fundado en {businessData.founded}</p>}
         </div>
         )}

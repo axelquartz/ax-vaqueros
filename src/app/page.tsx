@@ -14,6 +14,7 @@ import type { Product } from '@/types/menu'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { PortadaDemo } from '@/components/menu/PortadaDemo'
 import { Destacados } from '@/components/menu/Destacados'
+import { AvisoDeEjemplo } from '@/components/menu/AvisoDeEjemplo'
 import { useDemo } from '@/lib/demoCliente'
 
 export default function MenuPage() {
@@ -54,6 +55,7 @@ export default function MenuPage() {
       <TopBanner />
       <AnnouncementBanner />
       <PortadaDemo />
+      <AvisoDeEjemplo />
 
       {/* Categorías */}
       <div className="sticky top-[var(--alto-encabezado,3.5rem)] z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">
