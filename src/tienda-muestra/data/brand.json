@@ -4,15 +4,15 @@
   "lema": "Joyería y accesorios artesanales",
   "descripcion": "Aretes, collares, pulseras y bolsas hechos a mano. Todo lo que ves aquí es de muestra.",
   "paleta": {
-    "fondo": "#FAF7F2",
-    "superficie": "#FFFFFF",
-    "tinta": "#2B2521",
-    "tintaSuave": "#5E544B",
-    "linea": "#E2D9CB",
-    "acento": "#8B5E3C"
+    "fondo": "#F5F1EA",
+    "superficie": "#FBF9F5",
+    "tinta": "#1F1B17",
+    "tintaSuave": "#5F564D",
+    "linea": "#DDD5C9",
+    "acento": "#1F1B17"
   },
   "tipografia": {
-    "titulos": "Fraunces",
+    "titulos": "Cormorant Garamond (ligera)",
     "texto": "Instrument Sans"
   },
   "logo": null,

@@ -5,7 +5,7 @@ import brand from '@/tienda-muestra/data/brand.json'
 
 /**
  * Toda imagen de la tienda de muestra lleva la etiqueta "Foto de muestra". Si el archivo todavía no existe (las fotos se generan aparte, ver prompts-fotos.md),
- * se muestra un recuadro neutro con la misma etiqueta: nunca una foto de otra cosa.
+ * se muestra un recuadro neutro con la misma etiqueta: nunca una foto de otra cosa. Dentro de un `group`, la foto se acerca muy despacio al pasar el cursor.
  */
 export function Foto({ src, alt, className = '', eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
   // Guarda de qué foto falló: al cambiar de foto se vuelve a intentar sola.
@@ -15,16 +15,16 @@ export function Foto({ src, alt, className = '', eager = false }: { src: string;
   const revisar = (el: HTMLImageElement | null) => { if (el && el.complete && el.naturalWidth === 0) queueMicrotask(() => setFalloDe(src)) }
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
   return (
-    <div className={`relative overflow-hidden bg-elevated ${className}`}>
+    <div className={`relative overflow-hidden bg-[linear-gradient(165deg,#EFE9DF,#E6DDCF)] ${className}`}>
       {fallo ? (
         <div role="img" aria-label={`${alt}. Aún no hay foto.`} className="absolute inset-0 flex items-center justify-center">
-          <span aria-hidden className="block h-10 w-10 rotate-45 rounded-sm border border-border-strong" />
+          <span aria-hidden className="block h-9 w-9 rotate-45 border border-border-strong transition-transform duration-[900ms] ease-out group-hover:rotate-[60deg]" />
         </div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img ref={revisar} src={`${base}${src}`} alt={`${alt} (${brand.etiquetaFoto.toLowerCase()})`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFalloDe(src)} className="absolute inset-0 h-full w-full object-cover" />
+        <img ref={revisar} src={`${base}${src}`} alt={`${alt} (${brand.etiquetaFoto.toLowerCase()})`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFalloDe(src)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]" />
       )}
-      <span className="pointer-events-none absolute bottom-1.5 left-1.5 rounded-full bg-background/85 px-2 py-0.5 text-[10px] font-medium leading-none text-secondary">{brand.etiquetaFoto}</span>
+      <span className="pointer-events-none absolute bottom-2.5 left-3 text-[9px] font-medium uppercase leading-none tracking-[0.18em] text-secondary">{brand.etiquetaFoto}</span>
     </div>
   )
 }

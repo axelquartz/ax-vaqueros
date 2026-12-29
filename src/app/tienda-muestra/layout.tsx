@@ -1,9 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Cormorant_Garamond } from 'next/font/google'
 import { IS_DEMO } from '@/lib/demo'
 import brand from '@/tienda-muestra/data/brand.json'
 import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
 import { BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
+
+/** Serif fina y de alto contraste para los títulos; solo se carga en esta ruta. */
+const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-cormorant' })
 
 export const metadata: Metadata = {
   title: `${brand.nombre} · tienda de muestra`,
@@ -14,13 +18,16 @@ export const metadata: Metadata = {
 const p = brand.paleta
 /** Tema claro propio de esta ruta: redefine los tokens solo dentro del contenedor, sin tocar el tema del restaurante. */
 const TEMA = {
-  '--bg-base': p.fondo, '--bg-surface': p.superficie, '--bg-elevated': '#F1EBE2', '--bg-overlay': '#E9E1D5',
-  '--border-subtle': '#EFE8DD', '--border': p.linea, '--border-strong': '#CDBFAC',
-  '--text': p.tinta, '--text-secondary': p.tintaSuave, '--text-muted': '#74695E', '--text-inverse': p.fondo,
-  '--brand': p.acento, '--brand-light': '#A47751', '--brand-muted': '#C9A98A', '--brand-ink': p.acento,
+  '--bg-base': p.fondo, '--bg-surface': p.superficie, '--bg-elevated': '#EDE7DC', '--bg-overlay': '#E4DCCE',
+  '--border-subtle': '#E9E2D7', '--border': p.linea, '--border-strong': '#BDB3A4',
+  '--text': p.tinta, '--text-secondary': p.tintaSuave, '--text-muted': '#6B6259', '--text-inverse': p.fondo,
+  '--brand': p.acento, '--brand-light': '#3A332C', '--brand-muted': '#8A7F72', '--brand-ink': p.acento,
   '--success': '#3F7D58', '--error': '#B4442F', '--warning': '#8E6410',
-  '--f-display': 'var(--font-fraunces)', '--f-sans': 'var(--font-instrument-sans)',
+  '--f-display': 'var(--font-cormorant)', '--f-sans': 'var(--font-instrument-sans)',
 } as React.CSSProperties
+
+/** Entrada suave (subir 10 px y aparecer) y nada de movimiento si la persona pidió reducirlo. */
+const CSS = '@keyframes axj-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.axj-rise{animation:axj-rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes axj-fade{from{opacity:0}to{opacity:1}}.axj-fade{animation:axj-fade .8s ease both}@media (prefers-reduced-motion:reduce){.axj-rise,.axj-fade{animation:none}}'
 
 /** Solo existe en el sitio de demos: en la tienda real responde 404, como /previa. */
 export default function TiendaMuestraLayout({ children }: { children: React.ReactNode }) {
@@ -28,12 +35,12 @@ export default function TiendaMuestraLayout({ children }: { children: React.Reac
   return (
     <>
       {/* Aquí no aplica la cinta de recorridos del demo de restaurante, y el fondo de la página es el de la tienda. */}
-      <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${p.fondo}}` }} />
-      <div style={TEMA} className="min-h-screen bg-background font-sans text-foreground">
+      <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${p.fondo}}${CSS}` }} />
+      <div style={TEMA} className={`${serif.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <CarritoProvider>
           <BarraMuestra />
           <Encabezado />
-          <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+          <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">{children}</main>
           <Pie />
           <CarritoFlotante />
         </CarritoProvider>

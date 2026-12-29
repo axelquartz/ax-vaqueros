@@ -6,6 +6,7 @@ import { Foto } from '@/tienda-muestra/components/Foto'
 import { useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
 import { VISTAS, catalogo, leyendaExistencias, mx, rutaFoto } from '@/tienda-muestra/lib/catalogo'
 import { MAX_POR_LINEA } from '@/tienda-muestra/lib/carrito'
+import { BTN_PRIMARIO, ENLACE, ETIQUETA, TITULO } from '@/tienda-muestra/estilos'
 import type { Pieza, VistaFoto } from '@/tienda-muestra/tipos'
 
 const ETIQUETA_VISTA: Record<VistaFoto, string> = { sola: 'La pieza', puesta: 'Puesta', empaque: 'En su empaque' }
@@ -27,62 +28,62 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
   const añadir = () => { if (disponibles < 1) return; agregar(pieza.id, v.id, Math.min(cantidad, disponibles)); setAgregada(true); setCantidad(1) }
 
   return (
-    <article className="pb-28">
-      <nav aria-label="Ruta" className="text-sm text-secondary"><Link href="/tienda-muestra" className="underline underline-offset-2">Inicio</Link> / <Link href={`/tienda-muestra/coleccion/${coleccion.id}`} className="underline underline-offset-2">{coleccion.nombre}</Link></nav>
-      <div className="mt-3 grid gap-6 md:grid-cols-2">
-        <div>
-          <Foto src={rutaFoto(pieza, vista)} alt={pieza.fotos[vista]} eager className="aspect-square rounded-2xl" />
-          <div role="group" aria-label="Fotos de la pieza" className="mt-2 grid grid-cols-3 gap-2">
+    <article className="pb-32">
+      <nav aria-label="Ruta" className={ETIQUETA}><Link href="/tienda-muestra" className={ENLACE}>Inicio</Link> / <Link href={`/tienda-muestra/coleccion/${coleccion.id}`} className={ENLACE}>{coleccion.nombre}</Link></nav>
+      <div className="mt-8 grid gap-12 md:grid-cols-[1.15fr_1fr] md:gap-20">
+        <div className="axj-rise">
+          <Foto key={vista} src={rutaFoto(pieza, vista)} alt={pieza.fotos[vista]} eager className="axj-fade aspect-[4/5]" />
+          <div role="group" aria-label="Fotos de la pieza" className="mt-3 flex gap-3">
             {VISTAS.map(x => (
-              <button key={x} type="button" onClick={() => setVista(x)} aria-pressed={vista === x} aria-label={ETIQUETA_VISTA[x]} className={`rounded-xl border-2 p-0.5 ${vista === x ? 'border-brand' : 'border-transparent'}`}>
-                <Foto src={rutaFoto(pieza, x)} alt={pieza.fotos[x]} className="aspect-square rounded-lg" />
+              <button key={x} type="button" onClick={() => setVista(x)} aria-pressed={vista === x} aria-label={ETIQUETA_VISTA[x]} className={`w-16 border-b-2 pb-1 transition-opacity duration-500 ${vista === x ? 'border-foreground' : 'border-transparent opacity-60 hover:opacity-100'}`}>
+                <Foto src={rutaFoto(pieza, x)} alt={pieza.fotos[x]} className="aspect-square" />
               </button>
             ))}
           </div>
         </div>
-        <div className="space-y-5">
+        <div className="axj-rise space-y-9 md:pt-10" style={{ animationDelay: '120ms' }}>
           <div>
-            <h1 className="font-display text-3xl font-semibold leading-tight text-foreground">{pieza.nombre}</h1>
-            <p className="mt-1 text-2xl font-medium text-foreground">{mx(v.precio)}</p>
-            <p className="text-xs text-muted">Precio con todo incluido (IVA incluido). El envío se calcula en tu carrito.</p>
+            <h1 className={`${TITULO} text-5xl`}>{pieza.nombre}</h1>
+            <p className="mt-4 text-xl text-foreground">{mx(v.precio)}</p>
+            <p className="mt-1 text-[11px] text-muted">Precio con todo incluido (IVA incluido). El envío se calcula en tu carrito.</p>
           </div>
           <fieldset>
-            <legend className="text-sm font-medium text-foreground">{TITULO_VARIANTE[pieza.tipoVariante]}: <span className="font-normal text-secondary">{v.etiqueta}</span></legend>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <legend className={ETIQUETA}>{TITULO_VARIANTE[pieza.tipoVariante]} · <span className="text-foreground">{v.etiqueta}</span></legend>
+            <div className="mt-3 flex flex-wrap gap-2">
               {pieza.variantes.map(x => {
                 const sin = x.existencias <= 0, sel = x.id === v.id, ley = leyendaExistencias(x.existencias)
                 return (
                   <button key={x.id} type="button" disabled={sin} aria-pressed={sel} onClick={() => elegir(x.id)}
-                    className={`rounded-xl border px-3 py-2 text-left text-sm ${sel ? 'border-brand bg-surface ring-2 ring-brand/30' : 'border-border-strong bg-surface'} ${sin ? 'cursor-not-allowed text-muted line-through opacity-60' : 'text-foreground'}`}>
-                    <span className="block font-medium">{x.etiqueta}</span>
+                    className={`border px-4 py-2.5 text-left text-sm transition-colors duration-500 ${sel ? 'border-foreground' : 'border-border-strong hover:border-foreground'} ${sin ? 'cursor-not-allowed text-muted line-through opacity-50' : 'text-foreground'}`}>
+                    <span className="block">{x.etiqueta}</span>
                     <span className="block text-xs text-secondary">{mx(x.precio)}{ley ? ` · ${ley}` : ''}</span>
                   </button>
                 )
               })}
             </div>
-            <p role="status" className="mt-2 text-sm text-secondary">{leyendaExistencias(v.existencias) === null ? 'Hay existencias de ejemplo.' : `${leyendaExistencias(v.existencias)} (existencias de ejemplo).`}</p>
+            <p role="status" className="mt-3 text-xs text-secondary">{leyendaExistencias(v.existencias) === null ? 'Hay existencias de ejemplo.' : `${leyendaExistencias(v.existencias)} (existencias de ejemplo).`}</p>
           </fieldset>
-          <p className="text-secondary">{pieza.descripcion}</p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-2xl border border-border bg-surface p-4 text-sm">
-            <dt className="text-muted">Materiales</dt><dd className="text-foreground">{pieza.materiales.join(', ')}</dd>
-            <dt className="text-muted">Medidas</dt><dd className="text-foreground">{pieza.medidas}</dd>
-            <dt className="text-muted">Peso</dt><dd className="text-foreground">{pieza.pesoG} g</dd>
+          <p className="max-w-md leading-relaxed text-secondary">{pieza.descripcion}</p>
+          <dl className="grid grid-cols-[7.5rem_1fr] gap-y-3 border-t border-border pt-6 text-sm">
+            <dt className={ETIQUETA}>Materiales</dt><dd className="text-foreground">{pieza.materiales.join(', ')}</dd>
+            <dt className={ETIQUETA}>Medidas</dt><dd className="text-foreground">{pieza.medidas}</dd>
+            <dt className={ETIQUETA}>Peso</dt><dd className="text-foreground">{pieza.pesoG} g</dd>
           </dl>
         </div>
       </div>
-      {/* Barra de compra pegada abajo en celular */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center gap-3">
-          <div className="flex items-center rounded-full border border-border-strong bg-surface" role="group" aria-label="Cantidad">
-            <button type="button" aria-label="Menos" onClick={() => setCantidad(c => Math.max(1, c - 1))} disabled={cantidad <= 1} className="h-10 w-10 text-lg disabled:opacity-40">−</button>
-            <span className="w-6 text-center text-sm font-medium" aria-live="polite">{cantidad}</span>
-            <button type="button" aria-label="Más" onClick={() => setCantidad(c => Math.min(disponibles, c + 1))} disabled={cantidad >= disponibles} className="h-10 w-10 text-lg disabled:opacity-40">+</button>
+      {/* Barra de compra pegada abajo */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-5 py-3 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center gap-4">
+          <div className="flex items-center border border-border-strong" role="group" aria-label="Cantidad">
+            <button type="button" aria-label="Menos" onClick={() => setCantidad(c => Math.max(1, c - 1))} disabled={cantidad <= 1} className="h-12 w-10 text-lg disabled:opacity-30">−</button>
+            <span className="w-6 text-center text-sm" aria-live="polite">{cantidad}</span>
+            <button type="button" aria-label="Más" onClick={() => setCantidad(c => Math.min(disponibles, c + 1))} disabled={cantidad >= disponibles} className="h-12 w-10 text-lg disabled:opacity-30">+</button>
           </div>
-          <button type="button" onClick={añadir} disabled={disponibles < 1} className="h-11 flex-1 rounded-full bg-brand text-sm font-semibold text-inverse disabled:opacity-50">
+          <button type="button" onClick={añadir} disabled={disponibles < 1} className={`${BTN_PRIMARIO} flex-1`}>
             {v.existencias <= 0 ? 'Agotada' : disponibles < 1 ? 'Ya tienes todas las existencias' : `Agregar al carrito · ${mx(v.precio * cantidad)}`}
           </button>
         </div>
-        {agregada && <p role="status" className="mx-auto mt-2 max-w-5xl text-center text-sm text-secondary">Agregada. <Link href="/tienda-muestra/carrito" className="font-medium text-brand-ink underline underline-offset-2">Ver tu carrito</Link></p>}
+        {agregada && <p role="status" className="mx-auto mt-2 max-w-6xl text-center text-xs text-secondary">Agregada. <Link href="/tienda-muestra/carrito" className={`text-foreground ${ENLACE}`}>Ver tu carrito</Link></p>}
       </div>
     </article>
   )
