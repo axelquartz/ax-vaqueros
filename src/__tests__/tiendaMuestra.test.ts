@@ -141,10 +141,10 @@ describe('número de pedido de ejemplo', () => {
 })
 
 describe('fotos de la tienda de muestra', () => {
-  it('cada foto de las 9 piezas con fotos existe en public y la portada también', async () => {
+  it('cada foto de las 12 piezas existe en public y la portada también', async () => {
     const fs = await import('node:fs'), path = await import('node:path')
-    const conFotos = catalogo.piezas.filter(p => p.coleccion !== 'bolsas')
-    expect(conFotos).toHaveLength(9)
+    const conFotos = catalogo.piezas
+    expect(conFotos).toHaveLength(12)
     for (const p of conFotos) for (const v of ['producto', 'detalle', 'puesta'] as const) expect(fs.existsSync(path.join(process.cwd(), 'public', rutaFoto(p, v))), `${p.id}-${v}`).toBe(true)
     expect(fs.existsSync(path.join(process.cwd(), 'public/images/tienda-muestra/portada.webp'))).toBe(true)
   })
