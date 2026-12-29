@@ -15,6 +15,9 @@ import type { MenuData } from '@/types/menu'
 
 export type GiroDemo = (typeof GIROS)[number]['id']
 
+export const CANALES_HOY = ['apps', 'whatsapp', 'ninguno'] as const
+export type CanalHoy = (typeof CANALES_HOY)[number]
+
 export interface PaqueteDemo {
   /** 1 = menú de muestra del giro (piel compilada); 2 = menú propio del negocio dentro del paquete */
   v: 1 | 2
@@ -32,6 +35,10 @@ export interface PaqueteDemo {
   logoClaro?: string
   /** Demo nuevo con el recorrido guiado: al terminar el pedido de prueba, un botón lleva al Panel con ese pedido y de ahí al Repartidor. Los demos anteriores no lo traen. */
   guiaPanel?: true
+  /** Cómo pide hoy el negocio (lo marca quien arma el demo). Sin dato no hay recuadro de valor. */
+  canal?: CanalHoy
+  /** Hasta cuándo está disponible la muestra (fecha ISO). Solo en demos publicados: la vista previa no la trae. */
+  vence?: string
   /** Partes de ejemplo (simuladas) porque no se encontraron los datos reales del negocio: el demo lo dice abiertamente. */
   simulado?: { menu?: true; textos?: true }
   /** Marca leída del negocio (colores, fondo, carácter de su letra y formas) para un estilo a su medida; sin ella, el estilo sale del giro. */
@@ -158,6 +165,8 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
     ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     fotos,
     ...(r.guiaPanel === true ? { guiaPanel: true as const } : {}),
+    ...((CANALES_HOY as readonly string[]).includes(r.canal as string) ? { canal: r.canal as CanalHoy } : {}),
+    ...(typeof r.vence === 'string' && r.vence.length <= 40 && !Number.isNaN(Date.parse(r.vence)) ? { vence: r.vence } : {}),
     ...simuladoDe(r.simulado),
     ...perfilDe(r.perfil),
     ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),

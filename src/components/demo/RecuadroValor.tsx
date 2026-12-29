@@ -1,0 +1,63 @@
+'use client'
+
+import { useDemo } from '@/lib/demoCliente'
+import { urlEmpezar } from '@/lib/empezar'
+import { textoVencimiento, valorDelDemo } from '@/lib/valorDemo'
+
+/** Botón de paso siguiente de los demos nuevos: lleva a axrobles.com/empezar con el nombre del negocio. */
+export function BotonEstaTienda({ className = '' }: { className?: string }) {
+  const demo = useDemo()
+  return (
+    <a href={urlEmpezar(demo?.nombre)} target="_blank" rel="noopener" className={`inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-inverse hover:opacity-90 ${className}`}>
+      Quiero esta tienda con mi menú
+    </a>
+  )
+}
+
+/** Fecha hasta la que está disponible la muestra (solo demos publicados). */
+export function VenceMuestra({ className = '' }: { className?: string }) {
+  const demo = useDemo()
+  const t = textoVencimiento(demo?.vence)
+  return t ? <p className={`text-xs text-muted ${className}`}>{t}.</p> : null
+}
+
+/**
+ * Recuadro de la portada de los demos NUEVOS (con canal y/o fecha de vencimiento en su paquete): qué gana el dueño según cómo pide hoy, el botón para pedir su tienda
+ * y hasta cuándo está la muestra. Sin dato del canal no hay recuadro de valor. Los demos anteriores no traen nada de esto y no cambian.
+ */
+export function RecuadroValor() {
+  const demo = useDemo()
+  if (!demo) return null
+  const valor = valorDelDemo(demo.canal, demo.menu, demo.simulado?.menu === true)
+  const vence = textoVencimiento(demo.vence)
+  if (!valor && !vence) return null
+  return (
+    <section aria-label="Lo que ganas con tu tienda" className="max-w-[90vw] mx-auto w-full px-3 pt-3">
+      <div className="rounded-2xl border border-border bg-surface p-4 space-y-2">
+        {valor && (<>
+          <h2 className="font-display text-xl font-bold leading-tight text-foreground">{valor.titulo}</h2>
+          <p className="text-sm text-secondary">{valor.texto}</p>
+          {valor.nota && <p className="text-xs text-muted">{valor.nota}</p>}
+        </>)}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+          <BotonEstaTienda />
+          <VenceMuestra />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Al terminar el pedido de prueba de un demo publicado: el paso siguiente justo cuando el dueño acaba de ver cómo se pide. */
+export function PasoSiguienteDemo() {
+  const demo = useDemo()
+  if (!demo?.vence || demo.previa) return null
+  return (
+    <div className="rounded-xl border border-brand/50 bg-brand/10 p-4 text-center space-y-2">
+      <p className="text-foreground text-sm font-semibold">¿Te gustó cómo se pide?</p>
+      <p className="text-secondary text-xs leading-snug">Así quedaría tu tienda con tu menú.</p>
+      <BotonEstaTienda />
+      <VenceMuestra />
+    </div>
+  )
+}
