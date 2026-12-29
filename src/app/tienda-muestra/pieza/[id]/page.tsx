@@ -1,3 +1,4 @@
+import { CONTENEDOR } from '@/tienda-muestra/estilos'
 import { notFound } from 'next/navigation'
 import { catalogo, piezaPorId } from '@/tienda-muestra/lib/catalogo'
 import { FichaPieza } from '@/tienda-muestra/components/FichaPieza'
@@ -8,5 +9,5 @@ export default async function PiezaMuestra({ params }: { params: Promise<{ id: s
   const { id } = await params
   const pieza = piezaPorId(id)
   if (!pieza) notFound()
-  return <FichaPieza pieza={pieza} />
+  return <div className={CONTENEDOR}><FichaPieza pieza={pieza} /></div>
 }

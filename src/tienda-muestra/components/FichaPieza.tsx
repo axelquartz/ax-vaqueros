@@ -30,7 +30,7 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
   return (
     <article className="pb-32">
       <nav aria-label="Ruta" className={ETIQUETA}><Link href="/tienda-muestra" className={ENLACE}>Inicio</Link> / <Link href={`/tienda-muestra/coleccion/${coleccion.id}`} className={ENLACE}>{coleccion.nombre}</Link></nav>
-      <div className="mt-8 grid gap-12 md:grid-cols-[1.15fr_1fr] md:gap-20">
+      <div className="mt-8 grid gap-12 md:grid-cols-[1.2fr_1fr] md:gap-24">
         <div className="axj-rise">
           <Foto key={vista} src={rutaFoto(pieza, vista)} alt={pieza.fotos[vista]} eager className="axj-fade aspect-[3/4]" />
           <div role="group" aria-label="Fotos de la pieza" className="mt-3 flex gap-3">
@@ -43,8 +43,8 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
         </div>
         <div className="axj-rise space-y-9 md:pt-10" style={{ animationDelay: '120ms' }}>
           <div>
-            <h1 className={`${TITULO} text-5xl`}>{pieza.nombre}</h1>
-            <p className="mt-4 text-xl text-foreground">{mx(v.precio)}</p>
+            <h1 className={`${TITULO} text-5xl xl:text-7xl`}>{pieza.nombre}</h1>
+            <p className="mt-4 text-3xl font-bold text-foreground">{mx(v.precio)}</p>
             <p className="mt-1 text-[11px] text-muted">Precio con todo incluido (IVA incluido). El envío se calcula en tu carrito.</p>
           </div>
           <fieldset>
@@ -73,7 +73,7 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
       </div>
       {/* Barra de compra pegada abajo */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-5 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-4">
+        <div className="mx-auto flex max-w-[1680px] items-center gap-4 sm:px-5 lg:px-9">
           <div className="flex items-center border border-border-strong" role="group" aria-label="Cantidad">
             <button type="button" aria-label="Menos" onClick={() => setCantidad(c => Math.max(1, c - 1))} disabled={cantidad <= 1} className="h-12 w-10 text-lg disabled:opacity-30">−</button>
             <span className="w-6 text-center text-sm" aria-live="polite">{cantidad}</span>
@@ -83,7 +83,7 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
             {v.existencias <= 0 ? 'Agotada' : disponibles < 1 ? 'Ya tienes todas las existencias' : `Agregar al carrito · ${mx(v.precio * cantidad)}`}
           </button>
         </div>
-        {agregada && <p role="status" className="mx-auto mt-2 max-w-6xl text-center text-xs text-secondary">Agregada. <Link href="/tienda-muestra/carrito" className={`text-foreground ${ENLACE}`}>Ver tu carrito</Link></p>}
+        {agregada && <p role="status" className="mx-auto mt-2 max-w-[1680px] text-center text-xs text-secondary">Agregada. <Link href="/tienda-muestra/carrito" className={`text-foreground ${ENLACE}`}>Ver tu carrito</Link></p>}
       </div>
     </article>
   )

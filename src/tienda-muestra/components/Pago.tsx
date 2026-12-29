@@ -89,7 +89,7 @@ function Confirmacion({ numero, resumen }: { numero: string; resumen: ResumenCar
     <div className="axj-rise mx-auto max-w-xl space-y-7 py-4 text-center">
       <p className={ETIQUETA}>Pedido de ejemplo</p>
       <h1 className={`${TITULO} text-5xl`}>Así se vería tu confirmación</h1>
-      <p className="font-display text-3xl font-light tracking-[0.12em] text-foreground" aria-label={`Número de pedido ${numero}`}>{numero}</p>
+      <p className="font-display text-4xl font-bold tracking-[0.1em] text-foreground" aria-label={`Número de pedido ${numero}`}>{numero}</p>
       <p role="note" className="border-l border-foreground pl-4 text-left text-sm leading-relaxed text-secondary">Fue una simulación: no se cobró nada, no se creó ningún pedido real y no se guardó ningún dato.</p>
       <div className="border-t border-border pt-5 text-left">
         <ul className="mb-3 space-y-1 text-sm">{resumen.lineas.map(l => <li key={`${l.linea.piezaId}:${l.linea.varianteId}`} className="flex justify-between"><span>{l.linea.cantidad} × {l.nombre} · {l.variante}{l.linea.regalo ? ' · regalo' : ''}</span></li>)}</ul>

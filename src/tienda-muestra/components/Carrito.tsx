@@ -38,7 +38,7 @@ export function CarritoVista() {
   }
   const cpMal = c.cp.trim() !== '' && !cpValido(c.cp.trim())
   return (
-    <div className="axj-rise grid gap-14 md:grid-cols-[1fr_21rem] md:gap-20">
+    <div className="axj-rise grid gap-14 md:grid-cols-[1fr_24rem] md:gap-24">
       <section aria-labelledby="t-carrito">
         <h1 id="t-carrito" className={`${TITULO} text-5xl`}>Tu carrito</h1>
         <ul className="mt-8 divide-y divide-border border-t border-border">
@@ -49,7 +49,7 @@ export function CarritoVista() {
                 <Foto src={rutaFoto(p, 'producto')} alt={p.fotos.producto} className="h-32 w-24 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="flex justify-between gap-2">
-                    <div><p className="text-[13px] font-medium uppercase tracking-[0.14em] text-foreground">{l.nombre}</p><p className="text-sm text-secondary">{l.variante} · {mx(l.precioUnitario)} c/u</p></div>
+                    <div><p className="text-[13px] font-bold uppercase tracking-[0.12em] text-foreground">{l.nombre}</p><p className="text-sm text-secondary">{l.variante} · {mx(l.precioUnitario)} c/u</p></div>
                     <p className="font-medium text-foreground">{mx(l.subtotal)}</p>
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
