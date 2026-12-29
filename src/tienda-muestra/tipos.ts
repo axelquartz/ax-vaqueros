@@ -1,6 +1,6 @@
 export type ColeccionId = 'aretes' | 'collares' | 'pulseras' | 'bolsas'
 export type TipoVariante = 'color' | 'material' | 'largo'
-export type VistaFoto = 'sola' | 'puesta' | 'empaque'
+export type VistaFoto = 'producto' | 'detalle' | 'puesta'
 
 /** Precio con todo incluido (IVA incluido), propio de cada variante. */
 export interface Variante { id: string; etiqueta: string; precio: number; existencias: number }

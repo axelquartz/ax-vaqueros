@@ -7,7 +7,7 @@ import brand from '@/tienda-muestra/data/brand.json'
  * Toda imagen de la tienda de muestra lleva la etiqueta "Foto de muestra". Si el archivo todavía no existe (las fotos se generan aparte, ver prompts-fotos.md),
  * se muestra un recuadro neutro con la misma etiqueta: nunca una foto de otra cosa. Dentro de un `group`, la foto se acerca muy despacio al pasar el cursor.
  */
-export function Foto({ src, alt, className = '', eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
+export function Foto({ src, alt, className = '', eager = false, chica = false }: { src: string; alt: string; className?: string; eager?: boolean; chica?: boolean }) {
   // Guarda de qué foto falló: al cambiar de foto se vuelve a intentar sola.
   const [falloDe, setFalloDe] = useState<string | null>(null)
   const fallo = falloDe === src
@@ -24,7 +24,7 @@ export function Foto({ src, alt, className = '', eager = false }: { src: string;
         // eslint-disable-next-line @next/next/no-img-element
         <img ref={revisar} src={`${base}${src}`} alt={`${alt} (${brand.etiquetaFoto.toLowerCase()})`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFalloDe(src)} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]" />
       )}
-      <span className="pointer-events-none absolute bottom-2.5 left-3 text-[9px] font-medium uppercase leading-none tracking-[0.18em] text-secondary">{brand.etiquetaFoto}</span>
+      <span className={`pointer-events-none absolute bg-background/80 font-medium uppercase leading-none text-secondary ${chica ? 'bottom-1 left-1 px-1 py-0.5 text-[6px] tracking-[0.08em]' : 'bottom-2.5 left-3 px-2 py-1 text-[9px] tracking-[0.18em]'}`}>{brand.etiquetaFoto}</span>
     </div>
   )
 }

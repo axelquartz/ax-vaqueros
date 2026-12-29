@@ -12,7 +12,7 @@ describe('catálogo de muestra', () => {
     expect(catalogo.colecciones.map(c => c.id)).toEqual(['aretes', 'collares', 'pulseras', 'bolsas'])
     for (const c of catalogo.colecciones) expect(piezasDe(c.id)).toHaveLength(3)
     for (const p of catalogo.piezas) {
-      expect(Object.keys(p.fotos)).toEqual(['sola', 'puesta', 'empaque'])
+      expect(Object.keys(p.fotos)).toEqual(['producto', 'detalle', 'puesta'])
       expect(p.materiales.length).toBeGreaterThan(0); expect(p.medidas).toBeTruthy(); expect(p.pesoG).toBeGreaterThan(0)
     }
   })
@@ -81,10 +81,10 @@ describe('existencias en el carrito', () => {
 
 describe('empaque de regalo', () => {
   it('cuesta por pieza y solo en las líneas que lo piden', () => {
-    let l = agregar([], 'pulsera-cuerda', 'negro', 2); l = agregar(l, 'collar-luna', '40')
-    l = alternarRegalo(l, 'pulsera-cuerda', 'negro')
+    let l = agregar([], 'pulsera-cuerda', '16', 2); l = agregar(l, 'collar-luna', '40')
+    l = alternarRegalo(l, 'pulsera-cuerda', '16')
     const r = resumir(l)
-    expect(r.empaque).toBe(EMPAQUE_REGALO * 2); expect(r.total).toBe(240 * 2 + 520 + EMPAQUE_REGALO * 2)
+    expect(r.empaque).toBe(EMPAQUE_REGALO * 2); expect(r.total).toBe(360 * 2 + 520 + EMPAQUE_REGALO * 2)
   })
   it('se puede quitar y no cambia el subtotal de piezas', () => {
     let l = alternarRegalo(agregar([], 'collar-luna', '40'), 'collar-luna', '40'); l = alternarRegalo(l, 'collar-luna', '40')
@@ -137,5 +137,15 @@ describe('número de pedido de ejemplo', () => {
     expect(numeroDePedido(l)).toBe(numeroDePedido(agregar([], 'collar-luna', '40')))
     expect(numeroDePedido(l)).not.toBe(numeroDePedido(agregar([], 'collar-luna', '45')))
     expect(numeroDePedido(l)).toMatch(/^AXJ-MUESTRA-\d{5}$/)
+  })
+})
+
+describe('fotos de la tienda de muestra', () => {
+  it('cada foto de las 9 piezas con fotos existe en public y la portada también', async () => {
+    const fs = await import('node:fs'), path = await import('node:path')
+    const conFotos = catalogo.piezas.filter(p => p.coleccion !== 'bolsas')
+    expect(conFotos).toHaveLength(9)
+    for (const p of conFotos) for (const v of ['producto', 'detalle', 'puesta'] as const) expect(fs.existsSync(path.join(process.cwd(), 'public', rutaFoto(p, v))), `${p.id}-${v}`).toBe(true)
+    expect(fs.existsSync(path.join(process.cwd(), 'public/images/tienda-muestra/portada.webp'))).toBe(true)
   })
 })

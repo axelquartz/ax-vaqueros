@@ -9,13 +9,13 @@ import { MAX_POR_LINEA } from '@/tienda-muestra/lib/carrito'
 import { BTN_PRIMARIO, ENLACE, ETIQUETA, TITULO } from '@/tienda-muestra/estilos'
 import type { Pieza, VistaFoto } from '@/tienda-muestra/tipos'
 
-const ETIQUETA_VISTA: Record<VistaFoto, string> = { sola: 'La pieza', puesta: 'Puesta', empaque: 'En su empaque' }
+const ETIQUETA_VISTA: Record<VistaFoto, string> = { producto: 'La pieza', detalle: 'Detalle', puesta: 'Puesta' }
 const TITULO_VARIANTE = { color: 'Color', material: 'Material', largo: 'Largo' } as const
 
 export function FichaPieza({ pieza }: { pieza: Pieza }) {
   const { agregar, lineas } = useCarritoMuestra()
   const primera = pieza.variantes.find(v => v.existencias > 0) ?? pieza.variantes[0]
-  const [vista, setVista] = useState<VistaFoto>('sola')
+  const [vista, setVista] = useState<VistaFoto>('producto')
   const [varId, setVarId] = useState(primera.id)
   const [cantidad, setCantidad] = useState(1)
   const [agregada, setAgregada] = useState(false)
@@ -32,11 +32,11 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
       <nav aria-label="Ruta" className={ETIQUETA}><Link href="/tienda-muestra" className={ENLACE}>Inicio</Link> / <Link href={`/tienda-muestra/coleccion/${coleccion.id}`} className={ENLACE}>{coleccion.nombre}</Link></nav>
       <div className="mt-8 grid gap-12 md:grid-cols-[1.15fr_1fr] md:gap-20">
         <div className="axj-rise">
-          <Foto key={vista} src={rutaFoto(pieza, vista)} alt={pieza.fotos[vista]} eager className="axj-fade aspect-[4/5]" />
+          <Foto key={vista} src={rutaFoto(pieza, vista)} alt={pieza.fotos[vista]} eager className="axj-fade aspect-[3/4]" />
           <div role="group" aria-label="Fotos de la pieza" className="mt-3 flex gap-3">
             {VISTAS.map(x => (
               <button key={x} type="button" onClick={() => setVista(x)} aria-pressed={vista === x} aria-label={ETIQUETA_VISTA[x]} className={`w-16 border-b-2 pb-1 transition-opacity duration-500 ${vista === x ? 'border-foreground' : 'border-transparent opacity-60 hover:opacity-100'}`}>
-                <Foto src={rutaFoto(pieza, x)} alt={pieza.fotos[x]} className="aspect-square" />
+                <Foto src={rutaFoto(pieza, x)} alt={pieza.fotos[x]} chica className="aspect-[3/4]" />
               </button>
             ))}
           </div>

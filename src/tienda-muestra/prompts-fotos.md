@@ -1,182 +1,111 @@
-# Prompts de fotos · Ax Joyas (tienda de muestra)
+# Ax Joyas — prompts de fotos para Nano Banana (lujo silencioso)
 
-Marca inventada y provisional. Estas imágenes son **de muestra** y la tienda las marca siempre como "Foto de muestra". Genera cada una con tu herramienta de imágenes y guárdala en `public/images/tienda-muestra/` con el nombre indicado, en WebP.
+Para la tienda de muestra Ax Joyas (marca inventada, todas las fotos llevan la etiqueta "Foto de muestra"). Los prompts van en inglés porque Nano Banana responde mejor así. Cada pieza trae 3 tomas: **producto** (portada de la ficha), **detalle** y **puesta** (en persona).
 
-## Reglas para las 36 imágenes
+Nota: el catálogo de tu Mac tenía piezas con cuentas de madera y cuerda trenzada, que se ven más boho que lujo. Aquí las reinterpreté en materiales de lujo silencioso con los mismos ids, para que las puedas mapear. Las 3 piezas que no tengo identificadas van al final como plantilla.
 
-- Estilo común de las 36 fotos: luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes.
-- Evita siempre: cadenas finas, eslabones pequeños, broches o cierres en primer plano, acercamientos extremos (macro), reflejos duros, fondos con mucho detalle, props que distraigan.
-- Misma luz, misma paleta y mismo encuadre cuadrado en todas, para que la tienda se vea como un solo set.
-- Cada pieza tiene 3 fotos: **sola** (fondo liso), **puesta** (oreja, cuello, muñeca o brazo, sin cara) y **empaque** (en su caja de regalo).
-- Si una foto sale con cadenas finas, broches enormes o una cara, repítela: la tienda no inventa detalles que la pieza no tiene.
+---
 
-## Empaque de regalo (igual en todas)
+## 1. Bloque de estilo (pégalo al inicio de cada prompt)
 
-Caja de cartón kraft claro, abierta, con papel de seda color crema, un listón sencillo de algodón arena y una tarjeta en blanco (sin texto). La pieza descansa sobre el papel de seda, vista desde arriba.
+```
+Editorial quiet-luxury jewelry photography for a heritage maison. Shot on medium format, 100mm macro lens, f/8, natural soft daylight from a large north-facing window, gentle falloff, true-to-life color. Muted, warm neutral palette: bone, oat, stone, warm grey, deep espresso. Matte surfaces, real material textures, subtle natural shadows. Generous negative space, the piece occupies about 30% of the frame, off-center composition. Restrained, calm, timeless. No logos, no text, no watermarks.
+```
 
-## Aretes
+## 2. Bloque negativo (pégalo al final de cada prompt)
 
-### Aretes Gota (`aretes-gota`)
+```
+Avoid: glossy CGI look, plastic sheen, over-sharpened edges, oversaturated colors, neon or teal-orange grading, lens flares, sparkles or bokeh balls, floating objects, mirror-perfect symmetry, extra or melted prongs, warped chains, extra fingers, waxy skin, heavy makeup, busy props, flowers, petals, gift boxes, marble cliché, gradient studio backgrounds, text or logos.
+```
 
-Pieza: par de aretes de gota alargada, lisos y pulidos, color dorado cálido, con gancho sencillo. Materiales: latón con baño de oro, plata 925. Medidas: 3.2 cm de largo × 1.1 cm de ancho.
+## 3. Reglas para evitar el look de IA
 
-1. **Sola** · `aretes-gota-sola.webp`
-   > Foto de producto de un par de aretes de gota alargada, lisos y pulidos, color dorado cálido, con gancho sencillo, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+- **Una sola pieza por toma**, nada de composiciones con muchos objetos.
+- **Superficies reales y mate:** lino crudo, piedra caliza sin pulir, papel de algodón, madera de nogal aceitada. Nunca mármol brillante ni terciopelo.
+- **Luz de ventana, no de estudio:** sombras suaves y con dirección. Si una foto sale "perfecta" y sin sombra, descártala.
+- **Piel con textura** en las tomas puestas: poros visibles, sin maquillaje marcado, manos y cuello en reposo, sin poses de anuncio.
+- **Revisa siempre:** número de eslabones de cadenas, broches, ganchos de aretes y la forma de la piedra. Son lo que la IA más deforma. Las tomas de detalle se hacen a distancia media, no macro extremo, para no exponer fallas.
+- **Mismo fondo por colección**, para que la tienda se vea coherente.
+- **Formato:** 4:5 vertical para todas; la portada de la tienda en 16:9.
 
-2. **Puesta** · `aretes-gota-puesta.webp`
-   > Foto de un par de aretes de gota alargada, lisos y pulidos, color dorado cálido, con gancho sencillo, puestos en una oreja, vista lateral de perfil, recorte desde la mandíbula hasta el cabello recogido. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+---
 
-3. **Empaque** · `aretes-gota-empaque.webp`
-   > Foto cenital de un par de aretes de gota alargada, lisos y pulidos, color dorado cálido, con gancho sencillo, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+## 4. Prompts por pieza
 
-### Aros Martillados (`aretes-aro`)
+### aretes-gota — Aretes Gota
+**Producto:** `[ESTILO] A pair of elongated teardrop earrings in brushed 18k yellow gold vermeil, simple hook, resting flat on raw undyed linen, one slightly overlapping the other. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of one brushed gold teardrop earring standing upright against a block of unpolished limestone, soft side light revealing the satin finish. [NEGATIVO]`
+**Puesta:** `[ESTILO] Profile of a woman with dark hair in a low bun, wearing one brushed gold teardrop earring, bare neck, oat cashmere collar at the bottom of the frame, natural skin texture, eyes cropped out. [NEGATIVO]`
 
-Pieza: par de aros pequeños de textura martillada, color dorado cálido, cierre de presión liso. Materiales: latón. Medidas: 3 cm de diámetro.
+### aretes-aro — Aros Martillados
+**Producto:** `[ESTILO] A pair of small hammered gold hoops, fine irregular facets catching soft light, lying on heavy cotton paper in bone white. [NEGATIVO]`
+**Detalle:** `[ESTILO] One hammered gold hoop leaning on the edge of an oiled walnut tray, shallow shadow, texture of the hammering clearly visible. [NEGATIVO]`
+**Puesta:** `[ESTILO] Close crop of an ear and jawline, woman with short cropped hair, wearing a small hammered gold hoop, warm grey knit at the edge of the frame. [NEGATIVO]`
 
-1. **Sola** · `aretes-aro-sola.webp`
-   > Foto de producto de un par de aros pequeños de textura martillada, color dorado cálido, cierre de presión liso, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+### aretes-agata — Aretes de Ágata
+**Producto:** `[ESTILO] A pair of earrings with oval muted green agate cabochons set in a thin smooth gold bezel, resting on stone-grey linen. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of one green agate earring, natural banding visible in the stone, gold bezel clean and even, on rough limestone. [NEGATIVO]`
+**Puesta:** `[ESTILO] Woman in a deep espresso silk blouse, three-quarter view from behind, one green agate earring visible, hair tucked behind the ear, soft window light. [NEGATIVO]`
 
-2. **Puesta** · `aretes-aro-puesta.webp`
-   > Foto de un par de aros pequeños de textura martillada, color dorado cálido, cierre de presión liso, puestos en una oreja, vista lateral de perfil, recorte desde la mandíbula hasta el cabello recogido. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+### collar-luna — Collar Media Luna
+**Producto:** `[ESTILO] A fine gold chain necklace with a smooth half-moon pendant, chain laid in a loose natural curve on bone cotton paper. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the half-moon pendant resting on oat linen, chain links even and continuous, soft directional shadow. [NEGATIVO]`
+**Puesta:** `[ESTILO] Collarbone crop of a woman in an open-neck ivory linen shirt, wearing the fine gold half-moon necklace, natural skin, relaxed posture. [NEGATIVO]`
 
-3. **Empaque** · `aretes-aro-empaque.webp`
-   > Foto cenital de un par de aros pequeños de textura martillada, color dorado cálido, cierre de presión liso, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+### collar-piedra — Collar de Piedra
+**Producto:** `[ESTILO] A necklace with a single tumbled grey-green stone, organic irregular shape, hung on a fine gold chain, laid on raw limestone. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the tumbled stone pendant, matte natural surface, small gold bail, on warm grey linen. [NEGATIVO]`
+**Puesta:** `[ESTILO] Woman in a camel fine-knit sweater with a round neck, the stone pendant resting just above the neckline, face out of frame. [NEGATIVO]`
 
-### Aretes de Ágata (`aretes-agata`)
+### collar-cuentas — Collar de Perlas Barrocas (antes cuentas)
+**Producto:** `[ESTILO] A single-strand necklace of small irregular baroque freshwater pearls in warm ivory, knotted on silk, coiled loosely on oat linen. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of a few baroque pearls, natural uneven luster, discreet gold clasp, on bone cotton paper. [NEGATIVO]`
+**Puesta:** `[ESTILO] Woman in a charcoal wool coat, collar open, baroque pearl strand visible at the neck, soft overcast window light. [NEGATIVO]`
 
-Pieza: par de aretes con una piedra de ágata verde de forma ovalada, engarzada en un marco liso de latón dorado. Materiales: ágata natural, latón. Medidas: 2.8 cm de largo × 1.4 cm de ancho.
+### pulsera-cuerda — Pulsera de Cadena Fina (antes cuerda)
+**Producto:** `[ESTILO] A delicate gold box-chain bracelet with a tiny smooth gold disc charm, laid in a soft S-curve on stone-grey linen. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the clasp and the small disc charm, links even, on an oiled walnut surface. [NEGATIVO]`
+**Puesta:** `[ESTILO] A relaxed wrist resting on an oat cashmere sleeve, wearing the fine gold chain bracelet, natural skin texture, short clean nails, no polish. [NEGATIVO]`
 
-1. **Sola** · `aretes-agata-sola.webp`
-   > Foto de producto de un par de aretes con una piedra de ágata verde de forma ovalada, engarzada en un marco liso de latón dorado, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+### pulsera-brazalete — Brazalete Abierto
+**Producto:** `[ESTILO] A wide open cuff bracelet in brushed gold, rounded ends, standing on its edge on unpolished limestone. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the cuff's rounded end and satin brushed surface, soft raking light. [NEGATIVO]`
+**Puesta:** `[ESTILO] A forearm in a rolled-up ivory poplin shirt sleeve, wearing the brushed gold cuff, hand resting on a stack of uncoated paper. [NEGATIVO]`
 
-2. **Puesta** · `aretes-agata-puesta.webp`
-   > Foto de un par de aretes con una piedra de ágata verde de forma ovalada, engarzada en un marco liso de latón dorado, puestos en una oreja, vista lateral de perfil, recorte desde la mandíbula hasta el cabello recogido. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+### pulsera-cuentas — Pulsera de Piedras (antes cuentas)
+**Producto:** `[ESTILO] A bracelet of small polished smoky quartz and grey moonstone beads with a single gold spacer, laid in a circle on bone linen. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the beads showing natural inclusions, gold spacer clean, on warm grey stone. [NEGATIVO]`
+**Puesta:** `[ESTILO] A wrist wearing the stone bead bracelet alongside a slim leather watch strap, espresso knit sleeve, soft light. [NEGATIVO]`
 
-3. **Empaque** · `aretes-agata-empaque.webp`
-   > Foto cenital de un par de aretes con una piedra de ágata verde de forma ovalada, engarzada en un marco liso de latón dorado, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+---
 
-## Collares
+## 5. Plantilla para las 3 piezas que faltan
 
-### Collar Luna (`collar-luna`)
+`[ESTILO] {tipo de pieza} in {material de lujo: brushed gold vermeil / sterling silver / baroque pearl / muted natural stone}, {forma simple}, resting on {lino crudo / piedra caliza / papel de algodón / nogal}. [NEGATIVO]`
 
-Pieza: collar con un dije de media luna lisa, dorado cálido, de tamaño mediano. Materiales: latón con baño de oro. Medidas: Dije de 1.8 cm.
+Si son anillos, para la toma puesta usa: `A relaxed hand resting on {superficie}, wearing {anillo} on the index or middle finger, natural skin, short clean nails, no polish.` Revisa que la mano tenga cinco dedos y que el anillo no se funda con la piel.
 
-1. **Sola** · `collar-luna-sola.webp`
-   > Foto de producto de un collar con un dije de media luna lisa, dorado cálido, de tamaño mediano, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+## 6. Portada de la tienda (16:9)
 
-2. **Puesta** · `collar-luna-puesta.webp`
-   > Foto de un collar con un dije de media luna lisa, dorado cálido, de tamaño mediano, puesto en el cuello y la clavícula sobre una blusa lisa color crema, recorte desde la barbilla hasta los hombros. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+`[ESTILO] Wide still life: a single brushed gold cuff and a baroque pearl necklace on a long slab of unpolished limestone, large empty space on the left for text, late-afternoon window light casting a long soft shadow. [NEGATIVO]`
 
-3. **Empaque** · `collar-luna-empaque.webp`
-   > Foto cenital de un collar con un dije de media luna lisa, dorado cálido, de tamaño mediano, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
+---
 
-### Collar Piedra Rodada (`collar-piedra`)
+## 7. Bolsas (pendientes de foto)
 
-Pieza: collar con una piedra rodada pulida, gris verdosa y de forma irregular, colgada de un cordón grueso encerado color arena. Materiales: piedra natural, latón, plata 925. Medidas: Piedra de 2.2 cm; cadena de 45 cm.
+Las 3 bolsas del catálogo todavía no tienen fotos. Mismas reglas: una pieza por toma, superficies mate, luz de ventana, sin cara. Para las bolsas, la toma "puesta" es una mano o un antebrazo sosteniéndola, no una persona completa.
 
-1. **Sola** · `collar-piedra-sola.webp`
-   > Foto de producto de un collar con una piedra rodada pulida, gris verdosa y de forma irregular, colgada de un cordón grueso encerado color arena, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `collar-piedra-puesta.webp`
-   > Foto de un collar con una piedra rodada pulida, gris verdosa y de forma irregular, colgada de un cordón grueso encerado color arena, puesto en el cuello y la clavícula sobre una blusa lisa color crema, recorte desde la barbilla hasta los hombros. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `collar-piedra-empaque.webp`
-   > Foto cenital de un collar con una piedra rodada pulida, gris verdosa y de forma irregular, colgada de un cordón grueso encerado color arena, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-### Collar de Cuentas (`collar-cuentas`)
-
-Pieza: collar de cuentas gruesas de madera clara y barro terracota, anudado, de forma redonda. Materiales: cuentas de madera, cuentas de barro, hilo de algodón. Medidas: Largo de 48 cm.
-
-1. **Sola** · `collar-cuentas-sola.webp`
-   > Foto de producto de un collar de cuentas gruesas de madera clara y barro terracota, anudado, de forma redonda, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `collar-cuentas-puesta.webp`
-   > Foto de un collar de cuentas gruesas de madera clara y barro terracota, anudado, de forma redonda, puesto en el cuello y la clavícula sobre una blusa lisa color crema, recorte desde la barbilla hasta los hombros. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `collar-cuentas-empaque.webp`
-   > Foto cenital de un collar de cuentas gruesas de madera clara y barro terracota, anudado, de forma redonda, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-## Pulseras
-
-### Pulsera de Cuerda (`pulsera-cuerda`)
-
-Pieza: pulsera de cuerda trenzada gruesa color arena con un dije dorado pequeño y liso. Materiales: cuerda de algodón, latón. Medidas: Ajustable de 15 a 20 cm.
-
-1. **Sola** · `pulsera-cuerda-sola.webp`
-   > Foto de producto de un pulsera de cuerda trenzada gruesa color arena con un dije dorado pequeño y liso, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `pulsera-cuerda-puesta.webp`
-   > Foto de un pulsera de cuerda trenzada gruesa color arena con un dije dorado pequeño y liso, puesta en una muñeca que descansa sobre una superficie de lino claro, recorte solo de la mano y el antebrazo. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `pulsera-cuerda-empaque.webp`
-   > Foto cenital de un pulsera de cuerda trenzada gruesa color arena con un dije dorado pequeño y liso, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-### Brazalete Abierto (`pulsera-brazalete`)
-
-Pieza: brazalete abierto de una sola pieza, liso y ancho, dorado cálido, extremos redondeados. Materiales: latón, plata 925. Medidas: 6 cm de diámetro; 0.8 cm de ancho.
-
-1. **Sola** · `pulsera-brazalete-sola.webp`
-   > Foto de producto de un brazalete abierto de una sola pieza, liso y ancho, dorado cálido, extremos redondeados, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `pulsera-brazalete-puesta.webp`
-   > Foto de un brazalete abierto de una sola pieza, liso y ancho, dorado cálido, extremos redondeados, puesta en una muñeca que descansa sobre una superficie de lino claro, recorte solo de la mano y el antebrazo. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `pulsera-brazalete-empaque.webp`
-   > Foto cenital de un brazalete abierto de una sola pieza, liso y ancho, dorado cálido, extremos redondeados, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-### Pulsera de Cuentas (`pulsera-cuentas`)
-
-Pieza: pulsera elástica de cuentas grandes de vidrio y piedra en tonos tierra (terracota, arena, verde apagado). Materiales: cuentas de vidrio, piedra natural, hilo elástico. Medidas: Disponible en tres largos.
-
-1. **Sola** · `pulsera-cuentas-sola.webp`
-   > Foto de producto de un pulsera elástica de cuentas grandes de vidrio y piedra en tonos tierra (terracota, arena, verde apagado), sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `pulsera-cuentas-puesta.webp`
-   > Foto de un pulsera elástica de cuentas grandes de vidrio y piedra en tonos tierra (terracota, arena, verde apagado), puesta en una muñeca que descansa sobre una superficie de lino claro, recorte solo de la mano y el antebrazo. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `pulsera-cuentas-empaque.webp`
-   > Foto cenital de un pulsera elástica de cuentas grandes de vidrio y piedra en tonos tierra (terracota, arena, verde apagado), dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-## Bolsas
-
-### Bolsa Mini (`bolsa-mini`)
-
-Pieza: bolsa pequeña de cuero color arena con solapa lisa, un broche sencillo y correa ancha. Materiales: cuero vegetal, forro de algodón, herrajes de latón. Medidas: 18 × 13 × 5 cm; correa de hasta 110 cm.
-
-1. **Sola** · `bolsa-mini-sola.webp`
-   > Foto de producto de un bolsa pequeña de cuero color arena con solapa lisa, un broche sencillo y correa ancha, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `bolsa-mini-puesta.webp`
-   > Foto de un bolsa pequeña de cuero color arena con solapa lisa, un broche sencillo y correa ancha, colgada del antebrazo de una persona de pie, recorte desde la cintura hasta las rodillas, ropa lisa en tonos crema. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `bolsa-mini-empaque.webp`
-   > Foto cenital de un bolsa pequeña de cuero color arena con solapa lisa, un broche sencillo y correa ancha, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-### Bolsa Tote (`bolsa-tote`)
-
-Pieza: bolsa tote grande de lona color natural, con dos asas anchas de cuero café y forma rectangular. Materiales: lona de algodón, asas de cuero vegetal. Medidas: 38 × 34 × 12 cm; asas de 60 cm.
-
-1. **Sola** · `bolsa-tote-sola.webp`
-   > Foto de producto de un bolsa tote grande de lona color natural, con dos asas anchas de cuero café y forma rectangular, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `bolsa-tote-puesta.webp`
-   > Foto de un bolsa tote grande de lona color natural, con dos asas anchas de cuero café y forma rectangular, colgada del antebrazo de una persona de pie, recorte desde la cintura hasta las rodillas, ropa lisa en tonos crema. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `bolsa-tote-empaque.webp`
-   > Foto cenital de un bolsa tote grande de lona color natural, con dos asas anchas de cuero café y forma rectangular, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-### Bolsa Cruzada (`bolsa-cruzada`)
-
-Pieza: bolsa mediana de cuero color miel con solapa lisa, bolsillo exterior y correa ancha cruzada. Materiales: cuero vegetal, forro de algodón, herrajes de latón. Medidas: 24 × 18 × 7 cm; correa de hasta 120 cm.
-
-1. **Sola** · `bolsa-cruzada-sola.webp`
-   > Foto de producto de un bolsa mediana de cuero color miel con solapa lisa, bolsillo exterior y correa ancha cruzada, sobre fondo liso color crema, vista frontal desde arriba, centrada, a media distancia, con mucho espacio alrededor. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-2. **Puesta** · `bolsa-cruzada-puesta.webp`
-   > Foto de un bolsa mediana de cuero color miel con solapa lisa, bolsillo exterior y correa ancha cruzada, colgada del antebrazo de una persona de pie, recorte desde la cintura hasta las rodillas, ropa lisa en tonos crema. Sin mostrar el rostro. La pieza se ve completa y nítida, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-3. **Empaque** · `bolsa-cruzada-empaque.webp`
-   > Foto cenital de un bolsa mediana de cuero color miel con solapa lisa, bolsillo exterior y correa ancha cruzada, dentro de una caja de regalo de cartón kraft claro abierta, sobre papel de seda crema, con un listón sencillo de algodón arena, a media distancia. luz natural suave de ventana lateral izquierda, sombras suaves y cortas, fondo y superficies en crema o lino claro (#FAF7F2), paleta limitada a crema, arena, terracota apagado y bronce. Fotografía de producto limpia, cuadrada (1:1, mínimo 1600 px), a media distancia, con aire alrededor de la pieza. Formas simples y legibles. Sin rostros, sin texto, sin logotipos, sin marcas de agua, sin manos de más ni dedos deformes. Sin cadenas finas ni broches en primer plano.
-
-
-_Total: 36 prompts (12 piezas × 3)._
+### bolsa-mini — Bolsa Mini
+**Producto:** `[ESTILO] A small structured leather bag in warm sand, smooth flap with a single discreet brass clasp, wide strap folded neatly beside it, resting on raw undyed linen. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the flap and the brass clasp of the small sand leather bag, natural grain visible, soft side light, on unpolished limestone. [NEGATIVO]`
+**Puesta:** `[ESTILO] A forearm in an oat cashmere sleeve holding the small sand leather bag by its strap, hand relaxed, natural skin texture, face out of frame. [NEGATIVO]`
+
+### bolsa-tote — Bolsa Tote
+**Producto:** `[ESTILO] A large rectangular tote in natural heavy cotton canvas with two wide brown leather handles, standing upright against a warm grey plaster wall, matte, soft shadow. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the leather handle attachment and the canvas weave of the natural tote, stitching even and calm, on oiled walnut. [NEGATIVO]`
+**Puesta:** `[ESTILO] A shoulder and upper arm in an ivory linen shirt carrying the natural canvas tote, face out of frame, soft window light. [NEGATIVO]`
+
+### bolsa-cruzada — Bolsa Cruzada
+**Producto:** `[ESTILO] A medium crossbody bag in honey-toned leather with a smooth flap and one exterior pocket, wide strap, placed on bone cotton paper. [NEGATIVO]`
+**Detalle:** `[ESTILO] Medium close-up of the flap edge and the exterior pocket of the honey leather crossbody bag, soft raking light, on stone-grey linen. [NEGATIVO]`
+**Puesta:** `[ESTILO] A torso in an espresso knit, three-quarter view, wearing the honey leather crossbody bag across the body, face out of frame. [NEGATIVO]`

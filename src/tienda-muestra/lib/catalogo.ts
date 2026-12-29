@@ -2,7 +2,7 @@ import data from '@/tienda-muestra/data/catalogo.json'
 import type { Catalogo, ColeccionId, Pieza, Variante, VistaFoto } from '@/tienda-muestra/tipos'
 
 export const catalogo = data as Catalogo
-export const VISTAS: VistaFoto[] = ['sola', 'puesta', 'empaque']
+export const VISTAS: VistaFoto[] = ['producto', 'detalle', 'puesta']
 
 export const piezaPorId = (id: string): Pieza | undefined => catalogo.piezas.find(p => p.id === id)
 export const piezasDe = (c: ColeccionId): Pieza[] => catalogo.piezas.filter(p => p.coleccion === c)

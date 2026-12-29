@@ -26,9 +26,9 @@
       "id": "aretes-gota",
       "coleccion": "aretes",
       "nombre": "Aretes Gota",
-      "descripcion": "Aretes de gota liviana, de forma simple y acabado pulido. Cierre de gancho.",
+      "descripcion": "Aretes de gota alargada en vermeil de oro de 18 k, con acabado satinado y gancho sencillo.",
       "materiales": [
-        "Latón con baño de oro",
+        "Vermeil de oro de 18 k",
         "Plata 925"
       ],
       "medidas": "3.2 cm de largo × 1.1 cm de ancho",
@@ -37,7 +37,7 @@
       "variantes": [
         {
           "id": "laton",
-          "etiqueta": "Latón con baño de oro",
+          "etiqueta": "Vermeil de oro",
           "precio": 390,
           "existencias": 8
         },
@@ -49,56 +49,57 @@
         }
       ],
       "fotos": {
-        "sola": "Aretes Gota sobre fondo liso",
-        "puesta": "Aretes Gota puestos en una oreja",
-        "empaque": "Aretes Gota en su empaque de regalo"
+        "producto": "Aretes de gota en oro satinado sobre lino crudo",
+        "detalle": "Un arete de gota en oro satinado de pie contra una piedra caliza",
+        "puesta": "Perfil de una mujer con un arete de gota en oro satinado"
       }
     },
     {
       "id": "aretes-aro",
       "coleccion": "aretes",
       "nombre": "Aros Martillados",
-      "descripcion": "Aros de textura martillada a mano, ligeros y fáciles de combinar. Cierre de presión.",
+      "descripcion": "Aros pequeños de oro con facetas martilladas a mano y cierre de presión.",
       "materiales": [
-        "Latón"
+        "Vermeil de oro",
+        "Plata 925"
       ],
       "medidas": "3 cm de diámetro",
       "pesoG": 11,
-      "tipoVariante": "color",
+      "tipoVariante": "material",
       "variantes": [
         {
           "id": "dorado",
-          "etiqueta": "Dorado",
+          "etiqueta": "Vermeil de oro",
           "precio": 320,
           "existencias": 12
         },
         {
           "id": "plateado",
-          "etiqueta": "Plateado",
+          "etiqueta": "Plata 925",
           "precio": 320,
           "existencias": 6
         },
         {
           "id": "cobre",
-          "etiqueta": "Cobre",
+          "etiqueta": "Oro rosa vermeil",
           "precio": 340,
           "existencias": 0
         }
       ],
       "fotos": {
-        "sola": "Aros Martillados sobre fondo liso",
-        "puesta": "Aros Martillados puestos en una oreja",
-        "empaque": "Aros Martillados en su empaque de regalo"
+        "producto": "Par de aros martillados en oro sobre papel de algodón",
+        "detalle": "Un aro martillado en oro apoyado en una bandeja de nogal",
+        "puesta": "Oreja y mandíbula con un aro martillado en oro"
       }
     },
     {
       "id": "aretes-agata",
       "coleccion": "aretes",
       "nombre": "Aretes de Ágata",
-      "descripcion": "Aretes con una piedra de ágata en forma ovalada, engarzada en latón. Cada piedra tiene vetas distintas.",
+      "descripcion": "Aretes con una ágata verde ovalada, engarzada en un bisel liso de oro. Cada piedra tiene vetas distintas.",
       "materiales": [
         "Ágata natural",
-        "Latón"
+        "Vermeil de oro"
       ],
       "medidas": "2.8 cm de largo × 1.4 cm de ancho",
       "pesoG": 8,
@@ -118,18 +119,18 @@
         }
       ],
       "fotos": {
-        "sola": "Aretes de Ágata sobre fondo liso",
-        "puesta": "Aretes de Ágata puestos en una oreja",
-        "empaque": "Aretes de Ágata en su empaque de regalo"
+        "producto": "Par de aretes de ágata verde con bisel de oro sobre lino gris",
+        "detalle": "Un arete de ágata verde con las vetas de la piedra a la vista",
+        "puesta": "Mujer de espaldas con un arete de ágata verde"
       }
     },
     {
       "id": "collar-luna",
       "coleccion": "collares",
-      "nombre": "Collar Luna",
-      "descripcion": "Collar con un dije de media luna lisa. Cadena ajustable con cierre de argolla.",
+      "nombre": "Collar Media Luna",
+      "descripcion": "Collar de cadena fina de oro con un dije liso de media luna. Cadena ajustable con cierre de argolla.",
       "materiales": [
-        "Latón con baño de oro"
+        "Vermeil de oro"
       ],
       "medidas": "Dije de 1.8 cm",
       "pesoG": 14,
@@ -155,19 +156,19 @@
         }
       ],
       "fotos": {
-        "sola": "Collar Luna sobre fondo liso",
-        "puesta": "Collar Luna puesto en un cuello",
-        "empaque": "Collar Luna en su empaque de regalo"
+        "producto": "Collar de cadena fina con dije de media luna en oro mate",
+        "detalle": "Dije de media luna en oro mate sobre lino",
+        "puesta": "Clavícula con un collar de media luna en oro sobre una camisa de lino"
       }
     },
     {
       "id": "collar-piedra",
       "coleccion": "collares",
       "nombre": "Collar Piedra Rodada",
-      "descripcion": "Collar con una piedra rodada pulida, de forma irregular y suave al tacto.",
+      "descripcion": "Collar con una piedra rodada gris verdosa, de forma irregular y superficie mate, colgada de una cadena fina de oro.",
       "materiales": [
-        "Piedra natural",
-        "Latón",
+        "Piedra natural gris verdosa",
+        "Cadena de vermeil de oro",
         "Plata 925"
       ],
       "medidas": "Piedra de 2.2 cm; cadena de 45 cm",
@@ -176,101 +177,106 @@
       "variantes": [
         {
           "id": "laton",
-          "etiqueta": "Latón",
+          "etiqueta": "Cadena de vermeil de oro",
           "precio": 480,
           "existencias": 9
         },
         {
           "id": "plata",
-          "etiqueta": "Plata 925",
+          "etiqueta": "Cadena de plata 925",
           "precio": 720,
           "existencias": 2
         }
       ],
       "fotos": {
-        "sola": "Collar Piedra Rodada sobre fondo liso",
-        "puesta": "Collar Piedra Rodada puesto en un cuello",
-        "empaque": "Collar Piedra Rodada en su empaque de regalo"
+        "producto": "Collar con una piedra rodada gris verdosa sobre piedra caliza",
+        "detalle": "Acercamiento a la piedra rodada del collar",
+        "puesta": "Mujer con suéter camel y un collar de piedra rodada"
       }
     },
     {
       "id": "collar-cuentas",
       "coleccion": "collares",
-      "nombre": "Collar de Cuentas",
-      "descripcion": "Collar de cuentas de madera y barro, anudado a mano. Se pasa por la cabeza.",
+      "nombre": "Collar de Perlas Barrocas",
+      "descripcion": "Collar de una sola hebra de perlas barrocas de agua dulce en marfil cálido, con un cierre discreto de oro.",
       "materiales": [
-        "Cuentas de madera",
-        "Cuentas de barro",
-        "Hilo de algodón"
+        "Perlas barrocas de agua dulce",
+        "Hilo de seda",
+        "Cierre de vermeil de oro"
       ],
-      "medidas": "Largo de 48 cm",
-      "pesoG": 30,
-      "tipoVariante": "color",
+      "medidas": "Hebra de 45 cm; perlas de 5 a 7 mm",
+      "pesoG": 26,
+      "tipoVariante": "largo",
       "variantes": [
         {
-          "id": "natural",
-          "etiqueta": "Natural",
-          "precio": 410,
-          "existencias": 10
+          "id": "40",
+          "etiqueta": "40 cm",
+          "precio": 680,
+          "existencias": 4
         },
         {
-          "id": "terracota",
-          "etiqueta": "Terracota",
-          "precio": 410,
+          "id": "45",
+          "etiqueta": "45 cm",
+          "precio": 720,
+          "existencias": 3
+        },
+        {
+          "id": "50",
+          "etiqueta": "50 cm",
+          "precio": 760,
           "existencias": 5
         }
       ],
       "fotos": {
-        "sola": "Collar de Cuentas sobre fondo liso",
-        "puesta": "Collar de Cuentas puesto en un cuello",
-        "empaque": "Collar de Cuentas en su empaque de regalo"
+        "producto": "Collar de perlas barrocas sobre lino",
+        "detalle": "Perlas barrocas y cierre de oro, de cerca",
+        "puesta": "Collar de perlas sobre un abrigo de lana gris"
       }
     },
     {
       "id": "pulsera-cuerda",
       "coleccion": "pulseras",
-      "nombre": "Pulsera de Cuerda",
-      "descripcion": "Pulsera de cuerda trenzada con un dije pequeño. Nudo corredizo ajustable.",
+      "nombre": "Pulsera de Cadena Fina",
+      "descripcion": "Pulsera de cadena veneciana fina en oro, con un pequeño dije de disco liso. Cierre de resorte.",
       "materiales": [
-        "Cuerda de algodón",
-        "Latón"
+        "Vermeil de oro de 18 k"
       ],
-      "medidas": "Ajustable de 15 a 20 cm",
-      "pesoG": 7,
-      "tipoVariante": "color",
+      "medidas": "Disco de 0.9 cm; cadena de 16 a 18 cm",
+      "pesoG": 6,
+      "tipoVariante": "largo",
       "variantes": [
         {
-          "id": "negro",
-          "etiqueta": "Negro",
-          "precio": 240,
-          "existencias": 14
+          "id": "16",
+          "etiqueta": "16 cm",
+          "precio": 360,
+          "existencias": 6
         },
         {
-          "id": "arena",
-          "etiqueta": "Arena",
-          "precio": 240,
+          "id": "17",
+          "etiqueta": "17 cm",
+          "precio": 360,
           "existencias": 9
         },
         {
-          "id": "terracota",
-          "etiqueta": "Terracota",
-          "precio": 240,
+          "id": "18",
+          "etiqueta": "18 cm",
+          "precio": 360,
           "existencias": 4
         }
       ],
       "fotos": {
-        "sola": "Pulsera de Cuerda sobre fondo liso",
-        "puesta": "Pulsera de Cuerda puesta en una muñeca",
-        "empaque": "Pulsera de Cuerda en su empaque de regalo"
+        "producto": "Pulsera de cadena fina con un dije de disco sobre lino gris",
+        "detalle": "Cierre y dije de disco de la pulsera, sobre nogal",
+        "puesta": "Muñeca con una pulsera de cadena fina sobre un suéter de cachemira"
       }
     },
     {
       "id": "pulsera-brazalete",
       "coleccion": "pulseras",
       "nombre": "Brazalete Abierto",
-      "descripcion": "Brazalete abierto de una sola pieza, con los extremos redondeados. Se ajusta con la mano.",
+      "descripcion": "Brazalete abierto y ancho en oro satinado, de una sola pieza y con los extremos redondeados. Se ajusta con la mano.",
       "materiales": [
-        "Latón",
+        "Vermeil de oro",
         "Plata 925"
       ],
       "medidas": "6 cm de diámetro; 0.8 cm de ancho",
@@ -291,22 +297,23 @@
         }
       ],
       "fotos": {
-        "sola": "Brazalete Abierto sobre fondo liso",
-        "puesta": "Brazalete Abierto puesto en una muñeca",
-        "empaque": "Brazalete Abierto en su empaque de regalo"
+        "producto": "Brazalete abierto en oro satinado sobre piedra caliza",
+        "detalle": "Extremo redondeado y superficie satinada del brazalete",
+        "puesta": "Antebrazo con un brazalete ancho de oro sobre papel de algodón"
       }
     },
     {
       "id": "pulsera-cuentas",
       "coleccion": "pulseras",
-      "nombre": "Pulsera de Cuentas",
-      "descripcion": "Pulsera elástica de cuentas de vidrio y piedra, en tonos tierra.",
+      "nombre": "Pulsera de Piedras",
+      "descripcion": "Pulsera elástica de cuarzo ahumado y piedra luna gris, con un solo separador de oro.",
       "materiales": [
-        "Cuentas de vidrio",
-        "Piedra natural",
+        "Cuarzo ahumado",
+        "Piedra luna gris",
+        "Separador de vermeil de oro",
         "Hilo elástico"
       ],
-      "medidas": "Disponible en tres largos",
+      "medidas": "Cuentas de 6 mm; disponible en tres largos",
       "pesoG": 18,
       "tipoVariante": "largo",
       "variantes": [
@@ -330,9 +337,9 @@
         }
       ],
       "fotos": {
-        "sola": "Pulsera de Cuentas sobre fondo liso",
-        "puesta": "Pulsera de Cuentas puesta en una muñeca",
-        "empaque": "Pulsera de Cuentas en su empaque de regalo"
+        "producto": "Pulsera de cuarzo ahumado y piedra luna en círculo sobre lino",
+        "detalle": "Cuentas de cuarzo y piedra luna con el separador de oro",
+        "puesta": "Muñeca con la pulsera de piedras junto a una correa de reloj de piel"
       }
     },
     {
@@ -363,9 +370,9 @@
         }
       ],
       "fotos": {
-        "sola": "Bolsa Mini sobre fondo liso",
-        "puesta": "Bolsa Mini colgada de una mano",
-        "empaque": "Bolsa Mini en su empaque de regalo"
+        "producto": "Bolsa Mini (foto pendiente)",
+        "detalle": "Bolsa Mini, detalle (foto pendiente)",
+        "puesta": "Bolsa Mini, puesta (foto pendiente)"
       }
     },
     {
@@ -395,9 +402,9 @@
         }
       ],
       "fotos": {
-        "sola": "Bolsa Tote sobre fondo liso",
-        "puesta": "Bolsa Tote colgada de una mano",
-        "empaque": "Bolsa Tote en su empaque de regalo"
+        "producto": "Bolsa Tote (foto pendiente)",
+        "detalle": "Bolsa Tote, detalle (foto pendiente)",
+        "puesta": "Bolsa Tote, puesta (foto pendiente)"
       }
     },
     {
@@ -428,9 +435,9 @@
         }
       ],
       "fotos": {
-        "sola": "Bolsa Cruzada sobre fondo liso",
-        "puesta": "Bolsa Cruzada colgada de una mano",
-        "empaque": "Bolsa Cruzada en su empaque de regalo"
+        "producto": "Bolsa Cruzada (foto pendiente)",
+        "detalle": "Bolsa Cruzada, detalle (foto pendiente)",
+        "puesta": "Bolsa Cruzada, puesta (foto pendiente)"
       }
     }
   ]
