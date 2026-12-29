@@ -67,9 +67,14 @@ const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object'
 /** La clave de la liga: larga y al azar; cualquier otra cosa se rechaza sin consultar nada. */
 export const claveValida = (s: unknown): s is string => typeof s === 'string' && /^[a-z0-9]{12,40}$/.test(s)
 
-/** Logo válido: PNG/JPEG/WebP en data URL y de tamaño razonable. (SVG no: podría traer scripts.) */
-export function logoValido(dataUrl: string): boolean {
-  const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(dataUrl)
+/** Dirección pública de un logo en el bucket demo-fotos de Supabase (AxOps lo sube ahí: `<prospecto>/logo-<hash>.<ext>`). Ninguna otra dirección se acepta. */
+const LOGO_EN_STORAGE = /^https:\/\/[a-z0-9-]{8,40}\.supabase\.co\/storage\/v1\/object\/public\/demo-fotos\/[A-Za-z0-9_-]+\/logo-[a-f0-9]{16}\.(?:png|jpg|webp)$/
+export const logoEsUrl = (v: string): boolean => LOGO_EN_STORAGE.test(v)
+
+/** Logo válido: PNG/JPEG/WebP en data URL y de tamaño razonable, o la dirección de un logo ya subido a Storage. (SVG no: podría traer scripts.) */
+export function logoValido(valor: string): boolean {
+  if (logoEsUrl(valor)) return true
+  const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(valor)
   return !!m && Math.floor((m[2].length * 3) / 4) <= MAX_LOGO_BYTES
 }
 
@@ -195,6 +200,32 @@ const cabeceras = (llave: string) => ({ apikey: llave, Authorization: `Bearer ${
  */
 const ORIGEN_DEMOS = () => (process.env.DEMOS_ORIGEN ?? 'https://ax-demos-axrobles.netlify.app').trim().replace(/\/$/, '')
 
+/**
+ * Copia en memoria del paquete de cada demo: 5 minutos si existe y 1 si no. Con ella, una visita lee la base UNA vez (al entrar por /d/<clave>) y el resto de sus páginas,
+ * el logo y los despliegues por giro reutilizan esa lectura, en lugar de pedir el paquete completo a Supabase en cada página. Un fallo nunca se guarda.
+ * Efecto: si retiras o vence un demo, puede seguir viéndose hasta 5 minutos en las instancias que ya lo tenían guardado.
+ */
+export const TTL_PAQUETE_MS = 5 * 60_000
+export const TTL_NO_EXISTE_MS = 60_000
+const MAX_EN_MEMORIA = 200
+const memoria = new Map<string, { hasta: number; lectura: LecturaDemo }>()
+export const vaciarMemoriaDePaquetes = () => memoria.clear()
+
+async function conMemoria(clave: string, opts: { fresco?: boolean; ahora?: Date } | undefined, leer: () => Promise<LecturaDemo>): Promise<LecturaDemo> {
+  const usa = !opts?.ahora // con una hora fija (pruebas) no se guarda nada
+  if (usa && !opts?.fresco) {
+    const g = memoria.get(clave)
+    if (g && g.hasta > Date.now()) return g.lectura
+  }
+  const lectura = await leer()
+  if (usa && (lectura.estado === 'ok' || lectura.estado === 'no_existe')) {
+    memoria.delete(clave)
+    memoria.set(clave, { hasta: Date.now() + (lectura.estado === 'ok' ? TTL_PAQUETE_MS : TTL_NO_EXISTE_MS), lectura })
+    if (memoria.size > MAX_EN_MEMORIA) memoria.delete(memoria.keys().next().value as string)
+  }
+  return lectura
+}
+
 async function leerPorOrigen(clave: string): Promise<LecturaDemo> {
   try {
     const origen = ORIGEN_DEMOS()
@@ -210,16 +241,20 @@ async function leerPorOrigen(clave: string): Promise<LecturaDemo> {
 }
 
 /** Lee un demo vigente (activo y no vencido). Sin la llave secreta (despliegues de giro) lo pide a la raíz del sitio de demos. */
-export async function leerPaquete(clave: string, ahora?: Date): Promise<LecturaDemo> {
+export async function leerPaquete(clave: string, ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaDemo> {
   const c = conexion()
   if (!claveValida(clave)) return { estado: c ? 'no_existe' : 'error' }
-  if (!c) return leerPorOrigen(clave)
-  return leerPaqueteLocal(clave, c, ahora)
+  if (!c) return conMemoria(clave, { ...opts, ahora }, () => leerPorOrigen(clave))
+  return leerPaqueteLocal(clave, c, ahora, opts)
 }
 
 /** Lee directo de la base de AxOps (solo donde está la llave secreta). */
-export async function leerPaqueteLocal(clave: string, c = conexion(), ahora?: Date): Promise<LecturaDemo> {
+export async function leerPaqueteLocal(clave: string, c = conexion(), ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaDemo> {
   if (!c || !claveValida(clave)) return { estado: c ? 'no_existe' : 'error' }
+  return conMemoria(clave, { ...opts, ahora }, () => leerBase(clave, c, ahora))
+}
+
+async function leerBase(clave: string, c: NonNullable<ReturnType<typeof conexion>>, ahora?: Date): Promise<LecturaDemo> {
   try {
     const q = `clave=eq.${clave}&activo=eq.true&expira=gt.${encodeURIComponent((ahora ?? new Date()).toISOString())}&select=paquete,abierto_veces&limit=1`
     const res = await fetch(`${c.url}/rest/v1/demos_publicados?${q}`, { headers: cabeceras(c.llave), cache: 'no-store' })

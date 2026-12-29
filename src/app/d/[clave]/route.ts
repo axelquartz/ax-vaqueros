@@ -18,7 +18,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cla
   const { clave } = await params
   if (!claveValida(clave)) return pagina('Este demo no está disponible', 'La liga no es válida o ya venció. Pídele a AX Robles una nueva.', 404)
 
-  const lectura = await leerPaquete(clave)
+  // Esta es LA lectura de la visita (cuenta la apertura): siempre fresca; las páginas siguientes usan la copia en memoria.
+  const lectura = await leerPaquete(clave, undefined, { fresco: true })
   if (lectura.estado === 'error') return pagina('El demo no está disponible por ahora', 'Intenta de nuevo en unos minutos.', 503)
   if (lectura.estado !== 'ok') return pagina('Este demo no está disponible', 'La liga no es válida o ya venció. Pídele a AX Robles una nueva.', 404)
 

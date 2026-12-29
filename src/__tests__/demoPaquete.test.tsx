@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  claveValida, leerPaquete, logoComoImagen, logoValido, registrarApertura, sanearPaquete, type PaqueteDemo,
+  claveValida, leerPaquete, logoComoImagen, logoValido, registrarApertura, sanearPaquete, vaciarMemoriaDePaquetes, type PaqueteDemo,
 } from '@/lib/demoPaquete'
 import { DemoProvider, useNegocio } from '@/lib/demoCliente'
 import { Logo } from '@/components/brand/Logo'
@@ -63,6 +63,7 @@ describe('paquete del demo: validación', () => {
 describe('leer un demo publicado', () => {
   const fetchMock = vi.fn()
   beforeEach(() => {
+    vaciarMemoriaDePaquetes() // la copia en memoria de una prueba no debe pasar a la siguiente
     vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset()
     vi.stubEnv('DEMOS_SUPABASE_URL', 'https://demos.test'); vi.stubEnv('DEMOS_SUPABASE_SECRET_KEY', 'llave-de-prueba')
   })
@@ -179,5 +180,87 @@ describe('notas internas nunca llegan al demo', () => {
     expect(p.ficha.horario).toBe('Lunes a domingo 13:00 a 22:00'); expect(p.ficha.vende).toBe('Comida casera'); expect(p.ficha.direccion).toBe('Av. Vallarta 100')
     expect(p.historia).toBe('Una fonda de barrio.')
     expect(JSON.stringify(p)).not.toMatch(/wanderlog|según|ficha de|verificar/i)
+  })
+})
+
+
+describe('copia en memoria del paquete (menos lecturas a Supabase)', () => {
+  const fetchMock = vi.fn()
+  const logo = 'data:image/png;base64,iVBORw0KGgo='
+  const fila = (nombre = 'Casa Prueba') => ({ ok: true, json: async () => [{ paquete: { v: 1, giro: 'base', nombre, color: '#aa3300', logo, historia: '', ficha: {}, fotos: [] }, abierto_veces: 3 }] })
+  const clave = 'abcdefghijkl1234'
+  beforeEach(() => {
+    vaciarMemoriaDePaquetes(); vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-29T12:00:00Z'))
+    vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset()
+    vi.stubEnv('DEMOS_SUPABASE_URL', 'https://demos.test'); vi.stubEnv('DEMOS_SUPABASE_SECRET_KEY', 'llave-de-prueba')
+  })
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals() })
+
+  it('varias páginas de la misma visita hacen una sola lectura', async () => {
+    fetchMock.mockResolvedValue(fila())
+    for (let i = 0; i < 5; i++) expect((await leerPaquete(clave)).estado).toBe('ok')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+  it('la copia dura 5 minutos y luego vuelve a leer', async () => {
+    fetchMock.mockResolvedValueOnce(fila('Uno')).mockResolvedValueOnce(fila('Dos'))
+    await leerPaquete(clave)
+    vi.setSystemTime(new Date('2026-12-29T12:04:59Z')); expect((await leerPaquete(clave) as { paquete: { nombre: string } }).paquete.nombre).toBe('Uno')
+    vi.setSystemTime(new Date('2026-12-29T12:05:01Z')); expect((await leerPaquete(clave) as { paquete: { nombre: string } }).paquete.nombre).toBe('Dos')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+  it('la lectura "fresca" (la de entrada por /d/<clave>) ignora la copia y la renueva', async () => {
+    fetchMock.mockResolvedValueOnce(fila('Uno')).mockResolvedValueOnce(fila('Dos'))
+    await leerPaquete(clave)
+    expect(((await leerPaquete(clave, undefined, { fresco: true })) as { paquete: { nombre: string } }).paquete.nombre).toBe('Dos')
+    expect(((await leerPaquete(clave)) as { paquete: { nombre: string } }).paquete.nombre).toBe('Dos')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+  it('un error nunca se guarda: la siguiente lectura vuelve a intentar', async () => {
+    fetchMock.mockRejectedValueOnce(new Error('red')).mockResolvedValueOnce(fila())
+    expect((await leerPaquete(clave)).estado).toBe('error'); expect((await leerPaquete(clave)).estado).toBe('ok')
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+  it('"no existe" se guarda solo 1 minuto', async () => {
+    fetchMock.mockResolvedValue({ ok: true, json: async () => [] })
+    await leerPaquete(clave); await leerPaquete(clave); expect(fetchMock).toHaveBeenCalledTimes(1)
+    vi.setSystemTime(new Date('2026-12-29T12:01:01Z')); await leerPaquete(clave); expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+  it('con una hora fija (pruebas) no se usa la copia', async () => {
+    fetchMock.mockResolvedValue(fila())
+    await leerPaquete(clave, new Date('2026-12-29T12:00:00Z')); await leerPaquete(clave, new Date('2026-12-29T12:00:00Z'))
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('logos en Storage', () => {
+  const ok = 'https://abcdefghijklmnopqrst.supabase.co/storage/v1/object/public/demo-fotos/9f1c2d3e-aaaa-bbbb/logo-0123456789abcdef.png'
+  const base = { v: 1, giro: 'base', nombre: 'Casa Prueba', color: '#aa3300', historia: '', ficha: {}, fotos: [] }
+  it('acepta solo direcciones del bucket demo-fotos con el nombre que pone AxOps', () => {
+    expect(logoValido(ok)).toBe(true)
+    expect(logoValido(ok.replace('.png', '.webp'))).toBe(true)
+    for (const mala of [ok.replace('https://', 'http://'), ok.replace('demo-fotos', 'otro-bucket'), ok.replace('.supabase.co', '.malo.com'), ok.replace('logo-0123456789abcdef', 'foto'), ok + '?x=1', ok.replace('.png', '.svg'), 'https://evil.test/a.png', 'javascript:alert(1)'])
+      expect(logoValido(mala), mala).toBe(false)
+  })
+  it('un paquete con el logo por dirección se valida y conserva su dirección', () => {
+    expect(sanearPaquete({ ...base, logo: ok })?.logo).toBe(ok)
+    expect(sanearPaquete({ ...base, logo: ok, logoClaro: ok.replace('.png', '.jpg') })?.logoClaro).toContain('.jpg')
+    expect(sanearPaquete({ ...base, logo: 'https://evil.test/a.png' })).toBeNull()
+  })
+  it('el logo por dirección no se decodifica como imagen (se manda a su dirección)', () => {
+    const p = sanearPaquete({ ...base, logo: ok })!
+    expect(logoComoImagen(p)).toBeNull()
+  })
+})
+
+describe('logo del demo en pantalla', () => {
+  const url = 'https://abcdefghijklmnopqrst.supabase.co/storage/v1/object/public/demo-fotos/9f1c2d3e-aaaa-bbbb/logo-0123456789abcdef.png'
+  const paquete = (logo: string) => sanearPaquete({ v: 1, giro: 'base', nombre: 'Casa Prueba', color: '#aa3300', logo, historia: '', ficha: {}, fotos: [] }) as PaqueteDemo
+  it('un logo ya subido a Storage se pide directo a su dirección', () => {
+    const { container } = render(<DemoProvider paquete={paquete(url)}><Logo /></DemoProvider>)
+    expect(container.querySelector('img')?.getAttribute('src')).toBe(url)
+  })
+  it('un logo incrustado se sigue pidiendo a /api/demo/logo', () => {
+    const { container } = render(<DemoProvider paquete={paquete('data:image/png;base64,iVBORw0KGgo=')}><Logo /></DemoProvider>)
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/api/demo/logo')
   })
 })

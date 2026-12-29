@@ -16,5 +16,5 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ clav
   const lectura = await leerPaqueteLocal(clave)
   if (lectura.estado === 'error') return new NextResponse(null, { status: 503 })
   if (lectura.estado !== 'ok') return new NextResponse(null, { status: 404 })
-  return NextResponse.json({ paquete: lectura.paquete }, { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } })
+  return NextResponse.json({ paquete: lectura.paquete }, { headers: { 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=60', 'x-robots-tag': 'noindex' } })
 }

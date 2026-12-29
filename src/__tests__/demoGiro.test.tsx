@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { leerPaquete, rutaDeGiro, sanearPaquete } from '@/lib/demoPaquete'
+import { leerPaquete, rutaDeGiro, sanearPaquete, vaciarMemoriaDePaquetes } from '@/lib/demoPaquete'
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
 
@@ -28,7 +28,7 @@ describe('giro del demo de un prospecto', () => {
 
 describe('despliegues de giro sin la llave secreta', () => {
   const fetchMock = vi.fn()
-  beforeEach(() => { vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset(); vi.stubEnv('DEMOS_SUPABASE_URL', ''); vi.stubEnv('DEMOS_SUPABASE_SECRET_KEY', '') })
+  beforeEach(() => { vaciarMemoriaDePaquetes(); vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset(); vi.stubEnv('DEMOS_SUPABASE_URL', ''); vi.stubEnv('DEMOS_SUPABASE_SECRET_KEY', '') })
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals() })
 
   it('piden el paquete a la raíz de producción y lo validan', async () => {
@@ -43,13 +43,14 @@ describe('despliegues de giro sin la llave secreta', () => {
   it('el origen se puede cambiar con DEMOS_ORIGEN; solo https', async () => {
     vi.stubEnv('DEMOS_ORIGEN', 'https://demos.otro.test/'); fetchMock.mockResolvedValue(resp({ paquete: bueno() }))
     await leerPaquete(CLAVE); expect(fetchMock.mock.calls[0][0]).toBe(`https://demos.otro.test/api/demo/paquete/${CLAVE}`)
-    fetchMock.mockClear(); vi.stubEnv('DEMOS_ORIGEN', 'http://inseguro.test'); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'error' }); expect(fetchMock).not.toHaveBeenCalled()
+    fetchMock.mockClear(); vaciarMemoriaDePaquetes(); vi.stubEnv('DEMOS_ORIGEN', 'http://inseguro.test'); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'error' }); expect(fetchMock).not.toHaveBeenCalled()
   })
   it('404 = no existe; fallo o respuesta dañada = error / no existe, nunca se rompe', async () => {
+    // Cada caso parte sin copia en memoria (aquí se prueba la lectura, no la caché).
     fetchMock.mockResolvedValue(resp(null, false, 404)); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'no_existe' })
-    fetchMock.mockResolvedValue(resp(null, false, 503)); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'error' })
-    fetchMock.mockRejectedValue(new Error('red')); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'error' })
-    fetchMock.mockResolvedValue(resp({ paquete: { v: 1, nombre: 'X' } })); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'no_existe' })
+    vaciarMemoriaDePaquetes(); fetchMock.mockResolvedValue(resp(null, false, 503)); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'error' })
+    vaciarMemoriaDePaquetes(); fetchMock.mockRejectedValue(new Error('red')); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'error' })
+    vaciarMemoriaDePaquetes(); fetchMock.mockResolvedValue(resp({ paquete: { v: 1, nombre: 'X' } })); expect(await leerPaquete(CLAVE)).toEqual({ estado: 'no_existe' })
   })
   it('una clave inválida no pregunta nada', async () => {
     expect(await leerPaquete('../../x')).toEqual({ estado: 'error' }); expect(fetchMock).not.toHaveBeenCalled()
@@ -65,9 +66,9 @@ describe('ruta /api/demo/paquete/<clave> (la raíz sirve el paquete a los giros)
     const { GET } = await import('@/app/api/demo/paquete/[clave]/route')
     return GET(new NextRequest(`http://localhost/api/demo/paquete/${clave}`), { params: Promise.resolve({ clave }) })
   }
-  it('demo vigente: devuelve el paquete ya validado, sin guardar en caché', async () => {
+  it('demo vigente: devuelve el paquete ya validado, con caché de 5 minutos en el CDN', async () => {
     fetchMock.mockResolvedValue(resp([{ paquete: bueno({ giro: 'grano' }), abierto_veces: 2 }]))
-    const res = await pedir(CLAVE); expect(res.status).toBe(200); expect(res.headers.get('cache-control')).toBe('no-store')
+    const res = await pedir(CLAVE); expect(res.status).toBe(200); expect(res.headers.get('cache-control')).toBe('public, max-age=0, s-maxage=300, stale-while-revalidate=60')
     const j = await res.json(); expect(j.paquete.giro).toBe('grano'); expect(j.paquete.nombre).toBe('Tacos El Faro'); expect(j.abiertoVeces).toBeUndefined()
     expect(fetchMock.mock.calls.every((c) => !c[1]?.method || c[1].method === 'GET')).toBe(true) // no cuenta aperturas
   })
