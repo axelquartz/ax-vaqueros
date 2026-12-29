@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self), payment=(self)' },
         { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
       ],
+    }, {
+      // El comparador de estilos (solo sitio de demos) muestra /previa dentro de /previa/comparar, del mismo sitio: solo ahí se permite el marco.
+      source: '/previa/:path*',
+      headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
+    }, {
+      source: '/previa',
+      headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
     }]
   },
   turbopack: {

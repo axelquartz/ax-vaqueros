@@ -35,3 +35,14 @@ describe('logo según el estilo', () => {
     expect(logoDelPaquete({ ...p })).toBe('ORIGINAL'); expect(logoDelPaquete({ logo: 'X', estilo: 'mesa' })).toBe('X')
   })
 })
+
+describe('partes del hash de la vista previa', () => {
+  it('lee el paquete, el estilo forzado y el sugerido, y descarta lo inválido', async () => {
+    const { partesDeHash } = await import('@/lib/previaDemo')
+    expect(partesDeHash('#p=abc_-123&e=oscuro&s=cafe')).toEqual({ p: 'abc_-123', e: 'oscuro', s: 'cafe' })
+    expect(partesDeHash('#p=abc')).toEqual({ p: 'abc', e: null, s: null })
+    expect(partesDeHash('#p=abc&e=<script>')?.e).toBeNull()
+    expect(partesDeHash('#p=ab c')).toBeNull()
+    expect(partesDeHash('')).toBeNull()
+  })
+})
