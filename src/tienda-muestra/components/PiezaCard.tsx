@@ -9,12 +9,15 @@ export function PiezaCard({ pieza, retraso = 0, className = '' }: { pieza: Pieza
     <Link href={`/tienda-muestra/pieza/${pieza.id}`} className={`axj-rise group block ${className}`} style={{ animationDelay: `${retraso}ms` }}>
       <div className="relative">
         <Foto src={rutaFoto(pieza, 'producto')} alt={pieza.fotos.producto} className="aspect-[3/4]" />
-        <Foto src={rutaFoto(pieza, 'puesta')} alt={pieza.fotos.puesta} className="absolute inset-0 aspect-[3/4] opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100" />
+        {/* Segunda foto: va en su propia capa absoluta (la capa, no la foto, lleva la posición), así no ocupa lugar en la tarjeta y solo cambia con la opacidad al pasar el cursor. */}
+        <div aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <Foto src={rutaFoto(pieza, 'puesta')} alt={pieza.fotos.puesta} className="h-full w-full" />
+        </div>
         <span className="absolute right-0 top-0 translate-y-1 bg-foreground px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-inverse opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">Ver pieza</span>
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-3">
+      <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
         <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-foreground">{pieza.nombre}</h3>
-        <p className="shrink-0 text-sm font-semibold text-foreground">{hayVariasTarifas(pieza) ? 'Desde ' : ''}{mx(precioDesde(pieza))}</p>
+        <p className="text-sm font-semibold text-foreground sm:shrink-0">{hayVariasTarifas(pieza) ? 'Desde ' : ''}{mx(precioDesde(pieza))}</p>
       </div>
     </Link>
   )
