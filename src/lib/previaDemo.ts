@@ -4,6 +4,7 @@
  * Nada se guarda en la nube y la liga no sirve para nadie más (no hay clave ni registro).
  */
 import { sanearPaquete, type PaqueteDemo } from '@/lib/demoPaquete'
+import { estiloValido } from '@/lib/estilos'
 
 /** Tope de lo que se descomprime (el paquete real pesa unos cientos de KB como mucho). */
 const MAX_BYTES = 6_000_000
@@ -31,9 +32,20 @@ async function gunzip(bytes: Uint8Array): Promise<string> {
   return new TextDecoder().decode(todo)
 }
 
-/** Lee el hash (#p=<base64url de gzip de JSON>) y devuelve el paquete ya validado, o null si no sirve. */
+/** Partes del hash: #p=<paquete>[&e=<estilo que se fuerza>][&s=<estilo sugerido, solo para rotular el comparador>]. */
+export function partesDeHash(hash: string): { p: string; e: ReturnType<typeof estiloValido>; s: ReturnType<typeof estiloValido> } | null {
+  const q = new URLSearchParams(hash.replace(/^#/, ''))
+  const p = q.get('p') ?? ''
+  if (!/^[A-Za-z0-9_-]+$/.test(p)) return null
+  return { p, e: estiloValido(q.get('e')), s: estiloValido(q.get('s')) }
+}
+
+/** Lee el hash y devuelve el paquete ya validado (con el estilo forzado de &e= si viene), o null si no sirve. */
 export async function paqueteDeHash(hash: string): Promise<PaqueteDemo | null> {
-  const m = /^#?p=([A-Za-z0-9_-]+)$/.exec(hash)
-  if (!m) return null
-  try { return sanearPaquete(JSON.parse(await gunzip(deBase64Url(m[1])))) } catch { return null }
+  const h = partesDeHash(hash)
+  if (!h) return null
+  try {
+    const paquete = sanearPaquete(JSON.parse(await gunzip(deBase64Url(h.p))))
+    return paquete && h.e ? { ...paquete, estilo: h.e } : paquete
+  } catch { return null }
 }
