@@ -13,10 +13,10 @@ export function PiezaCard({ pieza, retraso = 0, className = '' }: { pieza: Pieza
         <div aria-hidden className="absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 group-focus-visible:opacity-100">
           <Foto src={rutaFoto(pieza, 'puesta')} alt={pieza.fotos.puesta} className="h-full w-full" />
         </div>
-        <span className="absolute right-0 top-0 translate-y-1 bg-foreground px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-inverse opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">Ver pieza</span>
+        <span className="absolute right-0 top-0 translate-y-1 bg-foreground px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-inverse opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">Ver pieza</span>
       </div>
       <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-        <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-foreground">{pieza.nombre}</h3>
+        <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-foreground underline-offset-4 group-hover:underline group-focus-visible:underline">{pieza.nombre}</h3>
         <p className="text-sm font-semibold text-foreground sm:shrink-0">{hayVariasTarifas(pieza) ? 'Desde ' : ''}{mx(precioDesde(pieza))}</p>
       </div>
     </Link>

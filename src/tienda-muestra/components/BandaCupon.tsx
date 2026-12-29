@@ -11,7 +11,7 @@ export function BandaCupon() {
   const aplicar = useAplicarCupon()
   const [listo, setListo] = useState(false)
   return (
-    <section aria-label="Cupón de ejemplo" className="grid bg-foreground text-inverse md:grid-cols-2">
+    <section aria-label="Cupón de ejemplo" className="axj-oscuro grid bg-foreground text-inverse md:grid-cols-2">
       <Foto src="/images/tienda-muestra/portada-mano.webp" alt="Una mano junto a un brazalete de oro y un collar de perlas sobre lino" posicion="center" className="aspect-[16/10] md:aspect-auto md:min-h-[34rem]" />
       <div className="flex flex-col justify-center gap-7 px-7 py-14 sm:px-14 lg:px-20">
         <p className={`${ETIQUETA} !text-inverse/70`}>Cupón de ejemplo</p>

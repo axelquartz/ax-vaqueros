@@ -58,7 +58,7 @@ export function PopupDescuento() {
       <div role="dialog" aria-modal="true" aria-labelledby="popup-titulo" className="axj-pop relative grid max-h-[92vh] w-full max-w-3xl overflow-y-auto bg-background sm:grid-cols-[0.9fr_1.1fr]">
         <Foto src="/images/tienda-muestra/portada-duo.webp" alt="Dos mujeres de espaldas, con un arete de ágata y un collar de media luna" posicion="72% center" className="hidden aspect-auto min-h-[26rem] sm:block" />
         <div className="relative space-y-6 px-7 py-10 sm:px-10 sm:py-14">
-          <button type="button" onClick={cerrar} aria-label="Cerrar" className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center text-xl text-secondary transition-colors hover:text-foreground">×</button>
+          <button type="button" onClick={cerrar} aria-label="Cerrar" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center text-2xl text-secondary transition-colors hover:text-foreground">×</button>
           <p className={ETIQUETA}>Cupón de ejemplo</p>
           <h2 id="popup-titulo" className={`${TITULO} text-5xl`}>10% en tus piezas</h2>
           <p className="text-sm leading-relaxed text-secondary">Usa el cupón de esta tienda de muestra y mira cómo se descuenta en tu carrito. No pedimos ningún dato.</p>
@@ -71,7 +71,7 @@ export function PopupDescuento() {
               <button type="button" onClick={cerrar} className={BTN_LINEA}>No, gracias</button>
             </div>
           )}
-          <p className="text-[11px] text-muted">Es una tienda de muestra: no se vende ni se cobra nada. <span className={ENLACE}>Cupón y precios de ejemplo.</span></p>
+          <p className="text-xs text-secondary">Es una tienda de muestra: no se vende ni se cobra nada. <span className={ENLACE}>Cupón y precios de ejemplo.</span></p>
         </div>
       </div>
     </div>

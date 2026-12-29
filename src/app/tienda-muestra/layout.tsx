@@ -4,7 +4,7 @@ import { Jost } from 'next/font/google'
 import { IS_DEMO } from '@/lib/demo'
 import brand from '@/tienda-muestra/data/brand.json'
 import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
-import { BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
+import { AvisoAgregado, BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
 import { PopupDescuento } from '@/tienda-muestra/components/PopupDescuento'
 
 /** Geométrica al estilo Futura (Jost), con negritas para títulos; solo se carga en esta ruta. */
@@ -28,7 +28,7 @@ const TEMA = {
 } as React.CSSProperties
 
 /** Entrada suave (subir 10 px y aparecer) y nada de movimiento si la persona pidió reducirlo. */
-const CSS = '@keyframes axj-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.axj-rise{animation:axj-rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes axj-fade{from{opacity:0}to{opacity:1}}.axj-fade{animation:axj-fade .8s ease both}@keyframes axj-kb{from{transform:scale(1)}to{transform:scale(1.07)}}.axj-kb img{animation:axj-kb 26s ease-in-out infinite alternate}@keyframes axj-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}.axj-marquee{animation:axj-marquee 42s linear infinite}.axj-marquee:hover{animation-play-state:paused}.axj-reveal{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.axj-reveal[data-oculto=true]{opacity:0;transform:translateY(28px)}@keyframes axj-pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}.axj-pop{animation:axj-pop .7s cubic-bezier(.2,.7,.2,1) both}@media (prefers-reduced-motion:reduce){.axj-rise,.axj-fade,.axj-pop,.axj-marquee,.axj-kb img{animation:none}.axj-reveal{transition:none}.axj-reveal[data-oculto=true]{opacity:1;transform:none}}'
+const CSS = '@keyframes axj-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.axj-rise{animation:axj-rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes axj-fade{from{opacity:0}to{opacity:1}}.axj-fade{animation:axj-fade .8s ease both}@keyframes axj-kb{from{transform:scale(1)}to{transform:scale(1.07)}}.axj-kb img{animation:axj-kb 26s ease-in-out infinite alternate}@keyframes axj-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}.axj-marquee{animation:axj-marquee 42s linear infinite}.axj-marquee:hover{animation-play-state:paused}.axj-reveal{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.axj-reveal[data-oculto=true]{opacity:0;transform:translateY(28px)}@keyframes axj-pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}.axj-pop{animation:axj-pop .7s cubic-bezier(.2,.7,.2,1) both}@keyframes axj-bump{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}.axj-bump{animation:axj-bump .5s ease-out}.axj-root :focus-visible{outline:2px solid #1F1B17;outline-offset:3px}.axj-root .axj-oscuro :focus-visible,.axj-root .axj-oscuro:focus-visible{outline-color:#F5F1EA}@media (prefers-reduced-motion:reduce){.axj-rise,.axj-fade,.axj-pop,.axj-bump,.axj-marquee,.axj-kb img{animation:none}.axj-reveal{transition:none}.axj-reveal[data-oculto=true]{opacity:1;transform:none}}'
 
 /** Solo existe en el sitio de demos: en la tienda real responde 404, como /previa. */
 export default function TiendaMuestraLayout({ children }: { children: React.ReactNode }) {
@@ -37,13 +37,14 @@ export default function TiendaMuestraLayout({ children }: { children: React.Reac
     <>
       {/* Aquí no aplica la cinta de recorridos del demo de restaurante, y el fondo de la página es el de la tienda. */}
       <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${p.fondo}}${CSS}` }} />
-      <div style={TEMA} className={`${serif.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
+      <div style={TEMA} className={`axj-root ${serif.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <CarritoProvider>
           <BarraMuestra />
           <Encabezado />
           <main className="py-10 sm:py-14">{children}</main>
           <Pie />
           <CarritoFlotante />
+          <AvisoAgregado />
           <PopupDescuento />
         </CarritoProvider>
       </div>
