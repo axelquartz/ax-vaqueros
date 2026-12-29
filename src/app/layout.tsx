@@ -7,6 +7,7 @@ import { HostBadgeInset } from '@/components/layout/HostBadgeInset'
 import { DemoBanner } from '@/components/layout/DemoBanner'
 import { DemoShell } from '@/components/layout/DemoShell'
 import { IS_DEMO } from '@/lib/demo'
+import { SOLO_JOYAS } from '@/lib/soloJoyas'
 import marcaJson from '@/data/brand.json'
 import business from '@/data/business.json'
 import { cssDeMarca, type Marca } from '@/lib/brand'
@@ -49,7 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <HostBadgeInset />
         <CartProvider>
           {/* Solo en el sitio de demos: la marca del prospecto (cookie de la visita) se aplica a todo el sitio. El sitio real no pasa por aquí. */}
-          {IS_DEMO ? <Suspense fallback={<DemoBanner giros={false} />}><DemoShell>{children}</DemoShell></Suspense> : children}
+          {/* En el despliegue aparte de Ax Joyas no hay demos de prospectos: sin la cookie y la lectura por visita, las páginas se sirven estáticas desde el CDN. */}
+          {IS_DEMO && !SOLO_JOYAS ? <Suspense fallback={<DemoBanner giros={false} />}><DemoShell>{children}</DemoShell></Suspense> : children}
         </CartProvider>
       </body>
     </html>

@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useOrders } from '@/hooks/useOrders'
 import { useNegocio } from '@/lib/demoCliente'
 import { COMISION_APPS_PCT, resumenSemanal, semanaCompleta, textoCompartir } from '@/lib/orders/ahorro'
 import hours from '@/data/hours.json'
 
+const sinSuscripcion = () => () => {}
 const mx = (n: number) => `$${Math.round(n).toLocaleString('es-MX')}`
 const CLAVE = 'ax_comision_apps'
 
@@ -17,10 +18,14 @@ export function ResumenSemanal() {
   const orders = useOrders()
   const negocio = useNegocio()
   const [pct, setPct] = useState(COMISION_APPS_PCT)
+  // Leer lo guardado en el navegador solo se puede después de montar (en el servidor no existe): por eso va en un efecto.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { try { const v = Number(localStorage.getItem(CLAVE)); if (v >= 5 && v <= 40) setPct(v) } catch { /* sin almacenamiento */ } }, [])
   const cambiar = (v: number) => { const n = Math.min(40, Math.max(5, Math.round(v) || COMISION_APPS_PCT)); setPct(n); try { localStorage.setItem(CLAVE, String(n)) } catch { /* nada */ } }
 
-  const r = useMemo(() => resumenSemanal(orders, semanaCompleta(Date.now(), hours.timezone), pct), [orders, pct])
+  // La hora se lee con useSyncExternalStore (redondeada al minuto, para que sea estable): así no se lee la hora durante el prerender del servidor.
+  const ahora = useSyncExternalStore(sinSuscripcion, () => Math.floor(Date.now() / 60_000) * 60_000, () => 0)
+  const r = useMemo(() => resumenSemanal(orders, semanaCompleta(ahora, hours.timezone), pct), [orders, pct, ahora])
   const compartir = () => window.open(`https://wa.me/?text=${encodeURIComponent(textoCompartir(r, negocio.name))}`, '_blank', 'noopener')
 
   return (

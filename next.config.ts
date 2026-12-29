@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { existsSync } from "node:fs";
+import { SOLO_JOYAS, reglasSoloJoyas } from "./src/lib/soloJoyas";
 
 /**
  * Pieles del demo (solo con NEXT_PUBLIC_DEMO_MODE=1 y DEMO_SKIN=brasa|grano|dulce|jukino|petacon|monchoso|base): reemplazan en
@@ -27,6 +28,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Solo en el despliegue aparte de Ax Joyas (NEXT_PUBLIC_SOLO_JOYAS=1): la portada es la tienda y las rutas de restaurante regresan a ella.
+  async rewrites() { return SOLO_JOYAS ? { beforeFiles: reglasSoloJoyas().reescrituras, afterFiles: [], fallback: [] } : [] },
+  async redirects() { return SOLO_JOYAS ? reglasSoloJoyas().redirecciones : [] },
   async headers() {
     return [{
       source: '/:path*',

@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: `${brand.nombre} · tienda de muestra`,
   description: 'Tienda de muestra hecha por Ax Robles. No vende productos reales.',
   robots: { index: false, follow: false, nocache: true },
+  // Icono propio (el del restaurante que trae el sitio por defecto no corresponde aquí).
+  icons: { icon: [{ url: '/images/tienda-muestra/icono.svg', type: 'image/svg+xml' }], apple: [{ url: '/images/tienda-muestra/icono-180.png', sizes: '180x180' }] },
 }
 
 const p = brand.paleta
