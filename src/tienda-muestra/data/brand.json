@@ -1,0 +1,25 @@
+{
+  "_aviso": "Marca provisional e inventada para una tienda de muestra. No existe como negocio.",
+  "nombre": "Ax Joyas",
+  "lema": "Joyería y accesorios artesanales",
+  "descripcion": "Aretes, collares, pulseras y bolsas hechos a mano. Todo lo que ves aquí es de muestra.",
+  "paleta": {
+    "fondo": "#FAF7F2",
+    "superficie": "#FFFFFF",
+    "tinta": "#2B2521",
+    "tintaSuave": "#5E544B",
+    "linea": "#E2D9CB",
+    "acento": "#8B5E3C"
+  },
+  "tipografia": {
+    "titulos": "Fraunces",
+    "texto": "Instrument Sans"
+  },
+  "logo": null,
+  "cta": {
+    "texto": "Quiero una tienda así",
+    "url": "https://axrobles.com/"
+  },
+  "barra": "Tienda de muestra hecha por Ax Robles. No vende productos reales.",
+  "etiquetaFoto": "Foto de muestra"
+}

@@ -1,0 +1,437 @@
+{
+  "colecciones": [
+    {
+      "id": "aretes",
+      "nombre": "Aretes",
+      "descripcion": "Gotas, aros y piedras para todos los días."
+    },
+    {
+      "id": "collares",
+      "nombre": "Collares",
+      "descripcion": "Dijes simples y piedras rodadas."
+    },
+    {
+      "id": "pulseras",
+      "nombre": "Pulseras",
+      "descripcion": "Cuerdas, cuentas y brazaletes."
+    },
+    {
+      "id": "bolsas",
+      "nombre": "Bolsas",
+      "descripcion": "Mini, tote y cruzada."
+    }
+  ],
+  "piezas": [
+    {
+      "id": "aretes-gota",
+      "coleccion": "aretes",
+      "nombre": "Aretes Gota",
+      "descripcion": "Aretes de gota liviana, de forma simple y acabado pulido. Cierre de gancho.",
+      "materiales": [
+        "Latón con baño de oro",
+        "Plata 925"
+      ],
+      "medidas": "3.2 cm de largo × 1.1 cm de ancho",
+      "pesoG": 9,
+      "tipoVariante": "material",
+      "variantes": [
+        {
+          "id": "laton",
+          "etiqueta": "Latón con baño de oro",
+          "precio": 390,
+          "existencias": 8
+        },
+        {
+          "id": "plata",
+          "etiqueta": "Plata 925",
+          "precio": 590,
+          "existencias": 3
+        }
+      ],
+      "fotos": {
+        "sola": "Aretes Gota sobre fondo liso",
+        "puesta": "Aretes Gota puestos en una oreja",
+        "empaque": "Aretes Gota en su empaque de regalo"
+      }
+    },
+    {
+      "id": "aretes-aro",
+      "coleccion": "aretes",
+      "nombre": "Aros Martillados",
+      "descripcion": "Aros de textura martillada a mano, ligeros y fáciles de combinar. Cierre de presión.",
+      "materiales": [
+        "Latón"
+      ],
+      "medidas": "3 cm de diámetro",
+      "pesoG": 11,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "dorado",
+          "etiqueta": "Dorado",
+          "precio": 320,
+          "existencias": 12
+        },
+        {
+          "id": "plateado",
+          "etiqueta": "Plateado",
+          "precio": 320,
+          "existencias": 6
+        },
+        {
+          "id": "cobre",
+          "etiqueta": "Cobre",
+          "precio": 340,
+          "existencias": 0
+        }
+      ],
+      "fotos": {
+        "sola": "Aros Martillados sobre fondo liso",
+        "puesta": "Aros Martillados puestos en una oreja",
+        "empaque": "Aros Martillados en su empaque de regalo"
+      }
+    },
+    {
+      "id": "aretes-agata",
+      "coleccion": "aretes",
+      "nombre": "Aretes de Ágata",
+      "descripcion": "Aretes con una piedra de ágata en forma ovalada, engarzada en latón. Cada piedra tiene vetas distintas.",
+      "materiales": [
+        "Ágata natural",
+        "Latón"
+      ],
+      "medidas": "2.8 cm de largo × 1.4 cm de ancho",
+      "pesoG": 8,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "verde",
+          "etiqueta": "Verde",
+          "precio": 450,
+          "existencias": 4
+        },
+        {
+          "id": "azul",
+          "etiqueta": "Azul",
+          "precio": 450,
+          "existencias": 7
+        }
+      ],
+      "fotos": {
+        "sola": "Aretes de Ágata sobre fondo liso",
+        "puesta": "Aretes de Ágata puestos en una oreja",
+        "empaque": "Aretes de Ágata en su empaque de regalo"
+      }
+    },
+    {
+      "id": "collar-luna",
+      "coleccion": "collares",
+      "nombre": "Collar Luna",
+      "descripcion": "Collar con un dije de media luna lisa. Cadena ajustable con cierre de argolla.",
+      "materiales": [
+        "Latón con baño de oro"
+      ],
+      "medidas": "Dije de 1.8 cm",
+      "pesoG": 14,
+      "tipoVariante": "largo",
+      "variantes": [
+        {
+          "id": "40",
+          "etiqueta": "40 cm",
+          "precio": 520,
+          "existencias": 6
+        },
+        {
+          "id": "45",
+          "etiqueta": "45 cm",
+          "precio": 560,
+          "existencias": 3
+        },
+        {
+          "id": "50",
+          "etiqueta": "50 cm",
+          "precio": 600,
+          "existencias": 5
+        }
+      ],
+      "fotos": {
+        "sola": "Collar Luna sobre fondo liso",
+        "puesta": "Collar Luna puesto en un cuello",
+        "empaque": "Collar Luna en su empaque de regalo"
+      }
+    },
+    {
+      "id": "collar-piedra",
+      "coleccion": "collares",
+      "nombre": "Collar Piedra Rodada",
+      "descripcion": "Collar con una piedra rodada pulida, de forma irregular y suave al tacto.",
+      "materiales": [
+        "Piedra natural",
+        "Latón",
+        "Plata 925"
+      ],
+      "medidas": "Piedra de 2.2 cm; cadena de 45 cm",
+      "pesoG": 22,
+      "tipoVariante": "material",
+      "variantes": [
+        {
+          "id": "laton",
+          "etiqueta": "Latón",
+          "precio": 480,
+          "existencias": 9
+        },
+        {
+          "id": "plata",
+          "etiqueta": "Plata 925",
+          "precio": 720,
+          "existencias": 2
+        }
+      ],
+      "fotos": {
+        "sola": "Collar Piedra Rodada sobre fondo liso",
+        "puesta": "Collar Piedra Rodada puesto en un cuello",
+        "empaque": "Collar Piedra Rodada en su empaque de regalo"
+      }
+    },
+    {
+      "id": "collar-cuentas",
+      "coleccion": "collares",
+      "nombre": "Collar de Cuentas",
+      "descripcion": "Collar de cuentas de madera y barro, anudado a mano. Se pasa por la cabeza.",
+      "materiales": [
+        "Cuentas de madera",
+        "Cuentas de barro",
+        "Hilo de algodón"
+      ],
+      "medidas": "Largo de 48 cm",
+      "pesoG": 30,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "natural",
+          "etiqueta": "Natural",
+          "precio": 410,
+          "existencias": 10
+        },
+        {
+          "id": "terracota",
+          "etiqueta": "Terracota",
+          "precio": 410,
+          "existencias": 5
+        }
+      ],
+      "fotos": {
+        "sola": "Collar de Cuentas sobre fondo liso",
+        "puesta": "Collar de Cuentas puesto en un cuello",
+        "empaque": "Collar de Cuentas en su empaque de regalo"
+      }
+    },
+    {
+      "id": "pulsera-cuerda",
+      "coleccion": "pulseras",
+      "nombre": "Pulsera de Cuerda",
+      "descripcion": "Pulsera de cuerda trenzada con un dije pequeño. Nudo corredizo ajustable.",
+      "materiales": [
+        "Cuerda de algodón",
+        "Latón"
+      ],
+      "medidas": "Ajustable de 15 a 20 cm",
+      "pesoG": 7,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "negro",
+          "etiqueta": "Negro",
+          "precio": 240,
+          "existencias": 14
+        },
+        {
+          "id": "arena",
+          "etiqueta": "Arena",
+          "precio": 240,
+          "existencias": 9
+        },
+        {
+          "id": "terracota",
+          "etiqueta": "Terracota",
+          "precio": 240,
+          "existencias": 4
+        }
+      ],
+      "fotos": {
+        "sola": "Pulsera de Cuerda sobre fondo liso",
+        "puesta": "Pulsera de Cuerda puesta en una muñeca",
+        "empaque": "Pulsera de Cuerda en su empaque de regalo"
+      }
+    },
+    {
+      "id": "pulsera-brazalete",
+      "coleccion": "pulseras",
+      "nombre": "Brazalete Abierto",
+      "descripcion": "Brazalete abierto de una sola pieza, con los extremos redondeados. Se ajusta con la mano.",
+      "materiales": [
+        "Latón",
+        "Plata 925"
+      ],
+      "medidas": "6 cm de diámetro; 0.8 cm de ancho",
+      "pesoG": 28,
+      "tipoVariante": "material",
+      "variantes": [
+        {
+          "id": "laton",
+          "etiqueta": "Latón",
+          "precio": 380,
+          "existencias": 7
+        },
+        {
+          "id": "plata",
+          "etiqueta": "Plata 925",
+          "precio": 640,
+          "existencias": 4
+        }
+      ],
+      "fotos": {
+        "sola": "Brazalete Abierto sobre fondo liso",
+        "puesta": "Brazalete Abierto puesto en una muñeca",
+        "empaque": "Brazalete Abierto en su empaque de regalo"
+      }
+    },
+    {
+      "id": "pulsera-cuentas",
+      "coleccion": "pulseras",
+      "nombre": "Pulsera de Cuentas",
+      "descripcion": "Pulsera elástica de cuentas de vidrio y piedra, en tonos tierra.",
+      "materiales": [
+        "Cuentas de vidrio",
+        "Piedra natural",
+        "Hilo elástico"
+      ],
+      "medidas": "Disponible en tres largos",
+      "pesoG": 18,
+      "tipoVariante": "largo",
+      "variantes": [
+        {
+          "id": "15",
+          "etiqueta": "Chica · 15 cm",
+          "precio": 290,
+          "existencias": 5
+        },
+        {
+          "id": "17",
+          "etiqueta": "Mediana · 17 cm",
+          "precio": 290,
+          "existencias": 8
+        },
+        {
+          "id": "19",
+          "etiqueta": "Grande · 19 cm",
+          "precio": 310,
+          "existencias": 3
+        }
+      ],
+      "fotos": {
+        "sola": "Pulsera de Cuentas sobre fondo liso",
+        "puesta": "Pulsera de Cuentas puesta en una muñeca",
+        "empaque": "Pulsera de Cuentas en su empaque de regalo"
+      }
+    },
+    {
+      "id": "bolsa-mini",
+      "coleccion": "bolsas",
+      "nombre": "Bolsa Mini",
+      "descripcion": "Bolsa pequeña con cierre de broche y correa ajustable. Cabe lo básico del día.",
+      "materiales": [
+        "Cuero vegetal",
+        "Forro de algodón",
+        "Herrajes de latón"
+      ],
+      "medidas": "18 × 13 × 5 cm; correa de hasta 110 cm",
+      "pesoG": 280,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "arena",
+          "etiqueta": "Arena",
+          "precio": 890,
+          "existencias": 6
+        },
+        {
+          "id": "cafe",
+          "etiqueta": "Café",
+          "precio": 890,
+          "existencias": 3
+        }
+      ],
+      "fotos": {
+        "sola": "Bolsa Mini sobre fondo liso",
+        "puesta": "Bolsa Mini colgada de una mano",
+        "empaque": "Bolsa Mini en su empaque de regalo"
+      }
+    },
+    {
+      "id": "bolsa-tote",
+      "coleccion": "bolsas",
+      "nombre": "Bolsa Tote",
+      "descripcion": "Bolsa grande de asas largas, con un bolsillo interior. Pensada para el día a día.",
+      "materiales": [
+        "Lona de algodón",
+        "Asas de cuero vegetal"
+      ],
+      "medidas": "38 × 34 × 12 cm; asas de 60 cm",
+      "pesoG": 520,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "natural",
+          "etiqueta": "Natural",
+          "precio": 1150,
+          "existencias": 6
+        },
+        {
+          "id": "negro",
+          "etiqueta": "Negro",
+          "precio": 1150,
+          "existencias": 5
+        }
+      ],
+      "fotos": {
+        "sola": "Bolsa Tote sobre fondo liso",
+        "puesta": "Bolsa Tote colgada de una mano",
+        "empaque": "Bolsa Tote en su empaque de regalo"
+      }
+    },
+    {
+      "id": "bolsa-cruzada",
+      "coleccion": "bolsas",
+      "nombre": "Bolsa Cruzada",
+      "descripcion": "Bolsa mediana con solapa y correa cruzada, con un bolsillo exterior.",
+      "materiales": [
+        "Cuero vegetal",
+        "Forro de algodón",
+        "Herrajes de latón"
+      ],
+      "medidas": "24 × 18 × 7 cm; correa de hasta 120 cm",
+      "pesoG": 410,
+      "tipoVariante": "color",
+      "variantes": [
+        {
+          "id": "miel",
+          "etiqueta": "Miel",
+          "precio": 980,
+          "existencias": 4
+        },
+        {
+          "id": "negro",
+          "etiqueta": "Negro",
+          "precio": 980,
+          "existencias": 8
+        }
+      ],
+      "fotos": {
+        "sola": "Bolsa Cruzada sobre fondo liso",
+        "puesta": "Bolsa Cruzada colgada de una mano",
+        "empaque": "Bolsa Cruzada en su empaque de regalo"
+      }
+    }
+  ]
+}
