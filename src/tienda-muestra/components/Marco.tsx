@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import brand from '@/tienda-muestra/data/brand.json'
 import { catalogo, mx } from '@/tienda-muestra/lib/catalogo'
 import { useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
+import { Logo } from '@/tienda-muestra/components/Logo'
 import { BTN_CHICO, BTN_LINEA, ENLACE, ETIQUETA } from '@/tienda-muestra/estilos'
 
 export const BotonCta = ({ chico = false, className = '' }: { chico?: boolean; className?: string }) => (
@@ -21,7 +22,7 @@ export function Encabezado() {
   return (
     <header className="mx-auto max-w-[1680px] px-5 pt-6 sm:px-10 lg:px-14">
       <div className="flex items-center justify-between gap-3">
-        <Link href="/tienda-muestra" className="whitespace-nowrap font-display text-[1.6rem] font-extrabold uppercase leading-none tracking-[0.16em] text-foreground sm:text-4xl">{brand.nombre}</Link>
+        <Link href="/tienda-muestra" aria-label={`${brand.nombre}, inicio`} className="whitespace-nowrap"><Logo /></Link>
         <div className="flex items-center gap-3 sm:gap-6">
           <BotonCta chico className="max-sm:!hidden" />
           <Link href="/tienda-muestra/carrito" aria-label={`Carrito, ${resumen.piezas} ${resumen.piezas === 1 ? 'pieza' : 'piezas'}`} className={`${ETIQUETA} whitespace-nowrap !text-foreground ${ENLACE}`}>Carrito{resumen.piezas > 0 ? ` (${resumen.piezas})` : ''}</Link>
@@ -51,7 +52,7 @@ export function Pie() {
   return (
     <footer className="mt-28 border-t border-border">
       <div className="mx-auto max-w-[1680px] space-y-8 px-5 py-16 pb-28 text-center sm:px-10 lg:px-14">
-        <p className="font-display text-4xl font-extrabold uppercase tracking-[0.16em] text-foreground">{brand.nombre}</p>
+        <Logo grande />
         <p className="mx-auto max-w-sm text-sm leading-relaxed text-secondary">{brand.descripcion}</p>
         <BotonCta />
         <p className="mx-auto max-w-md text-[11px] leading-relaxed text-muted">Precios con todo incluido (IVA incluido). Envío, empaque de regalo y cupón de ejemplo. Fotos de muestra.</p>
