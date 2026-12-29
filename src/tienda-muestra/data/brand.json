@@ -1,0 +1,25 @@
+{
+  "_aviso": "Marca provisional e inventada para una tienda de muestra. No existe como negocio.",
+  "nombre": "Ax Joyas",
+  "lema": "Joyería y accesorios artesanales",
+  "descripcion": "Aretes, collares, pulseras y bolsas hechos a mano. Todo lo que ves aquí es de muestra.",
+  "paleta": {
+    "fondo": "#F5F1EA",
+    "superficie": "#FBF9F5",
+    "tinta": "#1F1B17",
+    "tintaSuave": "#5F564D",
+    "linea": "#DDD5C9",
+    "acento": "#1F1B17"
+  },
+  "tipografia": {
+    "titulos": "Cormorant Garamond (ligera)",
+    "texto": "Instrument Sans"
+  },
+  "logo": "Monograma provisional: rombo de trazo fino con una A geométrica adentro, junto al nombre en letras medias espaciadas (componente Logo)",
+  "cta": {
+    "texto": "Quiero una tienda así",
+    "url": "https://axrobles.com/"
+  },
+  "barra": "Tienda de muestra hecha por Ax Robles. No vende productos reales.",
+  "etiquetaFoto": "Foto de muestra"
+}

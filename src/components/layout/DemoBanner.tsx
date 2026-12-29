@@ -12,7 +12,7 @@ export function DemoBanner({ giros = true, cta = false }: { giros?: boolean; cta
   if (!IS_DEMO) return null
   const actual = DEMO_SKIN || 'vaquero'
   return (
-    <div role="note" className="bg-brand/15 border-b border-brand/30 text-foreground text-[11px] leading-none px-3 py-1 flex items-center justify-between gap-x-3 gap-y-1 min-h-7">
+    <div role="note" data-demo-banner className="bg-brand/15 border-b border-brand/30 text-foreground text-[11px] leading-none px-3 py-1 flex items-center justify-between gap-x-3 gap-y-1 min-h-7">
       <div className="flex items-center gap-x-3 min-w-0">
         <strong className="shrink-0">Demo</strong>
         <nav aria-label="Recorridos del demo" className="flex gap-x-2.5 font-medium text-secondary">
