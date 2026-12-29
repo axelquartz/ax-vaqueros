@@ -6,7 +6,11 @@ import type { Linea } from '@/tienda-muestra/tipos'
 
 /** El carrito vive solo en memoria (en el layout, así sigue entre pantallas): no se guarda nada en el navegador. */
 
+/** Lo último que se agregó (para avisarlo): cuántas piezas entraron de verdad (0 si ya se tenían todas las existencias). */
+export interface Agregado { id: number; piezaId: string; varianteId: string; agregadas: number }
+
 interface Valor {
+  ultimo: Agregado | null
   lineas: Linea[]
   resumen: ResumenCarrito
   cupon: string
@@ -26,16 +30,22 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   const [lineas, setLineas] = useState<Linea[]>([])
   const [cupon, setCupon] = useState('')
   const [cp, setCp] = useState('')
+  const [ultimo, setUltimo] = useState<Agregado | null>(null)
 
   const valor = useMemo<Valor>(() => ({
-    lineas, cupon, cp, setCupon, setCp,
+    ultimo, lineas, cupon, cp, setCupon, setCp,
     resumen: resumir(lineas, cupon, cp),
-    agregar: (p, v, c) => setLineas(l => agregar(l, p, v, c)),
+    agregar: (p, v, c) => {
+      const total = (ls: Linea[]) => ls.reduce((s, l) => s + l.cantidad, 0)
+      const siguiente = agregar(lineas, p, v, c)
+      setLineas(siguiente)
+      setUltimo({ id: Date.now(), piezaId: p, varianteId: v, agregadas: total(siguiente) - total(lineas) })
+    },
     cambiarCantidad: (p, v, c) => setLineas(l => cambiarCantidad(l, p, v, c)),
     quitar: (p, v) => setLineas(l => quitar(l, p, v)),
     alternarRegalo: (p, v) => setLineas(l => alternarRegalo(l, p, v)),
     vaciar: () => { setLineas([]); setCupon('') },
-  }), [lineas, cupon, cp])
+  }), [ultimo, lineas, cupon, cp])
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }
 

@@ -13,7 +13,7 @@ export default async function ColeccionMuestra({ params }: { params: Promise<{ i
   return (
     <div className={CONTENEDOR}>
       <header className="axj-rise text-center">
-        <nav aria-label="Ruta" className={ETIQUETA}><Link href="/tienda-muestra" className={ENLACE}>Inicio</Link></nav>
+        <nav aria-label="Ruta" className={ETIQUETA}><Link href="/tienda-muestra" className={`${ENLACE} inline-flex min-h-[44px] items-center`}>Inicio</Link></nav>
         <h1 className={`${TITULO} mt-8 text-6xl sm:text-8xl xl:text-[9rem]`}>{c.nombre}</h1>
         <p className="mt-5 text-sm text-secondary">{c.descripcion}</p>
       </header>

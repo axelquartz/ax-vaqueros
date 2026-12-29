@@ -54,17 +54,17 @@ export function CarritoVista() {
                   </div>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
                     <div className="flex items-center border border-border-strong" role="group" aria-label={`Cantidad de ${l.nombre}`}>
-                      <button type="button" aria-label="Menos" onClick={() => c.cambiarCantidad(l.linea.piezaId, l.linea.varianteId, l.linea.cantidad - 1)} className="h-9 w-9">−</button>
+                      <button type="button" aria-label="Menos" onClick={() => c.cambiarCantidad(l.linea.piezaId, l.linea.varianteId, l.linea.cantidad - 1)} className="h-11 w-11 transition-colors hover:bg-foreground hover:text-inverse">−</button>
                       <span className="w-6 text-center text-sm">{l.linea.cantidad}</span>
-                      <button type="button" aria-label="Más" disabled={l.linea.cantidad >= max} onClick={() => c.cambiarCantidad(l.linea.piezaId, l.linea.varianteId, l.linea.cantidad + 1)} className="h-9 w-9 disabled:opacity-40">+</button>
+                      <button type="button" aria-label="Más" disabled={l.linea.cantidad >= max} onClick={() => c.cambiarCantidad(l.linea.piezaId, l.linea.varianteId, l.linea.cantidad + 1)} className="h-11 w-11 transition-colors hover:bg-foreground hover:text-inverse disabled:opacity-40">+</button>
                     </div>
-                    <button type="button" onClick={() => c.quitar(l.linea.piezaId, l.linea.varianteId)} className={`text-xs text-secondary ${ENLACE}`}>Quitar</button>
+                    <button type="button" onClick={() => c.quitar(l.linea.piezaId, l.linea.varianteId)} className={`inline-flex min-h-[44px] items-center px-1 text-sm text-secondary ${ENLACE}`}>Quitar</button>
                   </div>
-                  <label className="mt-2 flex items-center gap-2 text-sm text-foreground">
-                    <input type="checkbox" checked={l.linea.regalo} onChange={() => c.alternarRegalo(l.linea.piezaId, l.linea.varianteId)} className="h-4 w-4 accent-[var(--text)]" />
+                  <label className="mt-1 flex min-h-[44px] items-center gap-3 text-sm text-foreground">
+                    <input type="checkbox" checked={l.linea.regalo} onChange={() => c.alternarRegalo(l.linea.piezaId, l.linea.varianteId)} className="h-5 w-5 accent-[var(--text)]" />
                     Empaque de regalo <span className="text-secondary">(+{mx(EMPAQUE_REGALO)} por pieza)</span>
                   </label>
-                  {l.linea.cantidad >= max && <p className="mt-1 text-xs text-muted">Es todo lo que hay de ejemplo de esta variante.</p>}
+                  {l.linea.cantidad >= max && <p className="mt-1 text-xs text-secondary">Es todo lo que hay de ejemplo de esta variante.</p>}
                 </div>
               </li>
             )
@@ -86,8 +86,8 @@ export function CarritoVista() {
         </div>
         <Totales r={r} />
         <Link href="/tienda-muestra/pago" aria-disabled={!r.envio?.ok} onClick={e => { if (!r.envio?.ok) e.preventDefault() }} className={`${BTN_PRIMARIO} w-full ${r.envio?.ok ? '' : '!bg-elevated !text-muted'}`}>Continuar con el pago</Link>
-        {!r.envio?.ok && <p className="-mt-3 text-xs text-muted">Escribe tu código postal para continuar.</p>}
-        <Link href="/tienda-muestra" className={`block text-center text-xs text-secondary ${ENLACE}`}>Seguir viendo piezas</Link>
+        {!r.envio?.ok && <p className="-mt-3 text-xs text-secondary">Escribe tu código postal para continuar.</p>}
+        <Link href="/tienda-muestra" className={`flex min-h-[44px] items-center justify-center text-sm text-secondary ${ENLACE}`}>Seguir viendo piezas</Link>
       </aside>
     </div>
   )

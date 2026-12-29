@@ -22,9 +22,9 @@ export function Foto({ src, alt, className = '', eager = false, chica = false, p
         </div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img ref={revisar} src={`${base}${src}`} alt={`${alt} (${brand.etiquetaFoto.toLowerCase()})`} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFalloDe(src)} style={posicion ? { objectPosition: posicion } : undefined} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]" />
+        <img ref={revisar} src={`${base}${src}`} alt={`${alt} (${brand.etiquetaFoto.toLowerCase()})`} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} onError={() => setFalloDe(src)} style={posicion ? { objectPosition: posicion } : undefined} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]" />
       )}
-      <span className={`pointer-events-none absolute bg-background/80 font-medium uppercase leading-none text-secondary ${chica ? 'bottom-1 left-1 px-1 py-0.5 text-[6px] tracking-[0.08em]' : 'bottom-2.5 left-3 px-2 py-1 text-[9px] tracking-[0.18em]'}`}>{brand.etiquetaFoto}</span>
+      <span className={`pointer-events-none absolute bg-background/80 font-medium uppercase leading-none text-secondary ${chica ? 'bottom-1 left-1 px-1 py-0.5 text-[8px] tracking-[0.06em]' : 'bottom-2.5 left-3 px-2 py-1 text-[10px] tracking-[0.14em]'}`}>{brand.etiquetaFoto}</span>
     </div>
   )
 }
