@@ -266,3 +266,25 @@ describe('marca del negocio en la tienda (letra, segundo color, giro de foto de 
     expect(datosDeTienda(CLAVE, sanearTienda(tienda({ logoClaro: OSC, fondo: 'negro' }))!).marca.logoUrl).toBe(PNG)
   })
 })
+
+describe('portada genérica de la tienda', () => {
+  const fetchMock = vi.fn()
+  beforeEach(() => { vi.resetModules(); vaciarMemoriaDePaquetes(); vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset(); vi.stubEnv('DEMOS_SUPABASE_URL', 'https://demos.test'); vi.stubEnv('DEMOS_SUPABASE_SECRET_KEY', 'k') })
+  afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals() })
+  const pagina = async (o: Record<string, unknown>) => {
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => [{ paquete: tienda(o), abierto_veces: 0 }] }))
+    const { default: Inicio } = await import('@/app/t/[clave]/page')
+    const { TiendaProvider: TP } = await import('@/tienda-muestra/TiendaContext'); const { CarritoProvider: CP } = await import('@/tienda-muestra/CarritoContext'); const { FavoritosProvider: FP } = await import('@/tienda-muestra/FavoritosContext')
+    const { datosDeTienda: dt } = await import('@/lib/tiendaPaquete'); const { sanearTienda: st } = await import('@/lib/demoPaquete')
+    const datos = dt(CLAVE, st(tienda(o))!)
+    return render(<TP datos={datos}><CP><FP>{await Inicio({ params: Promise.resolve({ clave: CLAVE }) })}</FP></CP></TP>)
+  }
+  it('con foto de muestra, la portada es la del giro y el fondo de la tienda, con la etiqueta «Foto de muestra»', async () => {
+    const { container } = await pagina({ placeholder: 'velas', fondo: 'negro' })
+    const img = container.querySelector('section[aria-label="Portada de muestra"] img')!
+    expect(img.getAttribute('src')).toBe('/images/heros/tiendas/velas-negro.webp'); expect(container.querySelector('section[aria-label="Portada de muestra"]')?.textContent).toContain('Foto de muestra')
+  })
+  it('sin foto de muestra (o de un giro sin portada) no hay portada genérica', async () => {
+    expect((await pagina({ fondo: 'beige' })).container.querySelector('section[aria-label="Portada de muestra"]')).toBeNull()
+  })
+})
