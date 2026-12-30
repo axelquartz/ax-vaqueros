@@ -10,7 +10,7 @@ describe('modo solo Ax Joyas (despliegue aparte)', () => {
   it('las rutas del sistema de restaurantes regresan a la portada, con y sin subrutas', () => {
     const r = reglasSoloJoyas().redirecciones
     expect(r).toHaveLength(RUTAS_DE_RESTAURANTE.length * 2)
-    for (const ruta of ['admin', 'api', 'checkout', 'd', 'g', 'previa', 'repartidor']) {
+    for (const ruta of ['admin', 'api', 'checkout', 'd', 'g', 't', 'previa', 'repartidor']) {
       expect(r).toContainEqual({ source: `/${ruta}`, destination: '/', permanent: false })
       expect(r).toContainEqual({ source: `/${ruta}/:path*`, destination: '/', permanent: false })
     }

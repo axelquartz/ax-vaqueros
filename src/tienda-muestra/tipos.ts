@@ -1,4 +1,5 @@
-export type ColeccionId = 'aretes' | 'collares' | 'pulseras' | 'bolsas'
+/** Id de colección: los de Ax Joyas (aretes, collares…) o los de la tienda de un prospecto. */
+export type ColeccionId = string
 export type TipoVariante = 'color' | 'material' | 'largo'
 export type VistaFoto = 'producto' | 'detalle' | 'puesta'
 
@@ -16,6 +17,12 @@ export interface Pieza {
   variantes: Variante[]
   /** Texto alternativo de cada una de las 3 fotos (la imagen es /images/tienda-muestra/<id>-<vista>.webp). */
   fotos: Record<VistaFoto, string>
+  /** Tienda de un prospecto: direcciones de sus fotos propias (vacío = sin foto: recuadro de color con el nombre). En Ax Joyas no existe y se usan las del banco por id. */
+  urls?: Partial<Record<VistaFoto, string>>
+  /** Tienda de un prospecto: qué fotos tiene (por defecto, las 3). */
+  vistas?: VistaFoto[]
+  /** Tienda de un prospecto: el nombre y el precio son de ejemplo (ficticios). */
+  ejemplo?: boolean
 }
 export interface Coleccion { id: ColeccionId; nombre: string; descripcion: string }
 export interface Catalogo { colecciones: Coleccion[]; piezas: Pieza[] }

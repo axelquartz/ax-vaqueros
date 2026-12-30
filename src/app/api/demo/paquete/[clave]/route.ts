@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { IS_DEMO } from '@/lib/demo'
-import { claveValida, leerPaqueteLocal } from '@/lib/demoPaquete'
+import { claveValida, leerDemoLocal } from '@/lib/demoPaquete'
 import { rateLimit } from '@/lib/rateLimit'
 
 /**
@@ -13,8 +13,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ clav
   if (!rateLimit(req, 'demo-paquete', 120, 60_000)) return new NextResponse(null, { status: 429 })
   const { clave } = await params
   if (!claveValida(clave)) return new NextResponse(null, { status: 404 })
-  const lectura = await leerPaqueteLocal(clave)
+  const lectura = await leerDemoLocal(clave)
   if (lectura.estado === 'error') return new NextResponse(null, { status: 503 })
   if (lectura.estado !== 'ok') return new NextResponse(null, { status: 404 })
-  return NextResponse.json({ paquete: lectura.paquete }, { headers: { 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=60', 'x-robots-tag': 'noindex' } })
+  return NextResponse.json({ paquete: lectura.dato.paquete }, { headers: { 'cache-control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=60', 'x-robots-tag': 'noindex' } })
 }

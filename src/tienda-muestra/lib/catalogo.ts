@@ -4,10 +4,11 @@ import type { Catalogo, ColeccionId, Pieza, Variante, VistaFoto } from '@/tienda
 export const catalogo = data as Catalogo
 export const VISTAS: VistaFoto[] = ['producto', 'detalle', 'puesta']
 
-export const piezaPorId = (id: string): Pieza | undefined => catalogo.piezas.find(p => p.id === id)
-export const piezasDe = (c: ColeccionId): Pieza[] => catalogo.piezas.filter(p => p.coleccion === c)
+export const piezaPorId = (id: string, cat: Catalogo = catalogo): Pieza | undefined => cat.piezas.find(p => p.id === id)
+export const piezasDe = (c: ColeccionId, cat: Catalogo = catalogo): Pieza[] => cat.piezas.filter(p => p.coleccion === c)
 export const variantePorId = (p: Pieza, id: string): Variante | undefined => p.variantes.find(v => v.id === id)
-export const rutaFoto = (p: Pick<Pieza, 'id'>, vista: VistaFoto) => `/images/tienda-muestra/${p.id}-${vista}.webp`
+/** Dirección de la foto. Tienda de un prospecto: la suya, o '' si no tiene (recuadro de color). Ax Joyas: la del banco por id. */
+export const rutaFoto = (p: Pick<Pieza, 'id' | 'urls'>, vista: VistaFoto) => (p.urls ? (p.urls[vista] ?? '') : `/images/tienda-muestra/${p.id}-${vista}.webp`)
 
 /** Precio más bajo entre las variantes que sí hay (si todas están agotadas, el más bajo de todas). */
 export function precioDesde(p: Pieza): number {

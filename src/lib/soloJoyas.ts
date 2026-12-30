@@ -6,7 +6,7 @@
 export const SOLO_JOYAS = process.env.NEXT_PUBLIC_SOLO_JOYAS === '1'
 
 /** Rutas del sistema de restaurantes que no existen en este sitio. */
-export const RUTAS_DE_RESTAURANTE = ['admin', 'checkout', 'order', 'pedidos', 'repartidor', 'planes', 'privacidad', 'nosotros', 'd', 'g', 'previa', 'api'] as const
+export const RUTAS_DE_RESTAURANTE = ['admin', 'checkout', 'order', 'pedidos', 'repartidor', 'planes', 'privacidad', 'nosotros', 'd', 'g', 't', 'previa', 'api'] as const
 
 export function reglasSoloJoyas() {
   return {

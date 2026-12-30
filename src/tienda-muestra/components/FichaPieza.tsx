@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Galeria } from '@/tienda-muestra/components/Galeria'
 import { useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
-import { catalogo, leyendaExistencias, mx } from '@/tienda-muestra/lib/catalogo'
+import { leyendaExistencias, mx } from '@/tienda-muestra/lib/catalogo'
+import { useTienda } from '@/tienda-muestra/TiendaContext'
 import { MAX_POR_LINEA } from '@/tienda-muestra/lib/carrito'
 import { BTN_PRIMARIO, ENLACE, ETIQUETA, TITULO_FICHA } from '@/tienda-muestra/estilos'
 import type { Pieza } from '@/tienda-muestra/tipos'
@@ -13,6 +14,7 @@ const TITULO_VARIANTE = { color: 'Color', material: 'Material', largo: 'Largo' }
 
 export function FichaPieza({ pieza }: { pieza: Pieza }) {
   const { agregar, lineas } = useCarritoMuestra()
+  const { catalogo, base, prospecto } = useTienda()
   const primera = pieza.variantes.find(v => v.existencias > 0) ?? pieza.variantes[0]
   const [varId, setVarId] = useState(primera.id)
   const [cantidad, setCantidad] = useState(1)
@@ -21,6 +23,7 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
   const v = pieza.variantes.find(x => x.id === varId) ?? primera
   const enCarrito = lineas.find(l => l.piezaId === pieza.id && l.varianteId === v.id)?.cantidad ?? 0
   const disponibles = Math.max(0, Math.min(MAX_POR_LINEA, v.existencias) - enCarrito)
+  const variasVariantes = pieza.variantes.length > 1
   const coleccion = catalogo.colecciones.find(c => c.id === pieza.coleccion)!
 
   // La barra de abajo solo aparece cuando ya pasaste el botón principal (hacia abajo): así nunca tapa la foto ni compite con el botón que tienes a la vista.
@@ -40,8 +43,8 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
   return (
     <article className="pb-16">
       <nav aria-label="Ruta" className={`${ETIQUETA} flex flex-wrap items-center gap-x-2`}>
-        <Link href="/tienda-muestra" className={`${ENLACE} inline-flex min-h-[44px] items-center`}>Inicio</Link> /
-        <Link href={`/tienda-muestra/coleccion/${coleccion.id}`} className={`${ENLACE} inline-flex min-h-[44px] items-center`}>{coleccion.nombre}</Link>
+        <Link href={base} className={`${ENLACE} inline-flex min-h-[44px] items-center`}>Inicio</Link> /
+        <Link href={`${base}/coleccion/${coleccion.id}`} className={`${ENLACE} inline-flex min-h-[44px] items-center`}>{coleccion.nombre}</Link>
       </nav>
 
       <div className="mt-2 grid gap-10 md:grid-cols-[1.1fr_1fr] md:gap-16 lg:gap-24">
@@ -52,9 +55,10 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
             <h1 className={TITULO_FICHA}>{pieza.nombre}</h1>
             <p className="mt-3 text-2xl font-semibold text-foreground">{mx(v.precio)}</p>
             <p className="mt-1 text-xs text-secondary">Precio con todo incluido (IVA incluido). El envío se calcula en tu carrito.</p>
+            {pieza.ejemplo && <p role="note" className="mt-3 inline-block border border-foreground/30 px-3 py-1.5 text-xs font-semibold text-secondary">Producto de ejemplo: el nombre y el precio son ficticios.</p>}
           </div>
 
-          <fieldset>
+          {variasVariantes && <fieldset>
             <legend className={ETIQUETA}>{TITULO_VARIANTE[pieza.tipoVariante]} · <span className="text-foreground">{v.etiqueta}</span></legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {pieza.variantes.map(x => {
@@ -69,7 +73,7 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
               })}
             </div>
             <p role="status" className="mt-3 text-xs text-secondary">{leyendaExistencias(v.existencias) === null ? 'Hay existencias de ejemplo.' : `${leyendaExistencias(v.existencias)} (existencias de ejemplo).`}</p>
-          </fieldset>
+          </fieldset>}
 
           {/* Botón principal: la barra de abajo solo aparece cuando lo dejas atrás */}
           <div ref={principal} className="flex items-stretch gap-3">
@@ -82,11 +86,11 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
           </div>
 
           <p className="max-w-md text-base leading-relaxed text-secondary">{pieza.descripcion}</p>
-          <dl className="grid grid-cols-[7.5rem_1fr] gap-y-3 border-t border-border pt-6 text-sm">
+          {!prospecto && <dl className="grid grid-cols-[7.5rem_1fr] gap-y-3 border-t border-border pt-6 text-sm">
             <dt className={ETIQUETA}>Materiales</dt><dd className="text-foreground">{pieza.materiales.join(', ')}</dd>
             <dt className={ETIQUETA}>Medidas</dt><dd className="text-foreground">{pieza.medidas}</dd>
             <dt className={ETIQUETA}>Peso</dt><dd className="text-foreground">{pieza.pesoG} g</dd>
-          </dl>
+          </dl>}
         </div>
       </div>
 

@@ -6,16 +6,18 @@ import { useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
 import { EMPAQUE_REGALO, existenciasDe } from '@/tienda-muestra/lib/carrito'
 import { CUPON_EJEMPLO } from '@/tienda-muestra/lib/cupon'
 import { mx, piezaPorId, rutaFoto } from '@/tienda-muestra/lib/catalogo'
+import { palabrasDe, useTienda } from '@/tienda-muestra/TiendaContext'
 import { cpValido } from '@/tienda-muestra/lib/envio'
 import { BTN_PRIMARIO, CAMPO, ENLACE, ETIQUETA, TITULO } from '@/tienda-muestra/estilos'
 import type { ResumenCarrito } from '@/tienda-muestra/lib/carrito'
 
 /** Totales del pedido (se usa en el carrito y en el pago). */
 export function Totales({ r }: { r: ResumenCarrito }) {
+  const { marca } = useTienda()
   const fila = (t: string, v: string, fuerte = false) => <div className={`flex justify-between ${fuerte ? 'text-base text-foreground' : 'text-secondary'}`}><dt>{t}</dt><dd>{v}</dd></div>
   return (
     <dl className="space-y-2 text-sm">
-      {fila(`Piezas (${r.piezas})`, mx(r.subtotal))}
+      {fila(`${palabrasDe(marca.unidad).Otros} (${r.piezas})`, mx(r.subtotal))}
       {r.empaque > 0 && fila('Empaque de regalo', mx(r.empaque))}
       {r.descuento > 0 && fila(`Cupón ${CUPON_EJEMPLO.codigo}`, `−${mx(r.descuento)}`)}
       {fila('Envío (de ejemplo)', r.envio?.ok ? mx(r.envio.costo) : 'Escribe tu código postal')}
@@ -26,13 +28,15 @@ export function Totales({ r }: { r: ResumenCarrito }) {
 
 export function CarritoVista() {
   const c = useCarritoMuestra()
+  const { catalogo, base, marca } = useTienda()
+  const palabras = palabrasDe(marca.unidad)
   const r = c.resumen
   if (r.lineas.length === 0) {
     return (
       <div className="axj-rise py-16 text-center">
         <h1 className={`${TITULO} text-5xl`}>Tu carrito está vacío</h1>
-        <p className="mt-4 text-sm text-secondary">Elige una pieza para ver cómo se arma un pedido.</p>
-        <Link href="/tienda-muestra" className={`${BTN_PRIMARIO} mt-8`}>Ver las piezas</Link>
+        <p className="mt-4 text-sm text-secondary">Elige {palabras.un} {palabras.uno} para ver cómo se arma un pedido.</p>
+        <Link href={base} className={`${BTN_PRIMARIO} mt-8`}>Ver {palabras.los} {palabras.otros}</Link>
       </div>
     )
   }
@@ -43,7 +47,7 @@ export function CarritoVista() {
         <h1 id="t-carrito" className={`${TITULO} text-5xl`}>Tu carrito</h1>
         <ul className="mt-8 divide-y divide-border border-t border-border">
           {r.lineas.map(l => {
-            const p = piezaPorId(l.linea.piezaId)!, max = Math.min(10, existenciasDe(l.linea.piezaId, l.linea.varianteId))
+            const p = piezaPorId(l.linea.piezaId, catalogo)!, max = Math.min(10, existenciasDe(l.linea.piezaId, l.linea.varianteId, catalogo))
             return (
               <li key={`${l.linea.piezaId}:${l.linea.varianteId}`} className="flex gap-5 py-6">
                 <Foto src={rutaFoto(p, 'producto')} alt={p.fotos.producto} className="h-32 w-24 shrink-0" />
@@ -62,7 +66,7 @@ export function CarritoVista() {
                   </div>
                   <label className="mt-1 flex min-h-[44px] items-center gap-3 text-sm text-foreground">
                     <input type="checkbox" checked={l.linea.regalo} onChange={() => c.alternarRegalo(l.linea.piezaId, l.linea.varianteId)} className="h-5 w-5 accent-[var(--text)]" />
-                    Empaque de regalo <span className="text-secondary">(+{mx(EMPAQUE_REGALO)} por pieza)</span>
+                    Empaque de regalo <span className="text-secondary">(+{mx(EMPAQUE_REGALO)} por {palabras.uno})</span>
                   </label>
                   {l.linea.cantidad >= max && <p className="mt-1 text-xs text-secondary">Es todo lo que hay de ejemplo de esta variante.</p>}
                 </div>
@@ -85,9 +89,9 @@ export function CarritoVista() {
           </p>
         </div>
         <Totales r={r} />
-        <Link href="/tienda-muestra/pago" aria-disabled={!r.envio?.ok} onClick={e => { if (!r.envio?.ok) e.preventDefault() }} className={`${BTN_PRIMARIO} w-full ${r.envio?.ok ? '' : '!bg-elevated !text-muted'}`}>Continuar con el pago</Link>
+        <Link href={`${base}/pago`} aria-disabled={!r.envio?.ok} onClick={e => { if (!r.envio?.ok) e.preventDefault() }} className={`${BTN_PRIMARIO} w-full ${r.envio?.ok ? '' : '!bg-elevated !text-muted'}`}>Continuar con el pago</Link>
         {!r.envio?.ok && <p className="-mt-3 text-xs text-secondary">Escribe tu código postal para continuar.</p>}
-        <Link href="/tienda-muestra" className={`flex min-h-[44px] items-center justify-center text-sm text-secondary ${ENLACE}`}>Seguir viendo piezas</Link>
+        <Link href={base} className={`flex min-h-[44px] items-center justify-center text-sm text-secondary ${ENLACE}`}>Seguir viendo {palabras.otros}</Link>
       </aside>
     </div>
   )

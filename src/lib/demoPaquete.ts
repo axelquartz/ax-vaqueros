@@ -181,10 +181,104 @@ export function sanearPaquete(raw: unknown): PaqueteDemo | null {
   }
 }
 
+/** Fotos de productos de una tienda de demo: solo las que AxOps guardó en el bucket demo-fotos (`<prospecto>/<archivo>.webp|jpg|png`). Ninguna otra dirección se acepta. */
+const FOTO_PRODUCTO = /^https:\/\/[a-z0-9-]{8,40}\.supabase\.co\/storage\/v1\/object\/public\/demo-fotos\/[A-Za-z0-9_-]+\/[A-Za-z0-9._-]{1,80}\.(?:png|jpg|webp)$/
+
+export const NIVELES_TIENDA = ['A', 'B', 'C'] as const
+export type NivelTienda = (typeof NIVELES_TIENDA)[number]
+export interface ProductoTiendaPaquete { id: string; coleccion: string; nombre: string; descripcion: string; precio: number; ejemplo: boolean; foto: string | null }
+/**
+ * Paquete de una TIENDA de demo (v: 3): lo que ve el prospecto en /t/<clave>. Contrato con AxOps (lib/tiendaDemo.ts y, en la Fase 4, lib/demoPublicar.ts).
+ * Nivel A = todos los productos son de ejemplo; B = reales encontrados y ejemplos para completar; C = los que mandó el negocio y ejemplos para completar.
+ * Sin fuentes internas, sin teléfono y sin correo. Todo se valida y se recorta aquí.
+ */
+export interface PaqueteTienda {
+  v: 3
+  tipo: 'tienda'
+  nombre: string
+  color: string
+  logo: string
+  logoClaro?: string
+  historia: string
+  ficha: { vende: string; direccion: string; horario: string }
+  nivel: NivelTienda
+  /** Tipo de producto (joyeria, ropa…), solo para el lema de la tienda. */
+  tipoProducto: string
+  colecciones: { id: string; nombre: string }[]
+  productos: ProductoTiendaPaquete[]
+  /** Botón "Quiero una tienda así": texto y dirección https (normalmente el WhatsApp de AX Robles). */
+  cta?: { texto: string; url: string }
+  vence?: string
+}
+const MAX_COLECCIONES_TIENDA = 12
+const MAX_PRODUCTOS_TIENDA = 60
+const TIPOS_PRODUCTO = ['joyeria', 'ropa', 'belleza', 'hogar', 'artesanias', 'mascotas', 'otros']
+
+/** Convierte lo que llegó de la base en un paquete de tienda seguro, o null si no sirve (formato, color, logo o productos inválidos). */
+export function sanearTienda(raw: unknown): PaqueteTienda | null {
+  const r = obj(raw)
+  if (r.v !== 3 || r.tipo !== 'tienda') return null
+  const nombre = texto(r.nombre, 80)
+  const color = hexValido(typeof r.color === 'string' ? r.color : null)
+  const logo = typeof r.logo === 'string' ? r.logo.trim() : ''
+  if (!nombre || !color || !logoValido(logo)) return null
+  const nivel = (NIVELES_TIENDA as readonly string[]).includes(r.nivel as string) ? (r.nivel as NivelTienda) : null
+  if (!nivel) return null
+  const colecciones: PaqueteTienda['colecciones'] = []
+  for (const c of (Array.isArray(r.colecciones) ? r.colecciones : []).slice(0, MAX_COLECCIONES_TIENDA)) {
+    const id = slug(obj(c).id), n = texto(obj(c).nombre, 60)
+    if (idValido(id) && n && !colecciones.some(x => x.id === id)) colecciones.push({ id, nombre: n })
+  }
+  const productos: ProductoTiendaPaquete[] = [], ids = new Set<string>()
+  for (const x of Array.isArray(r.productos) ? r.productos : []) {
+    if (productos.length >= MAX_PRODUCTOS_TIENDA) break
+    const o = obj(x), id = slug(o.id), coleccion = slug(o.coleccion), n = texto(o.nombre, 80)
+    const precio = o.precio
+    if (!idValido(id) || ids.has(id) || !colecciones.some(c => c.id === coleccion) || !n) continue
+    if (typeof precio !== 'number' || !Number.isInteger(precio) || precio < 10 || precio > 50_000) continue
+    ids.add(id)
+    productos.push({ id, coleccion, nombre: n, descripcion: limpiarNotas(texto(o.descripcion, 300), false), precio, ejemplo: o.ejemplo !== false, foto: typeof o.foto === 'string' && FOTO_PRODUCTO.test(o.foto) ? o.foto : null })
+  }
+  if (!productos.length) return null
+  const usadas = new Set(productos.map(p => p.coleccion))
+  const f = obj(r.ficha)
+  const cta = obj(r.cta), ctaTexto = texto(cta.texto, 60), ctaUrl = typeof cta.url === 'string' ? cta.url.trim() : ''
+  return {
+    v: 3,
+    tipo: 'tienda',
+    nombre,
+    color,
+    logo,
+    ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),
+    historia: limpiarNotas(texto(r.historia, 700), false),
+    ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
+    nivel,
+    tipoProducto: TIPOS_PRODUCTO.includes(r.tipoProducto as string) ? (r.tipoProducto as string) : 'otros',
+    colecciones: colecciones.filter(c => usadas.has(c.id)),
+    productos,
+    ...(ctaTexto && /^https:\/\/[^\s"'<>]{4,300}$/i.test(ctaUrl) ? { cta: { texto: ctaTexto, url: ctaUrl } } : {}),
+    ...(typeof r.vence === 'string' && r.vence.length <= 40 && !Number.isNaN(Date.parse(r.vence)) ? { vence: r.vence } : {}),
+  }
+}
+
+export type PaqueteCualquiera = { tipo: 'menu'; paquete: PaqueteDemo } | { tipo: 'tienda'; paquete: PaqueteTienda }
+/** Un paquete publicado puede ser un menú (v: 1 o 2) o una tienda (v: 3). */
+export function sanearCualquiera(raw: unknown): PaqueteCualquiera | null {
+  if (obj(raw).v === 3) { const t = sanearTienda(raw); return t ? { tipo: 'tienda', paquete: t } : null }
+  const m = sanearPaquete(raw)
+  return m ? { tipo: 'menu', paquete: m } : null
+}
+
 export type LecturaDemo =
   | { estado: 'ok'; paquete: PaqueteDemo; abiertoVeces: number }
   | { estado: 'no_existe' }
   /** Sin configurar, sin conexión o respuesta inesperada: no se muestra nada, pero no es "no existe". */
+  | { estado: 'error' }
+
+/** Lo mismo, pero sin saber de antemano si la clave es de un menú o de una tienda. */
+export type LecturaCualquiera =
+  | { estado: 'ok'; dato: PaqueteCualquiera; abiertoVeces: number }
+  | { estado: 'no_existe' }
   | { estado: 'error' }
 
 function conexion(): { url: string; llave: string } | null {
@@ -208,10 +302,10 @@ const ORIGEN_DEMOS = () => (process.env.DEMOS_ORIGEN ?? 'https://ax-demos-axrobl
 export const TTL_PAQUETE_MS = 5 * 60_000
 export const TTL_NO_EXISTE_MS = 60_000
 const MAX_EN_MEMORIA = 200
-const memoria = new Map<string, { hasta: number; lectura: LecturaDemo }>()
+const memoria = new Map<string, { hasta: number; lectura: LecturaCualquiera }>()
 export const vaciarMemoriaDePaquetes = () => memoria.clear()
 
-async function conMemoria(clave: string, opts: { fresco?: boolean; ahora?: Date } | undefined, leer: () => Promise<LecturaDemo>): Promise<LecturaDemo> {
+async function conMemoria(clave: string, opts: { fresco?: boolean; ahora?: Date } | undefined, leer: () => Promise<LecturaCualquiera>): Promise<LecturaCualquiera> {
   const usa = !opts?.ahora // con una hora fija (pruebas) no se guarda nada
   if (usa && !opts?.fresco) {
     const g = memoria.get(clave)
@@ -226,43 +320,48 @@ async function conMemoria(clave: string, opts: { fresco?: boolean; ahora?: Date 
   return lectura
 }
 
-async function leerPorOrigen(clave: string): Promise<LecturaDemo> {
+async function leerPorOrigen(clave: string): Promise<LecturaCualquiera> {
   try {
     const origen = ORIGEN_DEMOS()
     if (!/^(https:\/\/[^\s/]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(origen)) return { estado: 'error' } // https; http solo en tu propia máquina (pruebas locales)
     const res = await fetch(`${origen}/api/demo/paquete/${clave}`, { cache: 'no-store' })
     if (res.status === 404) return { estado: 'no_existe' }
     if (!res.ok) return { estado: 'error' }
-    const paquete = sanearPaquete(((await res.json()) as { paquete?: unknown })?.paquete)
-    return paquete ? { estado: 'ok', paquete, abiertoVeces: 0 } : { estado: 'no_existe' }
+    const dato = sanearCualquiera(((await res.json()) as { paquete?: unknown })?.paquete)
+    return dato ? { estado: 'ok', dato, abiertoVeces: 0 } : { estado: 'no_existe' }
   } catch {
     return { estado: 'error' }
   }
 }
 
-/** Lee un demo vigente (activo y no vencido). Sin la llave secreta (despliegues de giro) lo pide a la raíz del sitio de demos. */
-export async function leerPaquete(clave: string, ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaDemo> {
+/** Lee un demo vigente (activo y no vencido), sea menú o tienda. Sin la llave secreta (despliegues de giro) lo pide a la raíz del sitio de demos. */
+export async function leerDemo(clave: string, ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaCualquiera> {
   const c = conexion()
   if (!claveValida(clave)) return { estado: c ? 'no_existe' : 'error' }
   if (!c) return conMemoria(clave, { ...opts, ahora }, () => leerPorOrigen(clave))
-  return leerPaqueteLocal(clave, c, ahora, opts)
+  return leerDemoLocal(clave, c, ahora, opts)
 }
 
 /** Lee directo de la base de AxOps (solo donde está la llave secreta). */
-export async function leerPaqueteLocal(clave: string, c = conexion(), ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaDemo> {
+export async function leerDemoLocal(clave: string, c = conexion(), ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaCualquiera> {
   if (!c || !claveValida(clave)) return { estado: c ? 'no_existe' : 'error' }
   return conMemoria(clave, { ...opts, ahora }, () => leerBase(clave, c, ahora))
 }
 
-async function leerBase(clave: string, c: NonNullable<ReturnType<typeof conexion>>, ahora?: Date): Promise<LecturaDemo> {
+/** Solo MENÚS: una clave de tienda cuenta como "no existe" para quien espera un menú (la cookie de un demo de menú nunca apunta a una tienda). */
+const soloMenu = (l: LecturaCualquiera): LecturaDemo => (l.estado !== 'ok' ? l : l.dato.tipo === 'menu' ? { estado: 'ok', paquete: l.dato.paquete, abiertoVeces: l.abiertoVeces } : { estado: 'no_existe' })
+export async function leerPaquete(clave: string, ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaDemo> { return soloMenu(await leerDemo(clave, ahora, opts)) }
+export async function leerPaqueteLocal(clave: string, c = conexion(), ahora?: Date, opts: { fresco?: boolean } = {}): Promise<LecturaDemo> { return soloMenu(await leerDemoLocal(clave, c, ahora, opts)) }
+
+async function leerBase(clave: string, c: NonNullable<ReturnType<typeof conexion>>, ahora?: Date): Promise<LecturaCualquiera> {
   try {
     const q = `clave=eq.${clave}&activo=eq.true&expira=gt.${encodeURIComponent((ahora ?? new Date()).toISOString())}&select=paquete,abierto_veces&limit=1`
     const res = await fetch(`${c.url}/rest/v1/demos_publicados?${q}`, { headers: cabeceras(c.llave), cache: 'no-store' })
     if (!res.ok) return { estado: 'error' }
     const filas = (await res.json()) as { paquete: unknown; abierto_veces?: number }[]
     if (!Array.isArray(filas) || !filas.length) return { estado: 'no_existe' }
-    const paquete = sanearPaquete(filas[0].paquete)
-    return paquete ? { estado: 'ok', paquete, abiertoVeces: Number(filas[0].abierto_veces ?? 0) } : { estado: 'no_existe' }
+    const dato = sanearCualquiera(filas[0].paquete)
+    return dato ? { estado: 'ok', dato, abiertoVeces: Number(filas[0].abierto_veces ?? 0) } : { estado: 'no_existe' }
   } catch {
     return { estado: 'error' }
   }

@@ -14,7 +14,8 @@ const UMBRAL_DEDO = 50
  */
 export function Galeria({ pieza }: { pieza: Pieza }) {
   const [i, setI] = useState(0)
-  const n = VISTAS.length
+  const vistas = pieza.vistas ?? VISTAS
+  const n = vistas.length
   const ir = useCallback((k: number) => setI(((k % n) + n) % n), [n])
   const inicio = useRef<{ x: number; y: number } | null>(null)
 
@@ -31,12 +32,14 @@ export function Galeria({ pieza }: { pieza: Pieza }) {
   }
   const flecha = 'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-foreground/25 bg-background/90 text-xl font-bold text-foreground shadow-sm transition-colors duration-300 hover:bg-foreground hover:text-inverse'
 
+  // Una sola foto (o ninguna, que es un recuadro de color): sin flechas, miniaturas ni contador.
+  if (n === 1) return <div className="relative aspect-[3/4] overflow-hidden bg-elevated"><Foto src={rutaFoto(pieza, vistas[0])} alt={pieza.fotos[vistas[0]]} eager className="h-full w-full" /></div>
   return (
     <div className="flex flex-col md:flex-row-reverse md:items-start md:gap-4">
       <div role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${pieza.nombre}`} tabIndex={0} onKeyDown={alTeclear}
         onPointerDown={alBajar} onPointerUp={alSoltar} onPointerCancel={() => { inicio.current = null }}
         className="relative aspect-[3/4] min-w-0 touch-pan-y select-none overflow-hidden bg-elevated md:flex-1">
-        {VISTAS.map((v, k) => (
+        {vistas.map((v, k) => (
           <div key={v} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-500 ${k === i ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
             <Foto src={rutaFoto(pieza, v)} alt={pieza.fotos[v]} eager={k === 0} className="h-full w-full" />
           </div>
@@ -48,7 +51,7 @@ export function Galeria({ pieza }: { pieza: Pieza }) {
         </p>
       </div>
       <div role="group" aria-label="Elegir foto" className="mt-3 flex gap-3 md:mt-0 md:w-24 md:shrink-0 md:flex-col">
-        {VISTAS.map((v, k) => (
+        {vistas.map((v, k) => (
           <button key={v} type="button" onClick={() => ir(k)} aria-current={k === i ? 'true' : undefined} aria-label={`${NOMBRE_VISTA[v]}, foto ${k + 1} de ${n}`}
             className={`w-20 shrink-0 ring-offset-2 ring-offset-background transition-[opacity,box-shadow] duration-300 sm:w-24 md:w-full ${k === i ? 'opacity-100 ring-2 ring-foreground' : 'opacity-75 ring-1 ring-border-strong hover:opacity-100 hover:ring-foreground'}`}>
             <Foto src={rutaFoto(pieza, v)} alt={pieza.fotos[v]} chica className="aspect-[3/4]" />

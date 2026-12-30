@@ -6,6 +6,7 @@ import { BotonCta } from '@/tienda-muestra/components/Marco'
 import { Totales } from '@/tienda-muestra/components/Carrito'
 import { useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
 import { numeroDePedido, type ResumenCarrito } from '@/tienda-muestra/lib/carrito'
+import { palabrasDe, useTienda } from '@/tienda-muestra/TiendaContext'
 import { BTN_LINEA, BTN_PRIMARIO, CAMPO, ENLACE, ETIQUETA, TITULO } from '@/tienda-muestra/estilos'
 import type { Linea } from '@/tienda-muestra/tipos'
 
@@ -19,6 +20,7 @@ const campo = CAMPO
  */
 export function Pago() {
   const c = useCarritoMuestra()
+  const { base, marca } = useTienda()
   const [paso, setPaso] = useState<Paso>(1)
   const [d, setD] = useState({ nombre: '', correo: '', calle: '', colonia: '', ciudad: '' })
   const [error, setError] = useState('')
@@ -30,8 +32,8 @@ export function Pago() {
     return (
       <div className="axj-rise py-16 text-center">
         <h1 className={`${TITULO} text-5xl`}>Primero arma tu carrito</h1>
-        <p className="mt-4 text-sm text-secondary">Agrega una pieza y escribe tu código postal para cotizar el envío.</p>
-        <Link href="/tienda-muestra/carrito" className={`${BTN_PRIMARIO} mt-8`}>Ir al carrito</Link>
+        <p className="mt-4 text-sm text-secondary">Agrega {palabrasDe(marca.unidad).un} {palabrasDe(marca.unidad).uno} y escribe tu código postal para cotizar el envío.</p>
+        <Link href={`${base}/carrito`} className={`${BTN_PRIMARIO} mt-8`}>Ir al carrito</Link>
       </div>
     )
   }
@@ -42,7 +44,7 @@ export function Pago() {
     setError('')
     if (paso === 3) {
       const resumen = c.resumen, lineas = c.lineas
-      setConfirmado({ numero: numeroDePedido(lineas), resumen, lineas }); c.vaciar(); setPaso('listo')
+      setConfirmado({ numero: numeroDePedido(lineas, marca.pedidoPrefijo), resumen, lineas }); c.vaciar(); setPaso('listo')
     } else setPaso((paso + 1) as Paso)
   }
 
@@ -65,7 +67,7 @@ export function Pago() {
             <div><label htmlFor="ci" className={ETIQUETA}>Ciudad</label><input id="ci" value={d.ciudad} onChange={set('ciudad')} autoComplete="off" className={campo} /></div>
             <div><label htmlFor="cp2" className={ETIQUETA}>C. P.</label><input id="cp2" value={c.cp} readOnly aria-readonly className={`${campo} text-secondary`} /></div>
           </div>
-          <p className="text-sm text-secondary">{c.resumen.envio?.ok && c.resumen.envio.etiqueta}. Para cambiar el código postal, vuelve al <Link href="/tienda-muestra/carrito" className="underline">carrito</Link>.</p>
+          <p className="text-sm text-secondary">{c.resumen.envio?.ok && c.resumen.envio.etiqueta}. Para cambiar el código postal, vuelve al <Link href={`${base}/carrito`} className="underline">carrito</Link>.</p>
         </>)}
         {paso === 3 && (<>
           <fieldset className="border-t border-border pt-5">
@@ -85,6 +87,7 @@ export function Pago() {
 }
 
 function Confirmacion({ numero, resumen }: { numero: string; resumen: ResumenCarrito }) {
+  const { base } = useTienda()
   return (
     <div className="axj-rise mx-auto max-w-xl space-y-7 py-4 text-center">
       <p className={ETIQUETA}>Pedido de ejemplo</p>
@@ -97,7 +100,7 @@ function Confirmacion({ numero, resumen }: { numero: string; resumen: ResumenCar
       </div>
       <p className="text-secondary">¿Quieres una tienda así para tu negocio?</p>
       <BotonCta />
-      <p><Link href="/tienda-muestra" className={`text-xs text-secondary ${ENLACE}`}>Volver a la tienda</Link></p>
+      <p><Link href={base} className={`text-xs text-secondary ${ENLACE}`}>Volver a la tienda</Link></p>
     </div>
   )
 }

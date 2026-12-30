@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { IS_DEMO } from '@/lib/demo'
-import { COOKIE_DEMO, claveValida, leerPaquete, registrarApertura, rutaDeGiro } from '@/lib/demoPaquete'
+import { COOKIE_DEMO, claveValida, leerDemo, registrarApertura, rutaDeGiro } from '@/lib/demoPaquete'
 
 /**
  * Entrada a un demo: /d/<clave>. Solo existe en el sitio de demos. Si la clave es de un demo vigente, guarda la clave en una cookie
@@ -19,13 +19,15 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cla
   if (!claveValida(clave)) return pagina('Este demo no está disponible', 'La liga no es válida o ya venció. Pídele a AX Robles una nueva.', 404)
 
   // Esta es LA lectura de la visita (cuenta la apertura): siempre fresca; las páginas siguientes usan la copia en memoria.
-  const lectura = await leerPaquete(clave, undefined, { fresco: true })
+  const lectura = await leerDemo(clave, undefined, { fresco: true })
   if (lectura.estado === 'error') return pagina('El demo no está disponible por ahora', 'Intenta de nuevo en unos minutos.', 503)
   if (lectura.estado !== 'ok') return pagina('Este demo no está disponible', 'La liga no es válida o ya venció. Pídele a AX Robles una nueva.', 404)
 
   await registrarApertura(clave, lectura.abiertoVeces)
+  // Una tienda de demo vive en su propia ruta (/t/<clave>) y no necesita cookie: la clave va en la dirección.
+  if (lectura.dato.tipo === 'tienda') return new NextResponse(null, { status: 307, headers: { location: `/t/${clave}`, 'cache-control': 'no-store' } })
   // Redirección RELATIVA: detrás de Netlify `req.url` trae la dirección interna del despliegue, y la cookie no viajaría a ese otro sitio.
-  const res = new NextResponse(null, { status: 307, headers: { location: rutaDeGiro(lectura.paquete.giro) } })
+  const res = new NextResponse(null, { status: 307, headers: { location: rutaDeGiro(lectura.dato.paquete.giro) } })
   res.cookies.set(COOKIE_DEMO, clave, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 8, secure: process.env.NODE_ENV === 'production' })
   res.headers.set('cache-control', 'no-store')
   return res
