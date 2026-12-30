@@ -4,47 +4,38 @@ import { BandaCupon } from '@/tienda-muestra/components/BandaCupon'
 import { Beneficios } from '@/tienda-muestra/components/Beneficios'
 import { Carrusel } from '@/tienda-muestra/components/Carrusel'
 import { Foto } from '@/tienda-muestra/components/Foto'
+import { Portada, type Diapositiva } from '@/tienda-muestra/components/Portada'
 import { PiezaCard } from '@/tienda-muestra/components/PiezaCard'
 import { Revelar } from '@/tienda-muestra/components/Revelar'
-import { catalogo, piezasDe, rutaFoto } from '@/tienda-muestra/lib/catalogo'
+import { catalogo, piezaPorId, piezasDe, precioDesde, rutaFoto } from '@/tienda-muestra/lib/catalogo'
 import { CONTENEDOR, ETIQUETA, TITULO } from '@/tienda-muestra/estilos'
 
 /** Lo que de verdad ofrece esta tienda de muestra (nada inventado), en una cinta que corre sola. */
 const CINTA = ['Precios con todo incluido', 'Envío hasta tu hogar', 'Tarjetas de regalo', 'Empaque de regalo opcional', 'Cupón de ejemplo MUESTRA10', 'Elige tu largo, tu material o tu color', 'Tienda de muestra hecha por Ax Robles']
 
-const BTN_CLARO = 'inline-flex h-14 items-center justify-center bg-inverse px-10 text-xs font-bold uppercase tracking-[0.2em] text-foreground transition-opacity duration-300 hover:opacity-85'
-const BTN_CLARO_LINEA = 'inline-flex h-14 items-center justify-center border border-inverse/60 px-10 text-xs font-bold uppercase tracking-[0.2em] text-inverse transition-colors duration-300 hover:bg-inverse hover:text-foreground'
+/** La campaña de la portada: tres fotos de la marca y la pieza que luce cada una. En escritorio, las fotos con las joyas al centro se corren a la derecha para que no queden bajo el texto. */
+const CAMPANA: { src: string; movil?: string; alt: string; posicion: string; escritorio?: string; pieza?: string; coleccion?: string }[] = [
+  { src: '/images/tienda-muestra/portada.webp', alt: 'Mujer de perfil con un collar de perlas barrocas y un brazalete de oro satinado', posicion: '74% center', pieza: 'collar-cuentas' },
+  { src: '/images/tienda-muestra/campana-sombra.webp', alt: 'Retrato en penumbra de una mujer de perfil con un ear cuff de oro y una cadena fina', posicion: '93% center', coleccion: 'aretes' },
+  { src: '/images/tienda-muestra/campana-biblioteca.webp', movil: '/images/tienda-muestra/campana-biblioteca-movil.webp', alt: 'Mujer en una biblioteca de madera, sentada en un sillón de cuero, con un anillo de sello, brazaletes y aretes de oro', posicion: '50% center', coleccion: 'pulseras' },
+  { src: '/images/tienda-muestra/campana-jardin.webp', movil: '/images/tienda-muestra/campana-jardin-movil.webp', alt: 'Mujer con abrigo camel y guantes caminando por un jardín francés frente a un château, con brazalete, anillo y aretes de oro', posicion: '50% center', coleccion: 'aretes' },
+  { src: '/images/tienda-muestra/portada-duo.webp', alt: 'Dos mujeres de espaldas, con un arete de ágata y un collar de media luna', posicion: '70% center', escritorio: 'md:origin-left md:scale-[1.14]', pieza: 'aretes-agata' },
+  { src: '/images/tienda-muestra/portada-mano.webp', alt: 'Una mano junto a un brazalete de oro y un collar de perlas sobre lino', posicion: '62% center', escritorio: 'md:origin-[0%_55%] md:scale-[1.32]', pieza: 'pulsera-brazalete' },
+]
 
 export default function InicioMuestra() {
   const h = brand.hero, ed = brand.editorial
+  const diapositivas: Diapositiva[] = CAMPANA.flatMap(c => {
+    const pz = c.pieza ? piezaPorId(c.pieza) : undefined, col = catalogo.colecciones.find(x => x.id === c.coleccion)
+    if (!pz && !col) return []
+    return [{ src: c.src, movil: c.movil, alt: c.alt, posicion: c.posicion, escritorio: c.escritorio, ...(pz ? { pieza: { id: pz.id, nombre: pz.nombre, precio: precioDesde(pz) } } : { coleccion: { id: col!.id, nombre: col!.nombre } }) }]
+  })
   const sinBolsas = catalogo.piezas.filter(p => p.coleccion !== 'bolsas')
   const deseadas = [sinBolsas[0], sinBolsas[3], sinBolsas[5], sinBolsas[2], sinBolsas[7], sinBolsas[4], sinBolsas[1], sinBolsas[8]].filter(Boolean)
   return (
     <div className="-mt-10 sm:-mt-14">
-      {/* Portada oscura, de lado a lado: la foto a la derecha, el mensaje a la izquierda sobre un degradado que la funde con el fondo. */}
-      <section aria-label="Presentación" className="axj-oscuro relative isolate overflow-hidden bg-foreground text-inverse">
-        <div className="axj-kb relative md:absolute md:inset-0 md:-z-20">
-          <Foto src="/images/tienda-muestra/portada.webp" alt="Mujer de perfil con un collar de perlas barrocas y un brazalete de oro satinado" eager etiquetaDerecha posicion="74% center" className="aspect-[4/5] w-full md:aspect-auto md:h-full" />
-          {/* Celular: la foto se funde con el fondo oscuro hacia abajo, y el texto empieza sobre ese degradado */}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-b from-transparent via-foreground/80 to-foreground md:hidden" />
-        </div>
-        {/* Escritorio: degradado de izquierda a derecha que funde el texto con la foto */}
-        <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgba(27,24,21,.97)_0%,rgba(27,24,21,.86)_34%,rgba(27,24,21,.28)_70%,rgba(27,24,21,.12)_100%)] md:block" />
-        <div className={`${CONTENEDOR} relative -mt-28 pb-16 sm:-mt-40 md:mt-0 md:flex md:min-h-[min(92vh,860px)] md:flex-col md:justify-center md:py-24`}>
-          <div className="max-w-[58rem]">
-            <p className="axj-hero-1 axj-caps text-[11px] text-inverse/80 sm:text-xs">{h.etiqueta}</p>
-            <h1 className="axj-hero-2 font-display mt-5 text-[3.2rem] leading-[0.98] sm:text-7xl xl:text-[6.4rem]">{h.titulo[0]}<br /><em className="text-inverse/90">{h.titulo[1]}</em></h1>
-            <p className="axj-hero-3 mt-7 max-w-[28rem] text-base leading-relaxed text-inverse/80 sm:mt-8 sm:text-lg">{h.texto}</p>
-            <div className="axj-hero-4 mt-9 flex flex-wrap items-center gap-4 sm:mt-10">
-              <a href="#colecciones" className={BTN_CLARO}>{h.cta}</a>
-              <a href="#lo-mas-deseado" className={BTN_CLARO_LINEA}>Lo más deseado</a>
-            </div>
-            <ul aria-label="Lo que ofrece la tienda" className="axj-hero-4 mt-12 flex flex-wrap gap-x-9 gap-y-2 border-t border-inverse/25 pt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-inverse/75 sm:mt-14">
-              <li>Envío hasta tu hogar</li><li>Empaque de regalo</li><li>Tarjetas de regalo</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* Portada de campaña: fotos que se funden, titular que se revela y la pieza de cada foto */}
+      <Portada textos={h} base="/tienda-muestra" diapositivas={diapositivas} />
 
       {/* Cinta que corre sola */}
       <div aria-label="Lo que ofrece la tienda" role="region" className="overflow-hidden border-b border-border bg-background py-5 text-foreground">
