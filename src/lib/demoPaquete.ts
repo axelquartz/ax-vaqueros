@@ -279,10 +279,70 @@ export function sanearTienda(raw: unknown): PaqueteTienda | null {
   }
 }
 
-export type PaqueteCualquiera = { tipo: 'menu'; paquete: PaqueteDemo } | { tipo: 'tienda'; paquete: PaqueteTienda }
-/** Un paquete publicado puede ser un menú (v: 1 o 2) o una tienda (v: 3). */
+export const TIPOS_SERVICIO = ['legal', 'contable', 'salud', 'arquitectura', 'otros'] as const
+export type TipoServicio = (typeof TIPOS_SERVICIO)[number]
+export const SLOTS_FOTO_SERVICIOS = ['portada', 'biblioteca', 'fachada'] as const
+/**
+ * Paquete de una PÁGINA DE SERVICIOS de demo (v: 4): despachos, contadores, consultorios, arquitectos… Lo que ve el prospecto en /p/<clave>.
+ * Contrato con AxOps (lib/demoPublicar.ts `paqueteServicios`). Sin testimonios, sin cifras ni promesas de resultados, sin teléfono ni correo del negocio.
+ * Las fotos son opcionales: donde no hay foto real, la página dibuja el recuadro «Foto de muestra».
+ */
+export interface PaqueteServicios {
+  v: 4
+  tipo: 'servicios'
+  nombre: string
+  color: string
+  /** Logo del negocio; vacío = el nombre se dibuja como logotipo de texto. */
+  logo: string
+  logoTexto?: boolean
+  giro: TipoServicio
+  ciudad: string
+  perfil?: { tipografia?: (typeof TIPOGRAFIAS_TIENDA)[number] }
+  historia: string
+  servicios: { nombre: string; texto: string }[]
+  ficha: { direccion: string; horario: string }
+  fotos: Partial<Record<(typeof SLOTS_FOTO_SERVICIOS)[number], string>>
+  cta?: { texto: string; url: string }
+  vence?: string
+}
+const MAX_SERVICIOS = 8
+/** Convierte lo que llegó de la base en un paquete de servicios seguro, o null si no sirve. */
+export function sanearServicios(raw: unknown): PaqueteServicios | null {
+  const r = obj(raw)
+  if (r.v !== 4 || r.tipo !== 'servicios') return null
+  const nombre = texto(r.nombre, 80), color = hexValido(typeof r.color === 'string' ? r.color : null)
+  const logo = typeof r.logo === 'string' ? r.logo.trim() : ''
+  if (!nombre || !color || (logo && !logoValido(logo))) return null
+  const servicios: PaqueteServicios['servicios'] = []
+  for (const x of (Array.isArray(r.servicios) ? r.servicios : []).slice(0, MAX_SERVICIOS)) {
+    const o = obj(x), n = texto(o.nombre, 60)
+    if (n && !servicios.some(s => s.nombre === n)) servicios.push({ nombre: n, texto: limpiarNotas(texto(o.texto, 200), false) })
+  }
+  if (!servicios.length) return null
+  const f = obj(r.ficha), fo = obj(r.fotos), fotos: PaqueteServicios['fotos'] = {}
+  for (const k of SLOTS_FOTO_SERVICIOS) if (typeof fo[k] === 'string' && FOTO_PRODUCTO.test(fo[k] as string)) fotos[k] = fo[k] as string
+  const pf = obj(r.perfil), tipografia = (TIPOGRAFIAS_TIENDA as readonly string[]).includes(pf.tipografia as string) ? (pf.tipografia as (typeof TIPOGRAFIAS_TIENDA)[number]) : undefined
+  const cta = obj(r.cta), ctaTexto = texto(cta.texto, 60), ctaUrl = typeof cta.url === 'string' ? cta.url.trim() : ''
+  return {
+    v: 4, tipo: 'servicios', nombre, color, logo,
+    ...(r.logoTexto === true && logo ? { logoTexto: true } : {}),
+    giro: (TIPOS_SERVICIO as readonly string[]).includes(r.giro as string) ? (r.giro as TipoServicio) : 'otros',
+    ciudad: limpiarNotas(texto(r.ciudad, 60), false),
+    ...(tipografia ? { perfil: { tipografia } } : {}),
+    historia: limpiarNotas(texto(r.historia, 500), false),
+    servicios,
+    ficha: { direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
+    fotos,
+    ...(ctaTexto && /^https:\/\/[^\s"'<>]{4,300}$/i.test(ctaUrl) ? { cta: { texto: ctaTexto, url: ctaUrl } } : {}),
+    ...(typeof r.vence === 'string' && r.vence.length <= 40 && !Number.isNaN(Date.parse(r.vence)) ? { vence: r.vence } : {}),
+  }
+}
+
+export type PaqueteCualquiera = { tipo: 'menu'; paquete: PaqueteDemo } | { tipo: 'tienda'; paquete: PaqueteTienda } | { tipo: 'servicios'; paquete: PaqueteServicios }
+/** Un paquete publicado puede ser un menú (v: 1 o 2), una tienda (v: 3) o una página de servicios (v: 4). */
 export function sanearCualquiera(raw: unknown): PaqueteCualquiera | null {
   if (obj(raw).v === 3) { const t = sanearTienda(raw); return t ? { tipo: 'tienda', paquete: t } : null }
+  if (obj(raw).v === 4) { const t = sanearServicios(raw); return t ? { tipo: 'servicios', paquete: t } : null }
   const m = sanearPaquete(raw)
   return m ? { tipo: 'menu', paquete: m } : null
 }

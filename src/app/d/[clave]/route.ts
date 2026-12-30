@@ -25,6 +25,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ cla
 
   await registrarApertura(clave, lectura.abiertoVeces)
   // Una tienda de demo vive en su propia ruta (/t/<clave>) y no necesita cookie: la clave va en la dirección.
+  if (lectura.dato.tipo === 'servicios') return new NextResponse(null, { status: 307, headers: { location: `/p/${clave}`, 'cache-control': 'no-store' } })
   if (lectura.dato.tipo === 'tienda') return new NextResponse(null, { status: 307, headers: { location: `/t/${clave}`, 'cache-control': 'no-store' } })
   // Redirección RELATIVA: detrás de Netlify `req.url` trae la dirección interna del despliegue, y la cookie no viajaría a ese otro sitio.
   const res = new NextResponse(null, { status: 307, headers: { location: rutaDeGiro(lectura.dato.paquete.giro) } })
