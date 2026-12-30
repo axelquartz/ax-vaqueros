@@ -244,4 +244,25 @@ describe('marca del negocio en la tienda (letra, segundo color, giro de foto de 
   it('el giro de foto de muestra viaja a los datos de la tienda', () => {
     expect(datosDeTienda(CLAVE, sanearTienda(tienda({ placeholder: 'bolsas' }))!).marca.placeholder).toBe('bolsas'); expect(datosDeTienda(CLAVE, sanearTienda(tienda())!).marca.placeholder).toBeUndefined()
   })
+  it('fondo: beige por defecto, blanco o negro; lo inválido cae en beige', () => {
+    expect(sanearTienda(tienda())!.fondo).toBe('beige'); expect(sanearTienda(tienda({ fondo: 'blanco' }))!.fondo).toBe('blanco')
+    expect(sanearTienda(tienda({ fondo: 'negro' }))!.fondo).toBe('negro'); expect(sanearTienda(tienda({ fondo: 'verde' }))!.fondo).toBe('beige')
+  })
+  it('el tema tiene tres fondos con texto legible en cada uno (contraste de lectura) y el negro es modo oscuro', () => {
+    for (const color of ['#8a5a2b', '#2b2b2b', '#e8dfd0', '#7a2e4d', '#ffffff']) {
+      for (const f of ['beige', 'blanco', 'negro'] as const) {
+        const t = temaDeTienda(color, undefined, f)
+        expect(contraste(t.vars['--text'], t.fondo), `${color} ${f} texto`).toBeGreaterThanOrEqual(7)
+        expect(contraste(t.vars['--text-secondary'], t.fondo), `${color} ${f} secundario`).toBeGreaterThanOrEqual(4.5)
+        expect(t.oscuro).toBe(f === 'negro')
+      }
+    }
+    expect(temaDeTienda('#8a5a2b').fondo).toBe('#F5EFE4'); expect(temaDeTienda('#8a5a2b', undefined, 'blanco').fondo).toBe('#FFFFFF'); expect(temaDeTienda('#8a5a2b', undefined, 'negro').fondo).toBe('#121110')
+    expect(temaDeTienda('#8a5a2b', undefined, 'negro').clase).toContain('axj-fondo-negro'); expect(temaDeTienda('#8a5a2b').clase).not.toContain('axj-fondo-negro')
+  })
+  it('el logo: en negro va la versión para fondo oscuro (logo); en beige y blanco, la de tinta oscura (logoClaro)', () => {
+    const OSC = 'data:image/png;base64,' + Buffer.alloc(900, 3).toString('base64')
+    expect(datosDeTienda(CLAVE, sanearTienda(tienda({ logoClaro: OSC, fondo: 'beige' }))!).marca.logoUrl).toBe(OSC)
+    expect(datosDeTienda(CLAVE, sanearTienda(tienda({ logoClaro: OSC, fondo: 'negro' }))!).marca.logoUrl).toBe(PNG)
+  })
 })

@@ -207,6 +207,8 @@ export interface PaqueteTienda {
   nivel: NivelTienda
   /** Carácter de la marca (de su logo y su sitio): la letra de los títulos y un segundo color. Opcional. */
   perfil?: { tipografia?: (typeof TIPOGRAFIAS_TIENDA)[number]; color2?: string }
+  /** Fondo de la tienda: beige (el predeterminado), blanco o negro (modo oscuro). */
+  fondo?: (typeof FONDOS_TIENDA)[number]
   /** Giro de la foto de muestra para los productos sin foto real (solo si el negocio lo admite). Sin él, esos productos llevan el recuadro "Aquí va la foto real de tu producto". */
   placeholder?: GiroPlaceholder
   /** Tipo de producto (joyeria, ropa…), solo para el lema de la tienda. */
@@ -220,6 +222,7 @@ export interface PaqueteTienda {
 const MAX_COLECCIONES_TIENDA = 12
 const MAX_PRODUCTOS_TIENDA = 60
 export const TIPOGRAFIAS_TIENDA = ['formal', 'rustica', 'moderna', 'condensada'] as const
+export const FONDOS_TIENDA = ['beige', 'blanco', 'negro'] as const
 const TIPOS_PRODUCTO = ['joyeria', 'ropa', 'belleza', 'hogar', 'artesanias', 'mascotas', 'otros']
 
 /** Convierte lo que llegó de la base en un paquete de tienda seguro, o null si no sirve (formato, color, logo o productos inválidos). */
@@ -266,6 +269,7 @@ export function sanearTienda(raw: unknown): PaqueteTienda | null {
     ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     nivel,
     ...(perfil ? { perfil } : {}),
+    fondo: (FONDOS_TIENDA as readonly string[]).includes(r.fondo as string) ? (r.fondo as (typeof FONDOS_TIENDA)[number]) : 'beige',
     ...(esGiroPlaceholder(r.placeholder) ? { placeholder: r.placeholder } : {}),
     tipoProducto: TIPOS_PRODUCTO.includes(r.tipoProducto as string) ? (r.tipoProducto as string) : 'otros',
     colecciones: colecciones.filter(c => usadas.has(c.id)),

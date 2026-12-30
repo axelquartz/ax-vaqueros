@@ -31,11 +31,11 @@ async function Tienda({ params, children }: { params: Promise<{ clave: string }>
   const t = await cargarTienda(clave)
   if (t.estado === 'error') return <NoDisponible titulo="La tienda no está disponible por ahora" texto="Intenta de nuevo en unos minutos." />
   if (t.estado !== 'ok') notFound()
-  const { fondo, vars, clase } = temaDeTienda(t.paquete.color, t.paquete.perfil)
+  const { fondo, vars, clase, oscuro } = temaDeTienda(t.paquete.color, t.paquete.perfil, t.paquete.fondo)
   return (
     <>
       {/* Aquí no aplica la cinta de recorridos del demo de restaurante, y el fondo de la página es el de la tienda. */}
-      <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${fondo}}${CSS}` }} />
+      <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${fondo}}${oscuro ? 'html{color-scheme:dark}' : ''}${CSS}` }} />
       <div style={vars as React.CSSProperties} className={`axj-root ${clase} ${jost.variable} ${cormorant.variable} ${robotoSlab.variable} ${oswald.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <TiendaProvider datos={t.datos}>
           <CarritoProvider><FavoritosProvider>

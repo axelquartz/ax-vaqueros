@@ -45,7 +45,8 @@ export function datosDeTienda(clave: string, p: PaqueteTienda): DatosTienda {
       barra: `Tienda de muestra hecha por Ax Robles para ${p.nombre}. No vende productos reales.`,
       etiquetaFoto: null,
       cta: p.cta ?? null,
-      logoUrl: p.logoClaro ?? p.logo,
+      // En fondo negro va la versión del logo para fondo oscuro (AxOps la deja en `logo`); en beige y blanco, la de tinta oscura.
+      logoUrl: p.fondo === 'negro' ? p.logo : (p.logoClaro ?? p.logo),
       ...(p.logoTexto ? { logoSoloImagen: true } : {}),
       ...(p.placeholder ? { placeholder: p.placeholder } : {}),
       pieNota: `${NOTA_NIVEL[p.nivel]} Precios con todo incluido (IVA incluido). Envío y pago de ejemplo: no se cobra nada.`,
@@ -57,29 +58,41 @@ export function datosDeTienda(clave: string, p: PaqueteTienda): DatosTienda {
 }
 
 /**
- * Tema claro de la tienda a partir del color del negocio: fondo y líneas son tintes muy suaves de su color, y el texto, un tono oscuro del mismo color
- * (con contraste garantizado de lectura). Así cada tienda se siente de su marca sin arriesgar que no se lea.
+ * Tema de la tienda: tres fondos, beige (el predeterminado), blanco y negro (modo oscuro). El color del negocio se queda en el texto y en los acentos
+ * (con contraste garantizado de lectura), así cada tienda se siente de su marca sin arriesgar que no se lea.
  */
-export function temaDeTienda(color: string, perfil?: PaqueteTienda['perfil']): { fondo: string; vars: Record<string, string>; clase: string } {
-  const fondo = mezclar(color, 0.94), superficie = mezclar(color, 0.97)
-  let tinta = mezclar(color, -0.78)
-  if (contraste(tinta, fondo) < 9) tinta = '#1F1B17'
-  let suave = mezclar(color, -0.45)
-  for (let i = 0; i < 6 && contraste(suave, fondo) < 4.5; i++) suave = mezclar(suave, -0.15)
-  if (contraste(suave, fondo) < 4.5) suave = '#5F564D'
-  const linea = mezclar(color, 0.8)
+const FONDOS: Record<'beige' | 'blanco' | 'negro', { base: string; superficie: string; elevado: string; sobre: string; sutil: string; linea: string; fuerte: string }> = {
+  beige: { base: '#F5EFE4', superficie: '#FAF6EE', elevado: '#EEE6D6', sobre: '#E6DCC9', sutil: '#EBE3D3', linea: '#DDD2BE', fuerte: '#BFB299' },
+  blanco: { base: '#FFFFFF', superficie: '#FAFAF9', elevado: '#F3F2F0', sobre: '#EBEAE7', sutil: '#F1F0EE', linea: '#E3E1DD', fuerte: '#C4C1BA' },
+  negro: { base: '#121110', superficie: '#191715', elevado: '#211E1B', sobre: '#2A2622', sutil: '#252220', linea: '#34302B', fuerte: '#554F47' },
+}
+export function temaDeTienda(color: string, perfil?: PaqueteTienda['perfil'], tipoFondo: 'beige' | 'blanco' | 'negro' = 'beige'): { fondo: string; vars: Record<string, string>; clase: string; oscuro: boolean } {
+  const f = FONDOS[tipoFondo], oscuro = tipoFondo === 'negro'
+  const fondo = f.base
+  // Texto: en claro, un tono oscuro del color del negocio; en oscuro, un tono claro del mismo color. Siempre con contraste de lectura.
+  let tinta = oscuro ? mezclar(color, 0.9) : mezclar(color, -0.78)
+  if (contraste(tinta, fondo) < 9) tinta = oscuro ? '#F2EDE4' : '#1F1B17'
+  let suave = oscuro ? mezclar(color, 0.62) : mezclar(color, -0.45)
+  for (let i = 0; i < 6 && contraste(suave, fondo) < 4.5; i++) suave = oscuro ? mezclar(suave, 0.15) : mezclar(suave, -0.15)
+  if (contraste(suave, fondo) < 4.5) suave = oscuro ? '#B9B0A4' : '#5F564D'
+  // En oscuro el color del negocio, si es muy oscuro, se aclara para que sirva de acento.
+  const marca = oscuro && contraste(color, fondo) < 3 ? mezclar(color, 0.55) : color
+  const marca2 = perfil?.color2 && (!oscuro || contraste(perfil.color2, fondo) >= 3) ? perfil.color2 : marca
   return {
     fondo,
+    oscuro,
     vars: {
-      '--bg-base': fondo, '--bg-surface': superficie, '--bg-elevated': mezclar(color, 0.9), '--bg-overlay': mezclar(color, 0.85),
-      '--border-subtle': mezclar(color, 0.88), '--border': linea, '--border-strong': mezclar(color, 0.55),
-      '--text': tinta, '--text-secondary': suave, '--text-muted': mezclar(suave, 0.2), '--text-inverse': fondo,
-      '--marca': color, '--marca-2': perfil?.color2 ?? color, '--brand': tinta, '--brand-light': suave, '--brand-muted': mezclar(color, 0.4), '--brand-ink': tinta,
-      '--success': '#3F7D58', '--error': '#B4442F', '--warning': '#8E6410',
+      '--bg-base': fondo, '--bg-surface': f.superficie, '--bg-elevated': f.elevado, '--bg-overlay': f.sobre,
+      '--border-subtle': f.sutil, '--border': f.linea, '--border-strong': f.fuerte,
+      '--text': tinta, '--text-secondary': suave, '--text-muted': mezclar(suave, oscuro ? -0.2 : 0.2), '--text-inverse': fondo,
+      '--marca': marca, '--marca-2': marca2, '--brand': tinta, '--brand-light': suave, '--brand-muted': mezclar(marca, oscuro ? -0.4 : 0.4), '--brand-ink': tinta,
+      '--success': oscuro ? '#5FB383' : '#3F7D58', '--error': oscuro ? '#E0735E' : '#B4442F', '--warning': oscuro ? '#D9A441' : '#8E6410',
       '--f-display': 'var(--font-jost)', '--f-sans': 'var(--font-jost)',
+      // Las bandas "oscuras" (aviso de arriba, pie, barra del carrito) intercambian texto y fondo; en modo oscuro se quedan oscuras, un tono más arriba que la página.
+      '--claro': tinta, '--oscuro': fondo,
     },
     // La letra de los títulos sigue el carácter de la marca (clásica, rústica, condensada o moderna); la moderna es la de siempre.
-    clase: perfil?.tipografia && perfil.tipografia !== 'moderna' ? `axj-tipo-${perfil.tipografia}` : '',
+    clase: [perfil?.tipografia && perfil.tipografia !== 'moderna' ? `axj-tipo-${perfil.tipografia}` : '', oscuro ? 'axj-fondo-negro' : ''].filter(Boolean).join(' '),
   }
 }
 

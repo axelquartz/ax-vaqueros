@@ -25,7 +25,7 @@ export function Foto({ src, alt, className = '', eager = false, chica = false, p
   const etiqueta = sinFoto ? null : muestra ? 'Foto de muestra' : propia ? null : marca.etiquetaFoto
   const peque = chica || corta
   return (
-    <div className={`relative overflow-hidden bg-[linear-gradient(165deg,#EFE9DF,#E6DDCF)] ${className}`}>
+    <div className={`relative overflow-hidden bg-[linear-gradient(165deg,var(--bg-elevated,#EFE9DF),var(--bg-overlay,#E6DDCF))] ${className}`}>
       {sinFoto ? (
         <div role="img" aria-label={`${alt}. Aquí va la foto real de tu producto.`} className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 p-3 text-center" style={{ background: 'color-mix(in srgb, var(--marca, var(--brand)) 22%, var(--bg-surface))' }}>
           <span aria-hidden className="block h-px w-8" style={{ background: 'var(--marca-2, var(--marca, var(--brand)))' }} />

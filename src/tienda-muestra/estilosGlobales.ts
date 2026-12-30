@@ -22,4 +22,9 @@ const TIPOGRAFIAS = `
 .axj-tipo-rustica .font-display{font-family:var(--font-roboto-slab-t),Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}
 .axj-tipo-condensada .font-display{font-family:var(--font-oswald),'Arial Narrow',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
 `
-export const CSS = BASE + PORTADA + TIPOGRAFIAS
+/** Tiendas de prospectos con fondo negro: las bandas oscuras (aviso, pie, barra del carrito) siguen oscuras y un tono más arriba que la página. */
+const FONDO_NEGRO = `
+.axj-fondo-negro .axj-oscuro{--text-inverse:var(--claro);--text:var(--oscuro);background:var(--bg-elevated)!important;border-color:var(--border)}
+.axj-fondo-negro footer.axj-oscuro{border-top:1px solid var(--border)}
+`
+export const CSS = BASE + PORTADA + TIPOGRAFIAS + FONDO_NEGRO
