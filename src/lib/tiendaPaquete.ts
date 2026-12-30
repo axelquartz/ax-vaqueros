@@ -46,6 +46,7 @@ export function datosDeTienda(clave: string, p: PaqueteTienda): DatosTienda {
       etiquetaFoto: null,
       cta: p.cta ?? null,
       logoUrl: p.logoClaro ?? p.logo,
+      ...(p.logoTexto ? { logoSoloImagen: true } : {}),
       ...(p.placeholder ? { placeholder: p.placeholder } : {}),
       pieNota: `${NOTA_NIVEL[p.nivel]} Precios con todo incluido (IVA incluido). Envío y pago de ejemplo: no se cobra nada.`,
       pedidoPrefijo: 'MUESTRA',

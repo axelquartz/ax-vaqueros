@@ -11,13 +11,13 @@ import { FichaPieza } from '@/tienda-muestra/components/FichaPieza'
 import { Galeria } from '@/tienda-muestra/components/Galeria'
 import { PiezaCard } from '@/tienda-muestra/components/PiezaCard'
 import { CarritoVista } from '@/tienda-muestra/components/Carrito'
-import { Pie } from '@/tienda-muestra/components/Marco'
+import { Encabezado, Pie } from '@/tienda-muestra/components/Marco'
 import { agregar, numeroDePedido, resumir } from '@/tienda-muestra/lib/carrito'
 import { piezaPorId, rutaFoto } from '@/tienda-muestra/lib/catalogo'
 import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 import { TiendaProvider } from '@/tienda-muestra/TiendaContext'
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/t/abcdefghij0123456789' }))
+vi.mock('next/navigation', () => ({ usePathname: () => '/t/abcdefghij0123456789', useRouter: () => ({ push: () => {}, replace: () => {} }), useSearchParams: () => new URLSearchParams() }))
 
 const PNG = 'data:image/png;base64,' + Buffer.alloc(900, 7).toString('base64')
 const CLAVE = 'abcdefghij0123456789'
@@ -232,6 +232,14 @@ describe('marca del negocio en la tienda (letra, segundo color, giro de foto de 
     expect(temaDeTienda('#8a5a2b', { tipografia: 'formal' }).clase).toBe('axj-tipo-formal'); expect(temaDeTienda('#8a5a2b', { tipografia: 'condensada' }).clase).toBe('axj-tipo-condensada')
     expect(temaDeTienda('#8a5a2b', { tipografia: 'moderna' }).clase).toBe(''); expect(temaDeTienda('#8a5a2b').clase).toBe('')
     expect(temaDeTienda('#8a5a2b', { color2: '#112233' }).vars['--marca-2']).toBe('#112233'); expect(temaDeTienda('#8a5a2b').vars['--marca-2']).toBe('#8a5a2b')
+  })
+  it('logoTexto: si el logo ya es el nombre en texto, el encabezado no repite el nombre; con un logo real sí lo lleva', () => {
+    const solo = datosDeTienda(CLAVE, sanearTienda(tienda({ logoTexto: true }))!); expect(solo.marca.logoSoloImagen).toBe(true)
+    render(<TiendaProvider datos={solo}><CarritoProvider><FavoritosProvider><Encabezado /></FavoritosProvider></CarritoProvider></TiendaProvider>)
+    expect(screen.queryByTitle('Joyería Sol')).toBeNull()
+    const normal = datosDeTienda(CLAVE, sanearTienda(tienda())!); expect(normal.marca.logoSoloImagen).toBeUndefined()
+    render(<TiendaProvider datos={normal}><CarritoProvider><FavoritosProvider><Encabezado /></FavoritosProvider></CarritoProvider></TiendaProvider>)
+    expect(screen.getByTitle('Joyería Sol')).toBeInTheDocument()
   })
   it('el giro de foto de muestra viaja a los datos de la tienda', () => {
     expect(datosDeTienda(CLAVE, sanearTienda(tienda({ placeholder: 'bolsas' }))!).marca.placeholder).toBe('bolsas'); expect(datosDeTienda(CLAVE, sanearTienda(tienda())!).marca.placeholder).toBeUndefined()

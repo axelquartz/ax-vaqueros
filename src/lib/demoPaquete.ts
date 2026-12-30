@@ -200,6 +200,8 @@ export interface PaqueteTienda {
   color: string
   logo: string
   logoClaro?: string
+  /** El logo es el propio nombre del negocio en texto: no se repite el nombre al lado. */
+  logoTexto?: boolean
   historia: string
   ficha: { vende: string; direccion: string; horario: string }
   nivel: NivelTienda
@@ -259,6 +261,7 @@ export function sanearTienda(raw: unknown): PaqueteTienda | null {
     color,
     logo,
     ...(typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),
+    ...(r.logoTexto === true ? { logoTexto: true } : {}),
     historia: limpiarNotas(texto(r.historia, 700), false),
     ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     nivel,

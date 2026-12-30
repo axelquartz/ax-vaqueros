@@ -20,12 +20,12 @@ export function BotonCta({ chico = false, className = '' }: { chico?: boolean; c
 }
 
 /** Logo en imagen de la tienda de un prospecto, con su nombre (el logo ya viene recortado y con transparencia). */
-function LogoImagen({ url, nombre, grande = false, claro = false }: { url: string; nombre: string; grande?: boolean; claro?: boolean }) {
+function LogoImagen({ url, nombre, grande = false, claro = false, soloImagen = false }: { url: string; nombre: string; grande?: boolean; claro?: boolean; soloImagen?: boolean }) {
   return (
     <span className={`inline-flex items-center ${grande ? 'flex-col gap-4' : 'gap-3'}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {claro ? <span className="inline-block bg-background p-2"><img src={url} alt="" className={grande ? 'h-16 w-auto max-w-[12rem] object-contain' : 'h-9 w-auto max-w-[8rem] object-contain'} /></span> : <img src={url} alt="" className={grande ? 'h-16 w-auto max-w-[12rem] object-contain' : 'h-9 w-auto max-w-[8rem] object-contain sm:h-10'} />}
-      <span className={`font-display font-semibold uppercase leading-none ${claro ? 'text-inverse' : 'text-foreground'} ${grande ? 'text-2xl tracking-[0.3em]' : 'text-[0.95rem] tracking-[0.2em] sm:text-[1.1rem]'}`}>{nombre}</span>
+      {!soloImagen && <span title={nombre} className={`font-display font-semibold uppercase leading-none ${claro ? 'text-inverse' : 'text-foreground'} ${grande ? 'text-2xl tracking-[0.3em]' : 'min-w-0 max-w-[5rem] truncate text-[0.95rem] tracking-[0.2em] sm:max-w-[26rem] sm:text-[1.1rem]'}`}>{nombre}</span>}
     </span>
   )
 }
@@ -49,9 +49,9 @@ export function Encabezado() {
   const icono = `${ETIQUETA} relative inline-flex min-h-[44px] min-w-[40px] items-center justify-center gap-2 whitespace-nowrap !text-foreground transition-opacity hover:opacity-60 sm:min-w-[44px]`
   return (
     <header className="mx-auto max-w-[1680px] px-5 pt-3 sm:px-10 sm:pt-5 lg:px-14">
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-5"><Buscador /><BotonCta chico className="max-lg:!hidden" /></div>
-        <Link href={base} aria-label={`${marca.nombre}, inicio`} className="whitespace-nowrap py-2">{marca.logoUrl ? <LogoImagen url={marca.logoUrl} nombre={marca.nombre} /> : <Logo />}</Link>
+        <Link href={base} aria-label={`${marca.nombre}, inicio`} className="min-w-0 whitespace-nowrap py-2">{marca.logoUrl ? <LogoImagen url={marca.logoUrl} nombre={marca.nombre} soloImagen={marca.logoSoloImagen} /> : <Logo />}</Link>
         <div className="flex items-center justify-end sm:gap-3">
           {marca.cuenta && <Link href={`${base}/cuenta`} aria-label="Mi cuenta (de muestra)" className={icono}><IconoCuenta /><span className="hidden xl:inline">Mi cuenta</span></Link>}
           <Link href={`${base}/favoritos`} aria-label={`Favoritos, ${cuenta} guardad${cuenta === 1 ? 'o' : 'os'}`} className={icono}>
@@ -143,7 +143,7 @@ export function Pie() {
             </div>
           ) : <div className="hidden lg:block" />}
           <div className="flex flex-col items-start gap-6">
-            {marca.logoUrl ? <LogoImagen url={marca.logoUrl} nombre={marca.nombre} grande claro /> : <Logo claro grande />}
+            {marca.logoUrl ? <LogoImagen url={marca.logoUrl} nombre={marca.nombre} grande claro soloImagen={marca.logoSoloImagen} /> : <Logo claro grande />}
             <p className="max-w-xs text-sm leading-relaxed text-inverse/70">{marca.descripcion}</p>
             <BotonCta className="!border-inverse !text-inverse hover:!bg-inverse hover:!text-foreground" />
           </div>
