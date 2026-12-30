@@ -8,7 +8,11 @@ export const GIROS_PLACEHOLDER = ['joyeria', 'ropa', 'calzado', 'cosmetica', 've
 export type GiroPlaceholder = (typeof GIROS_PLACEHOLDER)[number]
 
 /** Cuántas fotos hay por giro en public/images/placeholders/<giro>-<n>.webp (n desde 1). Sube el número cuando agregues archivos; 0 o ausente = todavía no hay. */
-export const VARIANTES_PLACEHOLDER: Partial<Record<GiroPlaceholder, number>> = {}
+export const VARIANTES_PLACEHOLDER: Partial<Record<GiroPlaceholder, number>> = {
+  joyeria: 4, ropa: 7, calzado: 3, cosmetica: 3, velas: 3, hogar: 4, mascotas: 3, regalos: 2, bolsas: 2,
+  // Solo se usan si el demo no tiene NINGUNA foto real (cada pieza es única): por eso hay una sola de cada una.
+  artesanias: 1, vidrio: 1,
+}
 
 export const esGiroPlaceholder = (v: unknown): v is GiroPlaceholder => typeof v === 'string' && (GIROS_PLACEHOLDER as readonly string[]).includes(v)
 
