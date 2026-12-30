@@ -24,7 +24,7 @@ export function datosDeServicios(p: PaqueteServicios): DatosServicios {
     tipografia: p.perfil?.tipografia ?? 'formal',
     hero: { etiqueta: p.ciudad ? `${v.que} · ${p.ciudad}` : v.que, titulo: v.titulo, texto: p.historia || v.texto },
     cinta: [...p.servicios.slice(0, 5).map(s => s.nombre), 'Página de muestra hecha por Ax Robles'],
-    areas: { titulo: v.tituloServicios, encabezado: 'Lo que hacemos', texto: 'Estos son los servicios de tu negocio. Se pueden ajustar, agregar o quitar.', areas: p.servicios.slice(0, 8).map(s => ({ nombre: s.nombre, texto: s.texto, tags: '' })) },
+    areas: { titulo: v.tituloServicios, encabezado: 'Lo que hacemos', texto: 'Estos son los servicios de tu negocio. Se pueden ajustar, agregar o quitar.', areas: p.servicios.slice(0, 8).map(s => ({ nombre: s.nombre, texto: s.texto || 'Aquí iría la descripción de este servicio.', tags: '' })) },
     despacho: { etiqueta: 'Nosotros', titulo: ['Conócenos', 'antes de la cita.'], parrafos: [p.historia || 'Aquí iría la historia de tu negocio: quiénes son, desde cuándo trabajan y cómo atienden.'] },
     consulta: {
       etiqueta: 'Cómo trabajamos', titulo: ['Así es tu', consulta], texto: 'Un camino claro, desde tu primer mensaje hasta la cita.',
