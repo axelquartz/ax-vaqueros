@@ -9,6 +9,7 @@
  */
 import { esGiroPlaceholder, type GiroPlaceholder } from '@/lib/placeholders'
 import { hexValido } from '@/lib/brand'
+import { esHeroServicios, type HeroServicios } from '@/lib/heros'
 import { estiloValido, FORMAS, TIPOGRAFIAS, type EstiloId, type PerfilMarca } from '@/lib/estilos'
 import { limpiarNotas } from '@/lib/textoPublico'
 import { GIROS } from '@/lib/giros'
@@ -302,6 +303,8 @@ export interface PaqueteServicios {
   servicios: { nombre: string; texto: string }[]
   ficha: { direccion: string; horario: string }
   fotos: Partial<Record<(typeof SLOTS_FOTO_SERVICIOS)[number], string>>
+  /** Portadas genéricas de este giro (de muestra) para los lugares sin foto real. */
+  heroGiro?: HeroServicios
   cta?: { texto: string; url: string }
   vence?: string
 }
@@ -333,6 +336,7 @@ export function sanearServicios(raw: unknown): PaqueteServicios | null {
     servicios,
     ficha: { direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     fotos,
+    ...(esHeroServicios(r.heroGiro) ? { heroGiro: r.heroGiro } : {}),
     ...(ctaTexto && /^https:\/\/[^\s"'<>]{4,300}$/i.test(ctaUrl) ? { cta: { texto: ctaTexto, url: ctaUrl } } : {}),
     ...(typeof r.vence === 'string' && r.vence.length <= 40 && !Number.isNaN(Date.parse(r.vence)) ? { vence: r.vence } : {}),
   }

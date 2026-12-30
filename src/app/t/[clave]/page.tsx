@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { heroDeTienda } from '@/lib/heros'
 import { cargarTienda } from '@/lib/tiendaPaquete'
 import { PiezaCard } from '@/tienda-muestra/components/PiezaCard'
 import { CONTENEDOR, BTN_PRIMARIO, ETIQUETA, TITULO } from '@/tienda-muestra/estilos'
@@ -12,6 +13,9 @@ export default async function InicioTienda({ params }: { params: Promise<{ clave
   const { datos, paquete } = t
   const { catalogo, marca, base } = datos
   const varias = catalogo.colecciones.length > 1
+  // Portada genérica del giro (de muestra), en el fondo de la tienda: solo si lleva foto de muestra para sus productos.
+  const hero = heroDeTienda(paquete.placeholder, paquete.fondo ?? 'beige')
+  const rutaBase = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
   return (
     <div>
       <section aria-label="Presentación" className={`${CONTENEDOR} axj-rise py-6 text-center sm:py-12`}>
@@ -23,6 +27,16 @@ export default async function InicioTienda({ params }: { params: Promise<{ clave
           {paquete.nivel === 'A' ? 'Así se vería esta tienda con su marca. Los productos y precios son de ejemplo.' : 'Así se vería esta tienda con su marca. Los productos marcados «Ejemplo» son ficticios.'}
         </p>
       </section>
+
+      {hero && (
+        <section aria-label="Portada de muestra" className={`${CONTENEDOR} axj-rise pt-2`}>
+          <div className="relative aspect-[16/8] overflow-hidden bg-[var(--bg-elevated)] sm:aspect-[21/9]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${rutaBase}${hero}`} alt="Fotografía de muestra de productos del giro" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+            <span className="absolute right-3 top-3 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">Foto de muestra</span>
+          </div>
+        </section>
+      )}
 
       {varias && (
         <section aria-label="Colecciones" className={`${CONTENEDOR} pt-10`}>

@@ -48,10 +48,19 @@ describe('datos de la página de un prospecto', () => {
 })
 
 describe('Gravitas, el ejemplo', () => {
-  it('lleva el aviso de muestra arriba y abajo y sus 6 fotos con la etiqueta', () => {
+  it('lleva el aviso de muestra arriba y abajo y sus 6 lugares de foto con la etiqueta (la portada es un carrusel de 3 fotos)', () => {
     const { container } = render(<PaginaServicios x={GRAVITAS} />)
     expect(container.querySelector('.demo')?.textContent).toMatch(/muestra/i); expect(container.querySelector('.legal')?.textContent).toMatch(/inventada/i)
-    expect(container.querySelectorAll('figure.ph img').length).toBe(6); expect(screen.getAllByText('Foto de muestra').length).toBe(6)
+    expect(container.querySelectorAll('figure.ph img').length).toBe(8); expect(container.querySelectorAll('.hero figure.ph img').length).toBe(3); expect(screen.getAllByText('Foto de muestra').length).toBe(8)
+  })
+  it('la portada es un carrusel de 3 fotos: contador, flechas, barras y solo la foto activa visible para lectores de pantalla', () => {
+    const { container } = render(<PaginaServicios x={GRAVITAS} />)
+    const activa = () => [...container.querySelectorAll('.hero .gm-slide')].map(f => f.classList.contains('is-on'))
+    expect(activa()).toEqual([true, false, false]); expect(container.querySelector('.hnav .cap')?.textContent).toBe('01 / 03')
+    fireEvent.click(screen.getByRole('button', { name: 'Foto siguiente' })); expect(activa()).toEqual([false, true, false]); expect(container.querySelector('.hnav .cap')?.textContent).toBe('02 / 03')
+    fireEvent.click(screen.getByRole('button', { name: 'Ver foto 3 de 3' })); expect(activa()).toEqual([false, false, true])
+    fireEvent.click(screen.getByRole('button', { name: 'Foto siguiente' })); expect(activa()).toEqual([true, false, false])
+    expect([...container.querySelectorAll('.hero .gm-slide')].map(f => f.getAttribute('aria-hidden'))).toEqual(['false', 'true', 'true'])
   })
   it('el formulario y el WhatsApp son de mentira: avisan y no envían nada', () => {
     const { container } = render(<PaginaServicios x={GRAVITAS} />)
@@ -60,5 +69,22 @@ describe('Gravitas, el ejemplo', () => {
     const f = container.querySelector('form')!
     ;(f.elements.namedItem('nombre') as HTMLInputElement).value = 'Ana Pérez'; (f.elements.namedItem('telefono') as HTMLInputElement).value = '3300000000'
     fireEvent.submit(f); expect(container.querySelector('dialog')?.textContent).toMatch(/Gracias, Ana/); expect(container.querySelector('dialog')?.textContent).toMatch(/no se envió/)
+  })
+})
+
+describe('portadas genéricas por giro', () => {
+  it('una página de servicios con giro de portada usa sus 3 fotos de muestra en lugar de recuadros; las reales mandan', async () => {
+    const { existsSync } = await import('node:fs')
+    const p = sanearServicios({ ...base, heroGiro: 'dentales', fotos: { fachada: 'https://abcdefghij.supabase.co/storage/v1/object/public/demo-fotos/p1/f.webp' } })!
+    const d = datosDeServicios(p)
+    expect(d.fotos.portada).toBe('/images/heros/servicios/dentales-1.webp'); expect(d.fotos.biblioteca).toBe('/images/heros/servicios/dentales-2.webp'); expect(d.fotos.fachada).toContain('supabase.co')
+    expect(sanearServicios({ ...base, heroGiro: 'inventado' })?.heroGiro).toBeUndefined()
+    for (const g of ['contadores', 'medicos', 'dentales', 'psicologos', 'arquitectos', 'notarias', 'consultoria']) for (const n of [1, 2, 3]) expect(existsSync(`public/images/heros/servicios/${g}-${n}.webp`), `${g}-${n}`).toBe(true)
+  })
+  it('la portada de una tienda sigue su foto de muestra y su fondo, y existe el archivo (ropa beige aún no: usa el fondo más parecido)', async () => {
+    const { existsSync } = await import('node:fs'); const { heroDeTienda, HEROS_TIENDAS } = await import('@/lib/heros')
+    expect(heroDeTienda('velas', 'negro')).toBe('/images/heros/tiendas/velas-negro.webp'); expect(heroDeTienda('bolsas', 'beige')).toBe('/images/heros/tiendas/regalos-beige.webp')
+    expect(heroDeTienda('ropa', 'beige')).toBe('/images/heros/tiendas/ropa-blanco.webp'); expect(heroDeTienda('artesanias', 'beige')).toBeNull(); expect(heroDeTienda(undefined, 'beige')).toBeNull()
+    for (const g of HEROS_TIENDAS) for (const f of ['beige', 'blanco', 'negro'] as const) { const r = heroDeTienda(g, f)!; expect(existsSync(`public${r}`), r).toBe(true) }
   })
 })

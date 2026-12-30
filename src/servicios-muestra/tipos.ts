@@ -22,7 +22,7 @@ export interface DatosServicios {
   /** Nombre del botón y de la primera cita: «primera consulta»… */
   consultaNombre: string
   pie: { acerca: string; legal: string }
-  fotos: { portada: string | null; biblioteca: string | null; fachada: string | null; retratos: (string | null)[] }
+  fotos: { portada: string | null; biblioteca: string | null; fachada: string | null; retratos: (string | null)[]; /** Fotos que se turnan en la portada después de `portada` (solo con foto de muestra: lleva una sola etiqueta). */ carrusel?: { src: string; alt: string }[] }
   aviso: { arriba: string; medio: string }
   /** Para Gravitas: «Foto de muestra» con su descripción; para un prospecto, el recuadro dice qué foto irá. */
   fotoAlt: { portada: string; biblioteca: string; fachada: string; retratos: string[] }

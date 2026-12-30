@@ -1,3 +1,4 @@
+import { fotosHeroServicios } from '@/lib/heros'
 import { leerDemo, type PaqueteServicios, type TipoServicio } from '@/lib/demoPaquete'
 import type { DatosServicios } from '@/servicios-muestra/tipos'
 
@@ -14,6 +15,7 @@ const VOCAB: Record<TipoServicio, { que: string; tituloServicios: string; consul
 export function datosDeServicios(p: PaqueteServicios): DatosServicios {
   const v = VOCAB[p.giro]
   const consulta = v.consulta.toLowerCase()
+  const genericas = p.heroGiro ? fotosHeroServicios(p.heroGiro) : null
   const dato = (valor: string, vacio: string) => ({ v: valor || vacio, nota: valor ? 'Dato del negocio' : 'Por completar' })
   return {
     nombre: p.nombre,
@@ -54,7 +56,8 @@ export function datosDeServicios(p: PaqueteServicios): DatosServicios {
       sub: 'Formulario de muestra: no envía nada.', privacidad: 'En tu página real, tus datos se usarían solo para contactarte.',
     },
     pie: { acerca: `${v.que}${p.ciudad ? ` en ${p.ciudad}` : ''}. Página de muestra.`, legal: 'Página de muestra: los textos genéricos y los datos de ejemplo se cambian por los reales del negocio.' },
-    fotos: { portada: p.fotos.portada ?? null, biblioteca: p.fotos.biblioteca ?? null, fachada: p.fotos.fachada ?? null, retratos: [] },
+    // Foto real del negocio si la hay; si no, la portada genérica de su giro (de muestra); si no, el recuadro.
+    fotos: { portada: p.fotos.portada ?? genericas?.portada ?? null, biblioteca: p.fotos.biblioteca ?? genericas?.biblioteca ?? null, fachada: p.fotos.fachada ?? genericas?.fachada ?? null, retratos: [] },
     fotoAlt: { portada: 'Foto principal del negocio', biblioteca: 'Foto del espacio de trabajo', fachada: 'Foto del local', retratos: [] },
     aviso: { arriba: `Página de muestra para ${p.nombre}`, medio: 'Hecha por Ax Robles con datos públicos y textos de ejemplo' },
     dialogos: { whatsapp: 'En tu página real, este botón abriría un chat de WhatsApp con tu número, con un mensaje ya escrito.', cita: 'Como es una página de muestra, la solicitud no se envió. En tu página real te llegaría al momento.' },

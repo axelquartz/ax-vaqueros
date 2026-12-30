@@ -1,4 +1,4 @@
-/** CSS de la página de servicios (portado del ejemplo «Gravitas Firma Legal»), con cada regla limitada a .sv para no tocar el resto del sitio. */
+/** CSS de la página de servicios (portado del ejemplo «Gravitas Firma Legal» y de su motion.css), con cada regla limitada a .sv para no tocar el resto del sitio. */
 export const CSS = String.raw`.sv{
 --bg:#0d0e0f;--s1:#131517;--s2:#191c1f;--line:rgba(220,226,232,.10);--line2:rgba(220,226,232,.22);
 --ink:#eceeef;--soft:#a2a7ac;--mute:#6c7177;
@@ -21,9 +21,10 @@ export const CSS = String.raw`.sv{
 .sv .alt{background:var(--s1)}
 .sv :focus-visible{outline:1px solid var(--brass);outline-offset:4px}
 .sv .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 36px;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brass);background:transparent;color:var(--ink);cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease)}
-.sv .btn:hover{background:var(--brass);color:var(--bg)}
-.sv .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sv .btn.solid:hover{background:transparent;color:var(--ink)}
+.sv .btn{--gm-fill:var(--brass)}
+.sv .btn:hover{color:var(--bg)}
+.sv .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);--gm-fill:var(--bg)}
+.sv .btn.solid:hover{color:var(--ink)}
 .sv .link{display:inline-flex;align-items:center;gap:14px;min-height:44px;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
 .sv .link span:first-child{border-bottom:1px solid var(--brass);padding-bottom:5px}
 .sv .link b{font-weight:300;color:var(--brass);transition:transform .5s var(--ease)}
@@ -33,7 +34,8 @@ export const CSS = String.raw`.sv{
 @media(max-width:700px){.sv .demo .mid{display:none}}
 .sv header{position:sticky;top:0;z-index:30;background:rgba(13,14,15,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .4s}
 .sv header.sc{border-bottom-color:var(--line)}
-.sv .top{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:22px max(4vw,20px)}
+.sv .top{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:22px max(4vw,20px);transition:padding .6s var(--ease)}
+.sv header.sc .top{padding-block:14px}
 .sv .top nav{display:flex;gap:34px}
 .sv .top .r{display:flex;justify-content:flex-end;align-items:center;gap:34px}
 .sv .top nav a,.sv .top .r>a.cap{text-decoration:none;color:var(--soft);transition:color .3s}
@@ -71,12 +73,21 @@ export const CSS = String.raw`.sv{
 .sv .hero h1{font-size:clamp(42px,5.4vw,82px);margin:28px 0 30px;max-width:17ch}
 .sv .hero p.lead{font-size:18px;color:var(--soft);max-width:44ch}
 .sv .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:22px 38px;margin-top:46px}
-.sv .hcard{width:320px;padding:24px 26px 26px;background:rgba(13,14,15,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2px solid var(--gold)}
+.sv .hside{width:340px;display:grid;gap:18px}
+.sv .hnav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sv .hnav .cap{color:var(--soft);font-variant-numeric:tabular-nums;min-width:62px}
+.sv .hnav .arrows{display:flex;gap:6px}
+.sv .hnav .arrows button{width:44px;height:44px;border:1px solid var(--line2);background:rgba(13,14,15,.4);color:var(--ink);font:300 16px var(--sans);cursor:pointer;transition:border-color .4s,background .4s}
+.sv .hnav .arrows button:hover{border-color:var(--brasslt);background:rgba(13,14,15,.7)}
+.sv .hero .slot{inset:auto 6% auto auto;top:22%;width:min(380px,34%);padding:34px 26px;background:rgba(13,14,15,.35)}
+@media(max-width:900px){.sv .hside{width:auto}
+.sv .hero .slot{display:none}}
+@media(max-width:520px){.sv .hnav .arrows{display:none}}
+.sv .hcard{width:auto;padding:24px 26px 26px;background:rgba(13,14,15,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2px solid var(--gold)}
 .sv .hcard .cap{color:var(--brass);font-size:10px}
 .sv .hcard b{display:block;font:500 30px/1.1 var(--serif);margin:12px 0 6px}
 .sv .hcard span{color:var(--soft);font-size:14px}
 @media(max-width:900px){.sv .hgrid{grid-template-columns:minmax(0,1fr)}
-.sv .hcard{width:auto}
 .sv .hero .ph::after{background:linear-gradient(0deg,rgba(13,14,15,.97) 0%,rgba(13,14,15,.8) 50%,rgba(13,14,15,.35) 100%)}}
 .sv .ribbon{background:var(--bg);color:var(--soft);overflow:hidden;border-bottom:1px solid var(--line)}
 .sv .track{display:flex;width:max-content;animation:mq 56s linear infinite}
@@ -225,10 +236,49 @@ export const CSS = String.raw`.sv{
 .sv .dlg h3{font-size:32px;margin:18px 0 14px}
 .sv .dlg p{color:var(--soft)}
 .sv .dlg .btn{margin-top:30px}
-.sv.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
-.sv.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.sv.js .rv{opacity:1;transform:none;transition:none}}
+.sv{
+--gm-ease:cubic-bezier(.16,1,.3,1);      
+--gm-ease-io:cubic-bezier(.65,0,.35,1);  
+--gm-dur:1.15s;
+--gm-fill:var(--brass,#8e99a4)}
+.sv.gm [data-gm="up"]{transition:opacity var(--gm-dur) var(--gm-ease),transform var(--gm-dur) var(--gm-ease);transition-delay:var(--gm-d,0s)}
+.sv.gm [data-gm="up"]:not(.gm-in){opacity:0;transform:translate3d(0,30px,0)}
+.sv.gm [data-gm="fade"]{transition:opacity 1.4s var(--gm-ease);transition-delay:var(--gm-d,0s)}
+.sv.gm [data-gm="fade"]:not(.gm-in){opacity:0}
+.sv .gm-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sv .gm-w>span{display:inline-block}
+.sv.gm [data-gm="words"] .gm-w>span{transition:transform 1.25s var(--gm-ease),opacity 1.25s var(--gm-ease);transition-delay:calc(var(--gm-d,0s) + var(--gm-i,0) * 55ms)}
+.sv.gm [data-gm="words"]:not(.gm-in) .gm-w>span{transform:translate3d(0,108%,0);opacity:0}
+.sv.gm [data-gm="curtain"]{transition:clip-path 1.6s var(--gm-ease);transition-delay:var(--gm-d,0s)}
+.sv.gm [data-gm="curtain"]:not(.gm-in){clip-path:inset(100% 0 0 0)}
+.sv.gm [data-gm="curtain"] img{transition:transform 2.2s var(--gm-ease);transition-delay:var(--gm-d,0s)}
+.sv.gm [data-gm="curtain"]:not(.gm-in) img{transform:scale(1.14)}
+.sv.gm [data-gm="draw"]{position:relative;border-top-color:transparent!important}
+.sv.gm [data-gm="draw"]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gm-line,var(--line2,rgba(220,226,232,.22)));transform-origin:left;transition:transform 1.6s var(--gm-ease);transition-delay:var(--gm-d,0s)}
+.sv.gm [data-gm="draw"]:not(.gm-in)::before{transform:scaleX(0)}
+.sv .btn{position:relative;overflow:hidden;isolation:isolate}
+.sv .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gm-fill);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--gm-ease)}
+.sv .btn:hover::before,.sv .btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.sv [data-gm-parallax] img{will-change:transform}
+.sv .gm-slide:not(:first-of-type){opacity:0}
+.sv.gm .gm-slide{opacity:0;visibility:hidden;transition:opacity 1.8s var(--gm-ease-io),visibility 0s linear 1.8s}
+.sv.gm .gm-slide.is-on{opacity:1;visibility:visible;transition:opacity 1.8s var(--gm-ease-io),visibility 0s}
+.sv .gm-slide img{transform:scale(1.09);transition:transform 9s cubic-bezier(.25,.1,.25,1)}
+.sv .gm-slide.is-on img{transform:scale(1)}
+.sv .gm-dots{display:flex;gap:10px;align-items:center}
+.sv .gm-dot{position:relative;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.sv .gm-dot::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(236,238,239,.28)}
+.sv .gm-dot i{position:absolute;left:4px;right:4px;top:50%;height:1px;background:var(--ink,#eceeef);transform:scaleX(0);transform-origin:left}
+.sv .gm-dot.is-on i{animation:gm-progress var(--gm-interval,7s) linear forwards}
+.sv .gm-dot.was i{transform:scaleX(1)}
+.sv .gm-paused .gm-dot.is-on i{animation-play-state:paused}
+@keyframes gm-progress{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.sv.gm [data-gm]:not(.gm-in),.sv.gm [data-gm] .gm-w>span{opacity:1!important;transform:none!important;clip-path:none!important}
+.sv.gm [data-gm],.sv.gm [data-gm] *,.sv .gm-slide,.sv .gm-slide img,.sv .btn::before{transition:none!important}
+.sv.gm [data-gm="draw"]::before{transform:none!important}
+.sv .gm-slide img{transform:none!important}
+.sv .gm-dot.is-on i{animation:none;transform:scaleX(1)}}
 .sv.marca figure.ph{background:radial-gradient(110% 80% at 72% 20%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 64%),linear-gradient(150deg,color-mix(in srgb,var(--gold) 13%,#0b0b0b),#0a0a0a)}
-.sv.marca .hero .ph .slot{border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
 .sv.marca .ph .slot{border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
-.sv.marca .hcard,.sv.marca .fee.hl{border-color:var(--gold)}`
+.sv.marca .hcard,.sv.marca .fee.hl{border-color:var(--gold)}
+.sv .gm-slide.gm-on-single{opacity:1;visibility:visible}`

@@ -88,7 +88,12 @@ export const GRAVITAS: DatosServicios = {
   },
   consultaNombre: 'primera consulta',
   pie: { acerca: 'Despacho de muestra en Guadalajara. Derecho familiar, mercantil, laboral, inmobiliario, sucesiones y amparo.', legal: 'Gravitas Firma Legal es una marca inventada. Personas, precios, fotos y datos de contacto son de muestra.' },
-  fotos: { portada: `${F}/portada.webp`, biblioteca: `${F}/biblioteca.webp`, fachada: `${F}/fachada.webp`, retratos: [`${F}/retrato-1.webp`, `${F}/retrato-2.webp`, `${F}/retrato-3.webp`] },
+  fotos: {
+    carrusel: [
+      { src: `${F}/carrusel-sala.webp`, alt: 'Un abogado mira la ciudad al atardecer desde la sala de juntas del despacho' },
+      { src: `${F}/carrusel-portales.webp`, alt: 'Un abogado cruza unos portales de cantera de noche, iluminados por faroles' },
+    ],
+    portada: `${F}/portada.webp`, biblioteca: `${F}/biblioteca.webp`, fachada: `${F}/fachada.webp`, retratos: [`${F}/retrato-1.webp`, `${F}/retrato-2.webp`, `${F}/retrato-3.webp`] },
   fotoAlt: {
     portada: 'Dos abogados caminan por unos portales de cantera al atardecer',
     biblioteca: 'Biblioteca del despacho con estantes de nogal y un sillón de piel',
