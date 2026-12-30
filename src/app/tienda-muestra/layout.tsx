@@ -6,7 +6,7 @@ import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
 import { AvisoAgregado, BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
 import { PopupDescuento } from '@/tienda-muestra/components/PopupDescuento'
 import { CSS } from '@/tienda-muestra/estilosGlobales'
-import { cormorant, jost } from '@/tienda-muestra/fuente'
+import { bodoni, cormorant, jost } from '@/tienda-muestra/fuente'
 import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: 'Tienda de muestra hecha por Ax Robles. No vende productos reales.',
   robots: { index: false, follow: false, nocache: true },
   // Icono propio (el del restaurante que trae el sitio por defecto no corresponde aquí).
-  icons: { icon: [{ url: '/images/tienda-muestra/icono.svg', type: 'image/svg+xml' }], apple: [{ url: '/images/tienda-muestra/icono-180.png', sizes: '180x180' }] },
+  icons: { icon: [{ url: '/images/tienda-muestra/icono-48.png', sizes: '48x48', type: 'image/png' }, { url: '/images/tienda-muestra/icono-512.png', sizes: '512x512', type: 'image/png' }], apple: [{ url: '/images/tienda-muestra/icono-180.png', sizes: '180x180' }] },
 }
 
 const p = brand.paleta
@@ -37,7 +37,7 @@ export default function TiendaMuestraLayout({ children }: { children: React.Reac
     <>
       {/* Aquí no aplica la cinta de recorridos del demo de restaurante, y el fondo de la página es el de la tienda. */}
       <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${p.fondo}}${CSS}` }} />
-      <div style={TEMA} className={`axj-root axj-serif ${jost.variable} ${cormorant.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
+      <div style={TEMA} className={`axj-root axj-serif ${jost.variable} ${cormorant.variable} ${bodoni.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <CarritoProvider><FavoritosProvider>
           <BarraMuestra />
           <Encabezado />

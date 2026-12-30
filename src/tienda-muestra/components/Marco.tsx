@@ -143,7 +143,7 @@ export function Pie() {
             </div>
           ) : <div className="hidden lg:block" />}
           <div className="flex flex-col items-start gap-6">
-            {marca.logoUrl ? <LogoImagen url={marca.logoUrl} nombre={marca.nombre} grande claro /> : <Logo claro />}
+            {marca.logoUrl ? <LogoImagen url={marca.logoUrl} nombre={marca.nombre} grande claro /> : <Logo claro grande />}
             <p className="max-w-xs text-sm leading-relaxed text-inverse/70">{marca.descripcion}</p>
             <BotonCta className="!border-inverse !text-inverse hover:!bg-inverse hover:!text-foreground" />
           </div>
