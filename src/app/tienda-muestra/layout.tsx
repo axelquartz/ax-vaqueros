@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { IS_DEMO } from '@/lib/demo'
+import { SOLO_JOYAS } from '@/lib/soloJoyas'
 import brand from '@/tienda-muestra/data/brand.json'
 import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
 import { AvisoAgregado, BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
@@ -10,9 +11,17 @@ import { bodoni, cormorant, jost } from '@/tienda-muestra/fuente'
 import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 
 
+const TITULO = `${brand.nombre} · tienda de muestra`
+const DESCRIPCION = 'Tienda de muestra hecha por Ax Robles: así se vería una tienda en línea con tu marca. No vende productos reales.'
+const OG = { url: '/images/tienda-muestra/og.jpg', width: 1200, height: 630, alt: 'Ax Joyas: tienda de muestra hecha por Ax Robles' }
+
 export const metadata: Metadata = {
-  title: `${brand.nombre} · tienda de muestra`,
-  description: 'Tienda de muestra hecha por Ax Robles. No vende productos reales.',
+  // Las miniaturas al compartir (Facebook, WhatsApp, LinkedIn) piden direcciones absolutas.
+  metadataBase: new URL(SOLO_JOYAS ? 'https://joyas.axrobles.com' : 'https://ax-demos-axrobles.netlify.app'),
+  title: TITULO,
+  description: DESCRIPCION,
+  openGraph: { title: TITULO, description: DESCRIPCION, type: 'website', locale: 'es_MX', siteName: 'Ax Joyas', images: [OG] },
+  twitter: { card: 'summary_large_image', title: TITULO, description: DESCRIPCION, images: [OG.url] },
   robots: { index: false, follow: false, nocache: true },
   // Icono propio (el del restaurante que trae el sitio por defecto no corresponde aquí).
   icons: { icon: [{ url: '/images/tienda-muestra/icono-48.png', sizes: '48x48', type: 'image/png' }, { url: '/images/tienda-muestra/icono-512.png', sizes: '512x512', type: 'image/png' }], apple: [{ url: '/images/tienda-muestra/icono-180.png', sizes: '180x180' }] },
