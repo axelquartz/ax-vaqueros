@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { temaServicios } from './tema'
 import type { DatosServicios } from './tipos'
 
 /** «Áreas de <em>práctica</em>»: la última palabra del título va en cursiva suave. */
@@ -74,7 +75,7 @@ export function PaginaServicios({ x }: { x: DatosServicios }) {
   const cinta = x.cinta.map(t => <li key={t}>{t}</li>)
 
   return (
-    <div ref={raiz} className={`sv${x.fotos.portada ? '' : ' marca'}`}>
+    <div ref={raiz} className={`sv${x.fotos.portada ? '' : ' marca'}`} style={temaServicios(x) as React.CSSProperties}>
       <div className="demo">{x.aviso.arriba}<span className="mid"> · {x.aviso.medio}</span> · <a href="https://axrobles.com/paginas">Quiero una página así</a></div>
 
       <header id="hdr" className={scrolled ? 'sc' : ''}>

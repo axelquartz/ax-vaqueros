@@ -228,7 +228,7 @@ export const CSS = String.raw`.sv{
 .sv.js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
 .sv.js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.sv.js .rv{opacity:1;transform:none;transition:none}}
-.sv.marca figure.ph{background:radial-gradient(110% 80% at 72% 20%,color-mix(in srgb,var(--gold) 24%,transparent),transparent 62%),linear-gradient(150deg,color-mix(in srgb,var(--gold) 13%,#0b0b0b),#0a0a0a)}
+.sv.marca figure.ph{background:radial-gradient(110% 80% at 72% 20%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 64%),linear-gradient(150deg,color-mix(in srgb,var(--gold) 13%,#0b0b0b),#0a0a0a)}
 .sv.marca .hero .ph .slot{border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
 .sv.marca .ph .slot{border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
 .sv.marca .hcard,.sv.marca .fee.hl{border-color:var(--gold)}`
