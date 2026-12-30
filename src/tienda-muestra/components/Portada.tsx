@@ -21,14 +21,14 @@ export interface Diapositiva {
 }
 export interface TextosPortada { etiqueta: string; titulo: string[]; texto: string; cta: string; cta2: string; lateral: string; guia: string }
 
-const DURACION_MS = 6500
+const DURACION_MS = 4500
 const CHAMPAGNE = '#CDB88E'
 
 const BTN_CLARO = 'inline-flex h-14 items-center justify-center bg-inverse px-10 text-xs font-bold uppercase tracking-[0.22em] text-foreground transition-[opacity,transform] duration-300 hover:opacity-90 active:scale-[0.98]'
 
 /**
  * Portada de campaña de Ax Joyas: tres fotos que se funden despacio, con zoom lento y grano de película, y un titular enorme que se revela línea por línea.
- * Cada foto enlaza a la pieza que luce ("En la campaña"). Avanza sola cada 6.5 s, pero se detiene al pasar el cursor, al enfocar con teclado, con el botón de pausa
+ * Cada foto enlaza a la pieza que luce ("En la campaña"). Avanza sola cada 4.5 s, pero se detiene al pasar el cursor, al enfocar con teclado, con el botón de pausa
  * y siempre que la persona pidió reducir el movimiento (entonces solo cambia con los botones).
  */
 export function Portada({ textos: h, diapositivas, base }: { textos: TextosPortada; diapositivas: Diapositiva[]; base: string }) {

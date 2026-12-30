@@ -10,7 +10,7 @@ const PORTADA = `
 @keyframes axj-kb2{from{transform:scale(1.02)}to{transform:scale(1.11)}}
 .axj-grano::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
 @keyframes axj-progreso{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.axj-progreso{transform-origin:left;animation:axj-progreso var(--dur,6500ms) linear forwards}
+.axj-progreso{transform-origin:left;animation:axj-progreso var(--dur,4500ms) linear forwards}
 .axj-pausado .axj-progreso{animation-play-state:paused}
 @keyframes axj-guia{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .axj-guia{animation:axj-guia 2.6s cubic-bezier(.6,0,.2,1) infinite}

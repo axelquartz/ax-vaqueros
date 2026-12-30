@@ -37,22 +37,22 @@ describe('portada de campaña', () => {
     expect(marcada()).toBe(0); fireEvent.click(screen.getByRole('button', { name: 'Ver la imagen 3 de 3' }))
     expect(marcada()).toBe(2); expect(document.querySelector('p.font-display')?.textContent?.replace(/\s+/g, ' ')).toBe('03 / 03')
   })
-  it('avanza sola cada 6.5 s y da la vuelta', () => {
+  it('avanza sola cada 4.5 s y da la vuelta', () => {
     montar()
-    avanzar(6400); expect(marcada()).toBe(0); avanzar(200); expect(marcada()).toBe(1)
-    avanzar(6500); expect(marcada()).toBe(2); avanzar(6500); expect(marcada()).toBe(0)
+    avanzar(4400); expect(marcada()).toBe(0); avanzar(200); expect(marcada()).toBe(1)
+    avanzar(4500); expect(marcada()).toBe(2); avanzar(4500); expect(marcada()).toBe(0)
   })
   it('el botón de pausa la detiene y reanudar la vuelve a poner en marcha', () => {
     montar()
     const pausa = screen.getByRole('button', { name: 'Pausar la campaña' }); expect(pausa).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(pausa); expect(screen.getByRole('button', { name: 'Reanudar la campaña' })).toHaveAttribute('aria-pressed', 'true')
     avanzar(30_000); expect(marcada()).toBe(0)
-    fireEvent.click(screen.getByRole('button', { name: 'Reanudar la campaña' })); avanzar(6600); expect(marcada()).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Reanudar la campaña' })); avanzar(4600); expect(marcada()).toBe(1)
   })
   it('se detiene mientras el cursor está encima o hay un elemento enfocado, y sigue al salir', () => {
     montar(); const seccion = document.querySelector('section')!
     fireEvent.mouseEnter(seccion); avanzar(20_000); expect(marcada()).toBe(0)
-    fireEvent.mouseLeave(seccion); avanzar(6600); expect(marcada()).toBe(1)
+    fireEvent.mouseLeave(seccion); avanzar(4600); expect(marcada()).toBe(1)
     fireEvent.focus(screen.getByRole('link', { name: 'Descubrir la colección' })); avanzar(20_000); expect(marcada()).toBe(1)
   })
   it('con "reducir movimiento" no avanza sola, no ofrece pausa (no hace falta) y los puntos siguen funcionando', () => {

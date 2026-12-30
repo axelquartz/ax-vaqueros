@@ -15,10 +15,10 @@ const CINTA = ['Precios con todo incluido', 'Envío hasta tu hogar', 'Tarjetas d
 
 /** La campaña de la portada: tres fotos de la marca y la pieza que luce cada una. En escritorio, las fotos con las joyas al centro se corren a la derecha para que no queden bajo el texto. */
 const CAMPANA: { src: string; movil?: string; alt: string; posicion: string; escritorio?: string; pieza?: string; coleccion?: string }[] = [
-  { src: '/images/tienda-muestra/portada.webp', alt: 'Mujer de perfil con un collar de perlas barrocas y un brazalete de oro satinado', posicion: '74% center', pieza: 'collar-cuentas' },
+  { src: '/images/tienda-muestra/campana-jardin.webp', movil: '/images/tienda-muestra/campana-jardin-movil.webp', alt: 'Mujer con abrigo camel y guantes caminando por un jardín francés frente a un château, con brazalete, anillo y aretes de oro', posicion: '50% center', coleccion: 'aretes' },
   { src: '/images/tienda-muestra/campana-sombra.webp', alt: 'Retrato en penumbra de una mujer de perfil con un ear cuff de oro y una cadena fina', posicion: '93% center', coleccion: 'aretes' },
   { src: '/images/tienda-muestra/campana-biblioteca.webp', movil: '/images/tienda-muestra/campana-biblioteca-movil.webp', alt: 'Mujer en una biblioteca de madera, sentada en un sillón de cuero, con un anillo de sello, brazaletes y aretes de oro', posicion: '50% center', coleccion: 'pulseras' },
-  { src: '/images/tienda-muestra/campana-jardin.webp', movil: '/images/tienda-muestra/campana-jardin-movil.webp', alt: 'Mujer con abrigo camel y guantes caminando por un jardín francés frente a un château, con brazalete, anillo y aretes de oro', posicion: '50% center', coleccion: 'aretes' },
+  { src: '/images/tienda-muestra/portada.webp', alt: 'Mujer de perfil con un collar de perlas barrocas y un brazalete de oro satinado', posicion: '74% center', pieza: 'collar-cuentas' },
   { src: '/images/tienda-muestra/portada-duo.webp', alt: 'Dos mujeres de espaldas, con un arete de ágata y un collar de media luna', posicion: '70% center', escritorio: 'md:origin-left md:scale-[1.14]', pieza: 'aretes-agata' },
   { src: '/images/tienda-muestra/portada-mano.webp', alt: 'Una mano junto a un brazalete de oro y un collar de perlas sobre lino', posicion: '62% center', escritorio: 'md:origin-[0%_55%] md:scale-[1.32]', pieza: 'pulsera-brazalete' },
 ]
