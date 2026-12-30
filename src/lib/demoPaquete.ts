@@ -7,6 +7,7 @@
  *
  * El formato (v: 1) es un contrato con AxOps (lib/demoPublicar.ts). Todo lo que llega se valida y se recorta: lo que no cumple se descarta.
  */
+import { esGiroPlaceholder, type GiroPlaceholder } from '@/lib/placeholders'
 import { hexValido } from '@/lib/brand'
 import { estiloValido, FORMAS, TIPOGRAFIAS, type EstiloId, type PerfilMarca } from '@/lib/estilos'
 import { limpiarNotas } from '@/lib/textoPublico'
@@ -202,6 +203,10 @@ export interface PaqueteTienda {
   historia: string
   ficha: { vende: string; direccion: string; horario: string }
   nivel: NivelTienda
+  /** Carácter de la marca (de su logo y su sitio): la letra de los títulos y un segundo color. Opcional. */
+  perfil?: { tipografia?: (typeof TIPOGRAFIAS_TIENDA)[number]; color2?: string }
+  /** Giro de la foto de muestra para los productos sin foto real (solo si el negocio lo admite). Sin él, esos productos llevan el recuadro "Aquí va la foto real de tu producto". */
+  placeholder?: GiroPlaceholder
   /** Tipo de producto (joyeria, ropa…), solo para el lema de la tienda. */
   tipoProducto: string
   colecciones: { id: string; nombre: string }[]
@@ -212,6 +217,7 @@ export interface PaqueteTienda {
 }
 const MAX_COLECCIONES_TIENDA = 12
 const MAX_PRODUCTOS_TIENDA = 60
+export const TIPOGRAFIAS_TIENDA = ['formal', 'rustica', 'moderna', 'condensada'] as const
 const TIPOS_PRODUCTO = ['joyeria', 'ropa', 'belleza', 'hogar', 'artesanias', 'mascotas', 'otros']
 
 /** Convierte lo que llegó de la base en un paquete de tienda seguro, o null si no sirve (formato, color, logo o productos inválidos). */
@@ -242,6 +248,9 @@ export function sanearTienda(raw: unknown): PaqueteTienda | null {
   if (!productos.length) return null
   const usadas = new Set(productos.map(p => p.coleccion))
   const f = obj(r.ficha)
+  const pf = obj(r.perfil), tipografia = (TIPOGRAFIAS_TIENDA as readonly string[]).includes(pf.tipografia as string) ? (pf.tipografia as (typeof TIPOGRAFIAS_TIENDA)[number]) : undefined
+  const color2 = hexValido(typeof pf.color2 === 'string' ? pf.color2 : null) ?? undefined
+  const perfil = tipografia || color2 ? { ...(tipografia ? { tipografia } : {}), ...(color2 ? { color2 } : {}) } : null
   const cta = obj(r.cta), ctaTexto = texto(cta.texto, 60), ctaUrl = typeof cta.url === 'string' ? cta.url.trim() : ''
   return {
     v: 3,
@@ -253,6 +262,8 @@ export function sanearTienda(raw: unknown): PaqueteTienda | null {
     historia: limpiarNotas(texto(r.historia, 700), false),
     ficha: { vende: limpiarNotas(texto(f.vende, 240)), direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },
     nivel,
+    ...(perfil ? { perfil } : {}),
+    ...(esGiroPlaceholder(r.placeholder) ? { placeholder: r.placeholder } : {}),
     tipoProducto: TIPOS_PRODUCTO.includes(r.tipoProducto as string) ? (r.tipoProducto as string) : 'otros',
     colecciones: colecciones.filter(c => usadas.has(c.id)),
     productos,

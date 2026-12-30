@@ -7,7 +7,7 @@ import { cargarTienda, temaDeTienda } from '@/lib/tiendaPaquete'
 import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
 import { AvisoAgregado, BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
 import { CSS } from '@/tienda-muestra/estilosGlobales'
-import { jost } from '@/tienda-muestra/fuente'
+import { cormorant, jost, oswald, robotoSlab } from '@/tienda-muestra/fuente'
 import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 import { TiendaProvider } from '@/tienda-muestra/TiendaContext'
 
@@ -31,12 +31,12 @@ async function Tienda({ params, children }: { params: Promise<{ clave: string }>
   const t = await cargarTienda(clave)
   if (t.estado === 'error') return <NoDisponible titulo="La tienda no está disponible por ahora" texto="Intenta de nuevo en unos minutos." />
   if (t.estado !== 'ok') notFound()
-  const { fondo, vars } = temaDeTienda(t.paquete.color)
+  const { fondo, vars, clase } = temaDeTienda(t.paquete.color, t.paquete.perfil)
   return (
     <>
       {/* Aquí no aplica la cinta de recorridos del demo de restaurante, y el fondo de la página es el de la tienda. */}
       <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${fondo}}${CSS}` }} />
-      <div style={vars as React.CSSProperties} className={`axj-root ${jost.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
+      <div style={vars as React.CSSProperties} className={`axj-root ${clase} ${jost.variable} ${cormorant.variable} ${robotoSlab.variable} ${oswald.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <TiendaProvider datos={t.datos}>
           <CarritoProvider><FavoritosProvider>
             <BarraMuestra />

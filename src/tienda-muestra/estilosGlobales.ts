@@ -16,4 +16,10 @@ const PORTADA = `
 .axj-guia{animation:axj-guia 2.6s cubic-bezier(.6,0,.2,1) infinite}
 @media (prefers-reduced-motion:reduce){.axj-linea>span{animation:none;transform:none}.axj-kb2 img{animation:none}.axj-progreso{animation:none;transform:none}.axj-guia{animation:none;transform:none}}
 `
-export const CSS = BASE + PORTADA
+/** Tiendas de prospectos: la letra de los títulos sigue el carácter de su marca. */
+const TIPOGRAFIAS = `
+.axj-tipo-formal .font-display{font-family:var(--font-cormorant),Georgia,serif;font-weight:500;text-transform:none;letter-spacing:-.01em}
+.axj-tipo-rustica .font-display{font-family:var(--font-roboto-slab-t),Georgia,serif;font-weight:600;text-transform:none;letter-spacing:0}
+.axj-tipo-condensada .font-display{font-family:var(--font-oswald),'Arial Narrow',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+`
+export const CSS = BASE + PORTADA + TIPOGRAFIAS

@@ -50,7 +50,7 @@ export function CarritoVista() {
             const p = piezaPorId(l.linea.piezaId, catalogo)!, max = Math.min(10, existenciasDe(l.linea.piezaId, l.linea.varianteId, catalogo))
             return (
               <li key={`${l.linea.piezaId}:${l.linea.varianteId}`} className="flex gap-5 py-6">
-                <Foto src={rutaFoto(p, 'producto')} alt={p.fotos.producto} className="h-32 w-24 shrink-0" />
+                <Foto src={rutaFoto(p, 'producto')} alt={p.fotos.producto} corta className="h-32 w-24 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <div className="flex justify-between gap-2">
                     <div><p className="text-[13px] font-bold uppercase tracking-[0.12em] text-foreground">{l.nombre}</p><p className="text-sm text-secondary">{l.variante} · {mx(l.precioUnitario)} c/u</p></div>

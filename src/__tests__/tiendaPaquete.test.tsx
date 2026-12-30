@@ -5,6 +5,7 @@ import { claveValida, leerDemo, leerPaquete, sanearCualquiera, sanearTienda, vac
 import { datosDeTienda, temaDeTienda } from '@/lib/tiendaPaquete'
 import { contraste } from '@/lib/brand'
 import { CarritoProvider, useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
+import { VARIANTES_PLACEHOLDER } from '@/lib/placeholders'
 import { Foto } from '@/tienda-muestra/components/Foto'
 import { FichaPieza } from '@/tienda-muestra/components/FichaPieza'
 import { Galeria } from '@/tienda-muestra/components/Galeria'
@@ -142,11 +143,36 @@ describe('componentes de la tienda de un prospecto', () => {
   const conTienda = (ui: React.ReactNode) => render(<TiendaProvider datos={datos}><CarritoProvider><FavoritosProvider>{ui}</FavoritosProvider></CarritoProvider></TiendaProvider>)
   const real = piezaPorId('collar-luna', datos.catalogo)!, ejemplo = piezaPorId('ej-aretes-gota', datos.catalogo)!
 
-  it('Foto: sin foto es un recuadro con el nombre; con foto propia no lleva etiqueta de muestra ni ruta base', () => {
+  it('Foto: sin foto es el recuadro "Aquí va la foto real de tu producto"; con foto propia no lleva etiqueta de muestra ni ruta base', () => {
     conTienda(<><Foto src="" alt="Aretes de gota" /><Foto src={FOTO} alt="Collar Luna" /></>)
-    expect(screen.getByRole('img', { name: 'Aretes de gota' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Aretes de gota. Aquí va la foto real de tu producto.' })).toBeInTheDocument()
+    expect(screen.getByText('Aquí va la foto real de tu producto')).toBeInTheDocument(); expect(screen.getByText('En tu tienda usaremos tus fotos reales.')).toBeInTheDocument()
     const img = document.querySelector('img')!; expect(img.getAttribute('src')).toBe(FOTO); expect(img.getAttribute('alt')).toBe('Collar Luna')
     expect(screen.queryByText('Foto de muestra')).toBeNull()
+  })
+  it('Foto: en fichas chicas y en el carrito el recuadro lleva la versión corta, sin la segunda línea', () => {
+    conTienda(<><Foto src="" alt="A" chica /><Foto src="" alt="B" corta /></>)
+    expect(screen.getAllByText('Foto real de tu producto')).toHaveLength(2); expect(screen.queryByText('Aquí va la foto real de tu producto')).toBeNull(); expect(screen.queryByText('En tu tienda usaremos tus fotos reales.')).toBeNull()
+  })
+  it('Foto: con giro que admite foto de muestra y archivos disponibles, la usa con la etiqueta "Foto de muestra" (siempre la misma para el mismo producto)', () => {
+    VARIANTES_PLACEHOLDER.joyeria = 3
+    try {
+      const d = datosDeTienda(CLAVE, sanearTienda(tienda({ placeholder: 'joyeria' }))!)
+      const r = render(<TiendaProvider datos={d}><Foto src="" alt="Aretes de gota" /></TiendaProvider>)
+      const src1 = document.querySelector('img')!.getAttribute('src'); expect(src1).toMatch(/^\/images\/placeholders\/joyeria-[123]\.webp$/); expect(screen.getByText('Foto de muestra')).toBeInTheDocument()
+      r.unmount(); render(<TiendaProvider datos={d}><Foto src="" alt="Aretes de gota" /></TiendaProvider>); expect(document.querySelector('img')!.getAttribute('src')).toBe(src1)
+      fireEvent.error(document.querySelector('img')!) // si el archivo no carga, vuelve al recuadro de foto real, sin etiqueta de muestra
+      expect(screen.getByText('Aquí va la foto real de tu producto')).toBeInTheDocument(); expect(screen.queryByText('Foto de muestra')).toBeNull()
+    } finally { delete VARIANTES_PLACEHOLDER.joyeria }
+  })
+  it('Foto: con giro admitido pero sin archivos todavía, o sin giro, muestra el recuadro de foto real (nunca una imagen rota)', () => {
+    const d = datosDeTienda(CLAVE, sanearTienda(tienda({ placeholder: 'joyeria' }))!)
+    render(<TiendaProvider datos={d}><Foto src="" alt="Aretes" /></TiendaProvider>); expect(document.querySelector('img')).toBeNull(); expect(screen.getByText('Aquí va la foto real de tu producto')).toBeInTheDocument()
+  })
+  it('Foto: una foto real del negocio nunca se sustituye por una de muestra', () => {
+    VARIANTES_PLACEHOLDER.joyeria = 3
+    try { const d = datosDeTienda(CLAVE, sanearTienda(tienda({ placeholder: 'joyeria' }))!); render(<TiendaProvider datos={d}><Foto src={FOTO} alt="Collar Luna" /></TiendaProvider>); expect(document.querySelector('img')!.getAttribute('src')).toBe(FOTO); expect(screen.queryByText('Foto de muestra')).toBeNull() }
+    finally { delete VARIANTES_PLACEHOLDER.joyeria }
   })
   it('Ax Joyas (sin proveedor) sigue poniendo su etiqueta de foto de muestra', () => {
     render(<Foto src="/images/tienda-muestra/aretes-gota-producto.webp" alt="Aretes" />)
@@ -191,5 +217,23 @@ describe('componentes de la tienda de un prospecto', () => {
     expect(screen.queryByText(/pieza/i)).toBeNull()
     render(<CarritoProvider><CarritoVista /></CarritoProvider>)
     expect(screen.getByRole('link', { name: 'Ver las piezas' })).toHaveAttribute('href', '/tienda-muestra')
+  })
+})
+
+describe('marca del negocio en la tienda (letra, segundo color, giro de foto de muestra)', () => {
+  it('sanearTienda acepta perfil y placeholder válidos y descarta lo inválido', () => {
+    const ok = sanearTienda(tienda({ perfil: { tipografia: 'rustica', color2: '#aa3311' }, placeholder: 'velas' }))!
+    expect(ok.perfil).toEqual({ tipografia: 'rustica', color2: '#AA3311' }); expect(ok.placeholder).toBe('velas')
+    const mal = sanearTienda(tienda({ perfil: { tipografia: 'comic', color2: 'rojo' }, placeholder: 'electronica' }))!
+    expect(mal.perfil).toBeUndefined(); expect(mal.placeholder).toBeUndefined()
+    const sin = sanearTienda(tienda())!; expect(sin.perfil).toBeUndefined(); expect(sin.placeholder).toBeUndefined()
+  })
+  it('el tema usa la letra según el carácter de la marca; la moderna es la de siempre', () => {
+    expect(temaDeTienda('#8a5a2b', { tipografia: 'formal' }).clase).toBe('axj-tipo-formal'); expect(temaDeTienda('#8a5a2b', { tipografia: 'condensada' }).clase).toBe('axj-tipo-condensada')
+    expect(temaDeTienda('#8a5a2b', { tipografia: 'moderna' }).clase).toBe(''); expect(temaDeTienda('#8a5a2b').clase).toBe('')
+    expect(temaDeTienda('#8a5a2b', { color2: '#112233' }).vars['--marca-2']).toBe('#112233'); expect(temaDeTienda('#8a5a2b').vars['--marca-2']).toBe('#8a5a2b')
+  })
+  it('el giro de foto de muestra viaja a los datos de la tienda', () => {
+    expect(datosDeTienda(CLAVE, sanearTienda(tienda({ placeholder: 'bolsas' }))!).marca.placeholder).toBe('bolsas'); expect(datosDeTienda(CLAVE, sanearTienda(tienda())!).marca.placeholder).toBeUndefined()
   })
 })

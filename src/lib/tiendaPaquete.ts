@@ -46,6 +46,7 @@ export function datosDeTienda(clave: string, p: PaqueteTienda): DatosTienda {
       etiquetaFoto: null,
       cta: p.cta ?? null,
       logoUrl: p.logoClaro ?? p.logo,
+      ...(p.placeholder ? { placeholder: p.placeholder } : {}),
       pieNota: `${NOTA_NIVEL[p.nivel]} Precios con todo incluido (IVA incluido). Envío y pago de ejemplo: no se cobra nada.`,
       pedidoPrefijo: 'MUESTRA',
       unidad: 'producto',
@@ -58,7 +59,7 @@ export function datosDeTienda(clave: string, p: PaqueteTienda): DatosTienda {
  * Tema claro de la tienda a partir del color del negocio: fondo y líneas son tintes muy suaves de su color, y el texto, un tono oscuro del mismo color
  * (con contraste garantizado de lectura). Así cada tienda se siente de su marca sin arriesgar que no se lea.
  */
-export function temaDeTienda(color: string): { fondo: string; vars: Record<string, string> } {
+export function temaDeTienda(color: string, perfil?: PaqueteTienda['perfil']): { fondo: string; vars: Record<string, string>; clase: string } {
   const fondo = mezclar(color, 0.94), superficie = mezclar(color, 0.97)
   let tinta = mezclar(color, -0.78)
   if (contraste(tinta, fondo) < 9) tinta = '#1F1B17'
@@ -72,10 +73,12 @@ export function temaDeTienda(color: string): { fondo: string; vars: Record<strin
       '--bg-base': fondo, '--bg-surface': superficie, '--bg-elevated': mezclar(color, 0.9), '--bg-overlay': mezclar(color, 0.85),
       '--border-subtle': mezclar(color, 0.88), '--border': linea, '--border-strong': mezclar(color, 0.55),
       '--text': tinta, '--text-secondary': suave, '--text-muted': mezclar(suave, 0.2), '--text-inverse': fondo,
-      '--marca': color, '--brand': tinta, '--brand-light': suave, '--brand-muted': mezclar(color, 0.4), '--brand-ink': tinta,
+      '--marca': color, '--marca-2': perfil?.color2 ?? color, '--brand': tinta, '--brand-light': suave, '--brand-muted': mezclar(color, 0.4), '--brand-ink': tinta,
       '--success': '#3F7D58', '--error': '#B4442F', '--warning': '#8E6410',
       '--f-display': 'var(--font-jost)', '--f-sans': 'var(--font-jost)',
     },
+    // La letra de los títulos sigue el carácter de la marca (clásica, rústica, condensada o moderna); la moderna es la de siempre.
+    clase: perfil?.tipografia && perfil.tipografia !== 'moderna' ? `axj-tipo-${perfil.tipografia}` : '',
   }
 }
 

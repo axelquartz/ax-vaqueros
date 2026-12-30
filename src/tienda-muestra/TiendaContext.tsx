@@ -21,6 +21,8 @@ export interface Marca {
   cta: { texto: string; url: string } | null
   /** Logo en imagen (tienda de un prospecto); sin él se usa el logo de Ax Joyas. */
   logoUrl?: string
+  /** Giro de la foto de muestra para los productos sin foto real (ver lib/placeholders). Sin él, esos productos llevan el recuadro "Aquí va la foto real de tu producto". */
+  placeholder?: string
   /** Texto de abajo del pie. */
   pieNota: string
   /** Prefijo del número de pedido de ejemplo. */
