@@ -4,12 +4,12 @@
   "lema": "Joyería y accesorios artesanales",
   "descripcion": "Aretes, collares, pulseras y bolsas hechos a mano. Todo lo que ves aquí es de muestra.",
   "paleta": {
-    "fondo": "#F5F1EA",
-    "superficie": "#FBF9F5",
-    "tinta": "#1F1B17",
-    "tintaSuave": "#5F564D",
-    "linea": "#DDD5C9",
-    "acento": "#1F1B17"
+    "fondo": "#FCFAF6",
+    "superficie": "#FFFFFF",
+    "tinta": "#1B1815",
+    "tintaSuave": "#5C534A",
+    "linea": "#E8E0D2",
+    "acento": "#1B1815"
   },
   "tipografia": {
     "titulos": "Cormorant Garamond (ligera)",
@@ -21,5 +21,52 @@
     "url": "https://axrobles.com/"
   },
   "barra": "Tienda de muestra hecha por Ax Robles. No vende productos reales.",
-  "etiquetaFoto": "Foto de muestra"
+  "etiquetaFoto": "Foto de muestra",
+  "hero": {
+    "etiqueta": "Joyería artesanal · Guadalajara",
+    "titulo": [
+      "No necesitas gritar",
+      "para que te noten."
+    ],
+    "texto": "Oro, perlas y piedras naturales, trabajados a mano, de uno en uno. Piezas discretas, para quien no tiene nada que demostrar.",
+    "cta": "Descubrir la colección",
+    "cta2": "Tarjeta de regalo"
+  },
+  "editorial": {
+    "etiqueta": "Nuestra manera de hacerlo",
+    "titulo": "Menos piezas, mejor hechas.",
+    "parrafos": [
+      "Ax Joyas es una tienda de muestra: su casa de joyería es inventada, pero la forma en que debería sentirse una tienda así, no. Pocas piezas, fotografiadas con calma, descritas con detalle y envueltas con cuidado.",
+      "Aquí no hay temporadas ni urgencias. Hay metales satinados, piedras que no se repiten y un empaque que ya es parte del regalo."
+    ],
+    "cta": "Ver las piezas"
+  },
+  "beneficios": [
+    {
+      "icono": "envio",
+      "titulo": "Envío hasta tu hogar",
+      "texto": "A todo el país, con empaque cuidado. Tarifa de ejemplo, fija en Guadalajara."
+    },
+    {
+      "icono": "regalo",
+      "titulo": "Tarjetas de regalo",
+      "texto": "Digitales, con el monto que elijas y un mensaje personal. De ejemplo."
+    },
+    {
+      "icono": "empaque",
+      "titulo": "Empaque de regalo",
+      "texto": "Caja y papel de seda por solo $45 por pieza."
+    },
+    {
+      "icono": "cambio",
+      "titulo": "Cambios y devoluciones",
+      "texto": "Si no es lo que esperabas, la cambiamos. Condiciones de ejemplo."
+    }
+  ],
+  "newsletter": {
+    "titulo": "Recibe lo nuevo antes que nadie",
+    "texto": "Nuevas piezas, historias del taller y algún regalo ocasional. Sin correo de más.",
+    "boton": "Suscribirme",
+    "nota": "Es una muestra: no se guarda tu correo ni se envía nada."
+  }
 }

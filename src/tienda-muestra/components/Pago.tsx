@@ -52,6 +52,7 @@ export function Pago() {
     <div className="axj-rise mx-auto max-w-xl">
       <h1 className={`${TITULO} text-5xl`}>Pago de muestra</h1>
       <p className="mt-4 border-l border-foreground pl-4 text-sm leading-relaxed text-secondary">Escribe lo que quieras: no se guarda ni se envía a ningún lado, y no se cobra nada. No uses datos reales.</p>
+      <p className="mt-3 text-sm text-secondary"><span className="font-semibold text-foreground">Compras como invitado:</span> no necesitas crear una cuenta ni registrarte.</p>
       <ol className="mt-10 flex gap-6 border-b border-border pb-3" aria-label="Pasos">
         {PASOS.map((t, i) => <li key={t} aria-current={paso === i + 1 ? 'step' : undefined} className={`${ETIQUETA} ${paso === i + 1 ? '!text-foreground underline underline-offset-[10px]' : ''}`}>{i + 1}. {t}</li>)}
       </ol>

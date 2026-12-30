@@ -49,6 +49,7 @@ export function datosDeTienda(clave: string, p: PaqueteTienda): DatosTienda {
       pieNota: `${NOTA_NIVEL[p.nivel]} Precios con todo incluido (IVA incluido). Envío y pago de ejemplo: no se cobra nada.`,
       pedidoPrefijo: 'MUESTRA',
       unidad: 'producto',
+      newsletter: { titulo: 'Recibe las novedades', texto: 'Productos nuevos y avisos de la tienda, sin correo de más.', boton: 'Suscribirme', nota: 'Es una muestra: no se guarda tu correo ni se envía nada.' },
     },
   }
 }

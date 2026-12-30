@@ -6,7 +6,8 @@ import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
 import { AvisoAgregado, BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
 import { PopupDescuento } from '@/tienda-muestra/components/PopupDescuento'
 import { CSS } from '@/tienda-muestra/estilosGlobales'
-import { jost as serif } from '@/tienda-muestra/fuente'
+import { cormorant, jost } from '@/tienda-muestra/fuente'
+import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 
 
 export const metadata: Metadata = {
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
 const p = brand.paleta
 /** Tema claro propio de esta ruta: redefine los tokens solo dentro del contenedor, sin tocar el tema del restaurante. */
 const TEMA = {
-  '--bg-base': p.fondo, '--bg-surface': p.superficie, '--bg-elevated': '#EDE7DC', '--bg-overlay': '#E4DCCE',
-  '--border-subtle': '#E9E2D7', '--border': p.linea, '--border-strong': '#BDB3A4',
-  '--text': p.tinta, '--text-secondary': p.tintaSuave, '--text-muted': '#6B6259', '--text-inverse': p.fondo,
+  '--bg-base': p.fondo, '--bg-surface': p.superficie, '--bg-elevated': '#F4EFE6', '--bg-overlay': '#EAE3D6',
+  '--border-subtle': '#F0EADF', '--border': p.linea, '--border-strong': '#CBC1AF',
+  '--text': p.tinta, '--text-secondary': p.tintaSuave, '--text-muted': '#70675D', '--text-inverse': p.fondo,
   '--brand': p.acento, '--brand-light': '#3A332C', '--brand-muted': '#8A7F72', '--brand-ink': p.acento,
   '--success': '#3F7D58', '--error': '#B4442F', '--warning': '#8E6410',
   '--f-display': 'var(--font-jost)', '--f-sans': 'var(--font-jost)',
@@ -36,8 +37,8 @@ export default function TiendaMuestraLayout({ children }: { children: React.Reac
     <>
       {/* Aquí no aplica la cinta de recorridos del demo de restaurante, y el fondo de la página es el de la tienda. */}
       <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${p.fondo}}${CSS}` }} />
-      <div style={TEMA} className={`axj-root ${serif.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
-        <CarritoProvider>
+      <div style={TEMA} className={`axj-root axj-serif ${jost.variable} ${cormorant.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
+        <CarritoProvider><FavoritosProvider>
           <BarraMuestra />
           <Encabezado />
           <main className="py-10 sm:py-14">{children}</main>
@@ -45,7 +46,7 @@ export default function TiendaMuestraLayout({ children }: { children: React.Reac
           <CarritoFlotante />
           <AvisoAgregado />
           <PopupDescuento />
-        </CarritoProvider>
+        </FavoritosProvider></CarritoProvider>
       </div>
     </>
   )

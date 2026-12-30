@@ -2,7 +2,10 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { Beneficios } from '@/tienda-muestra/components/Beneficios'
+import { BotonFavorito } from '@/tienda-muestra/components/BotonFavorito'
 import { Galeria } from '@/tienda-muestra/components/Galeria'
+import { Sugeridos } from '@/tienda-muestra/components/Sugeridos'
 import { useCarritoMuestra } from '@/tienda-muestra/CarritoContext'
 import { leyendaExistencias, mx } from '@/tienda-muestra/lib/catalogo'
 import { useTienda } from '@/tienda-muestra/TiendaContext'
@@ -12,9 +15,21 @@ import type { Pieza } from '@/tienda-muestra/tipos'
 
 const TITULO_VARIANTE = { color: 'Color', material: 'Material', largo: 'Largo' } as const
 
+/** Sección plegable de la ficha (descripción, materiales, cuidados…): un <details> nativo, con teclado y lector de pantalla incluidos. */
+function Acordeon({ titulo, abierto = false, children }: { titulo: string; abierto?: boolean; children: React.ReactNode }) {
+  return (
+    <details open={abierto} className="group border-b border-border">
+      <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-foreground [&::-webkit-details-marker]:hidden">
+        {titulo}<span aria-hidden className="text-xl font-normal transition-transform duration-300 group-open:rotate-45">+</span>
+      </summary>
+      <div className="space-y-4 pb-6 text-[15px] leading-relaxed text-secondary">{children}</div>
+    </details>
+  )
+}
+
 export function FichaPieza({ pieza }: { pieza: Pieza }) {
   const { agregar, lineas } = useCarritoMuestra()
-  const { catalogo, base, prospecto } = useTienda()
+  const { catalogo, base, prospecto, marca } = useTienda()
   const primera = pieza.variantes.find(v => v.existencias > 0) ?? pieza.variantes[0]
   const [varId, setVarId] = useState(primera.id)
   const [cantidad, setCantidad] = useState(1)
@@ -84,15 +99,38 @@ export function FichaPieza({ pieza }: { pieza: Pieza }) {
             </div>
             <button type="button" onClick={añadir} disabled={disponibles < 1} className={`${BTN_PRIMARIO} flex-1`}>{textoBoton}</button>
           </div>
+          <BotonFavorito piezaId={pieza.id} nombre={pieza.nombre} variante="ficha" className="w-full justify-center" />
 
-          <p className="max-w-md text-base leading-relaxed text-secondary">{pieza.descripcion}</p>
-          {!prospecto && <dl className="grid grid-cols-[7.5rem_1fr] gap-y-3 border-t border-border pt-6 text-sm">
-            <dt className={ETIQUETA}>Materiales</dt><dd className="text-foreground">{pieza.materiales.join(', ')}</dd>
-            <dt className={ETIQUETA}>Medidas</dt><dd className="text-foreground">{pieza.medidas}</dd>
-            <dt className={ETIQUETA}>Peso</dt><dd className="text-foreground">{pieza.pesoG} g</dd>
-          </dl>}
+          {pieza.detalle ? (
+            <div className="border-t border-border">
+              <Acordeon titulo="Descripción" abierto>{pieza.detalle.map((p, i) => <p key={i}>{p}</p>)}</Acordeon>
+              {!prospecto && (
+                <Acordeon titulo="Materiales y medidas">
+                  <dl className="grid grid-cols-[6.5rem_1fr] gap-y-3 text-sm">
+                    <dt className={ETIQUETA}>Materiales</dt><dd className="text-foreground">{pieza.materiales.join(', ')}</dd>
+                    <dt className={ETIQUETA}>Medidas</dt><dd className="text-foreground">{pieza.medidas}</dd>
+                    <dt className={ETIQUETA}>Peso</dt><dd className="text-foreground">{pieza.pesoG} g</dd>
+                  </dl>
+                </Acordeon>
+              )}
+              {pieza.cuidado && <Acordeon titulo="Cuidados"><p>{pieza.cuidado}</p></Acordeon>}
+              {marca.beneficios?.length ? <Acordeon titulo="Envíos y devoluciones">{marca.beneficios.filter(b => b.icono === 'envio' || b.icono === 'cambio').map(b => <p key={b.titulo}><span className="font-semibold text-foreground">{b.titulo}.</span> {b.texto}</p>)}</Acordeon> : null}
+            </div>
+          ) : (
+            <>
+              <p className="max-w-md text-base leading-relaxed text-secondary">{pieza.descripcion}</p>
+              {!prospecto && <dl className="grid grid-cols-[7.5rem_1fr] gap-y-3 border-t border-border pt-6 text-sm">
+                <dt className={ETIQUETA}>Materiales</dt><dd className="text-foreground">{pieza.materiales.join(', ')}</dd>
+                <dt className={ETIQUETA}>Medidas</dt><dd className="text-foreground">{pieza.medidas}</dd>
+                <dt className={ETIQUETA}>Peso</dt><dd className="text-foreground">{pieza.pesoG} g</dd>
+              </dl>}
+            </>
+          )}
         </div>
       </div>
+
+      <Beneficios className="mt-20 border-y border-border py-14 sm:mt-28" />
+      <Sugeridos pieza={pieza} />
 
       {barra && (
         <div role="region" aria-label="Agregar al carrito" className="axj-pop fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-5 py-3 backdrop-blur">

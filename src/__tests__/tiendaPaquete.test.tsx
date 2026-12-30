@@ -13,6 +13,7 @@ import { CarritoVista } from '@/tienda-muestra/components/Carrito'
 import { Pie } from '@/tienda-muestra/components/Marco'
 import { agregar, numeroDePedido, resumir } from '@/tienda-muestra/lib/carrito'
 import { piezaPorId, rutaFoto } from '@/tienda-muestra/lib/catalogo'
+import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 import { TiendaProvider } from '@/tienda-muestra/TiendaContext'
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/t/abcdefghij0123456789' }))
@@ -138,7 +139,7 @@ describe('carrito con el catálogo de un prospecto', () => {
 
 describe('componentes de la tienda de un prospecto', () => {
   const datos = datosDeTienda(CLAVE, sanearTienda(tienda())!)
-  const conTienda = (ui: React.ReactNode) => render(<TiendaProvider datos={datos}><CarritoProvider>{ui}</CarritoProvider></TiendaProvider>)
+  const conTienda = (ui: React.ReactNode) => render(<TiendaProvider datos={datos}><CarritoProvider><FavoritosProvider>{ui}</FavoritosProvider></CarritoProvider></TiendaProvider>)
   const real = piezaPorId('collar-luna', datos.catalogo)!, ejemplo = piezaPorId('ej-aretes-gota', datos.catalogo)!
 
   it('Foto: sin foto es un recuadro con el nombre; con foto propia no lleva etiqueta de muestra ni ruta base', () => {

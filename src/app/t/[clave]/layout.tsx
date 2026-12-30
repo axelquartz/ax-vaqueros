@@ -8,6 +8,7 @@ import { CarritoProvider } from '@/tienda-muestra/CarritoContext'
 import { AvisoAgregado, BarraMuestra, CarritoFlotante, Encabezado, Pie } from '@/tienda-muestra/components/Marco'
 import { CSS } from '@/tienda-muestra/estilosGlobales'
 import { jost } from '@/tienda-muestra/fuente'
+import { FavoritosProvider } from '@/tienda-muestra/FavoritosContext'
 import { TiendaProvider } from '@/tienda-muestra/TiendaContext'
 
 export const metadata: Metadata = {
@@ -37,14 +38,14 @@ async function Tienda({ params, children }: { params: Promise<{ clave: string }>
       <style dangerouslySetInnerHTML={{ __html: `[data-demo-banner]{display:none}body{background:${fondo}}${CSS}` }} />
       <div style={vars as React.CSSProperties} className={`axj-root ${jost.variable} min-h-screen bg-background font-sans text-foreground antialiased`}>
         <TiendaProvider datos={t.datos}>
-          <CarritoProvider>
+          <CarritoProvider><FavoritosProvider>
             <BarraMuestra />
             <Encabezado />
             <main className="py-10 sm:py-14">{children}</main>
             <Pie />
             <CarritoFlotante />
             <AvisoAgregado />
-          </CarritoProvider>
+          </FavoritosProvider></CarritoProvider>
         </TiendaProvider>
       </div>
     </>

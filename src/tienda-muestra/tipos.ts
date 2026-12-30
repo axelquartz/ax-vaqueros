@@ -23,6 +23,10 @@ export interface Pieza {
   vistas?: VistaFoto[]
   /** Tienda de un prospecto: el nombre y el precio son de ejemplo (ficticios). */
   ejemplo?: boolean
+  /** Descripción larga para la ficha: uno o más párrafos (la corta, `descripcion`, va en las listas). */
+  detalle?: string[]
+  /** Cómo cuidar la pieza (ficha). */
+  cuidado?: string
 }
 export interface Coleccion { id: ColeccionId; nombre: string; descripcion: string }
 export interface Catalogo { colecciones: Coleccion[]; piezas: Pieza[] }

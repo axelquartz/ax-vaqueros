@@ -52,7 +52,12 @@
         "producto": "Aretes de gota en oro satinado sobre lino crudo",
         "detalle": "Un arete de gota en oro satinado de pie contra una piedra caliza",
         "puesta": "Perfil de una mujer con un arete de gota en oro satinado"
-      }
+      },
+      "detalle": [
+        "Una línea limpia y alargada que cae con el movimiento justo. Los Aretes Gota están pensados para quien prefiere que la pieza se note por su proporción y no por su brillo: el acabado satinado captura la luz sin deslumbrar.",
+        "Se cortan y se pulen a mano, de uno en uno, y llevan un gancho sencillo y firme. Pesan 9 g el par, así que se sienten ligeros desde la mañana hasta la noche. Van bien con una camisa de lino y con un vestido negro por igual."
+      ],
+      "cuidado": "Guárdalos secos y por separado, lejos del perfume y de la humedad. Límpialos con un paño suave; evita el cloro y el agua salada."
     },
     {
       "id": "aretes-aro",
@@ -90,7 +95,12 @@
         "producto": "Par de aros martillados en oro sobre papel de algodón",
         "detalle": "Un aro martillado en oro apoyado en una bandeja de nogal",
         "puesta": "Oreja y mandíbula con un aro martillado en oro"
-      }
+      },
+      "detalle": [
+        "Aros pequeños, de los que se dejan puestos. Cada faceta se martilla a mano, así que ningún par es idéntico: la luz rebota distinto en cada uno, y ahí está su carácter.",
+        "El cierre de presión es discreto y seguro. Con 3 cm de diámetro y 11 g, quedan cerca del lóbulo y funcionan solos o acompañados de otros aretes pequeños. Una pieza básica en el sentido más fino de la palabra."
+      ],
+      "cuidado": "Evita el contacto con cremas y perfumes: póntelos al final. Límpialos con un paño seco y guárdalos en su bolsa."
     },
     {
       "id": "aretes-agata",
@@ -122,7 +132,12 @@
         "producto": "Par de aretes de ágata verde con bisel de oro sobre lino gris",
         "detalle": "Un arete de ágata verde con las vetas de la piedra a la vista",
         "puesta": "Mujer de espaldas con un arete de ágata verde"
-      }
+      },
+      "detalle": [
+        "Una ágata verde, ovalada y pulida, engarzada en un bisel liso de oro. La piedra es natural, así que las vetas cambian de una a otra: lo que recibes es un par que nadie más tiene exactamente igual.",
+        "El bisel liso mantiene la atención en la piedra y no en el metal. Miden 2.8 cm de largo y pesan 8 g el par. Funcionan como único acento de un atuendo sobrio; con cabello recogido se lucen por completo."
+      ],
+      "cuidado": "Las piedras naturales no toleran bien los golpes ni el calor directo. Guárdalas aparte y límpialas con un paño suave y ligeramente húmedo."
     },
     {
       "id": "collar-luna",
@@ -159,7 +174,12 @@
         "producto": "Collar de cadena fina con dije de media luna en oro mate",
         "detalle": "Dije de media luna en oro mate sobre lino",
         "puesta": "Clavícula con un collar de media luna en oro sobre una camisa de lino"
-      }
+      },
+      "detalle": [
+        "Una media luna lisa que descansa justo sobre la clavícula. Es un collar de esos que se heredan: sencillo, equilibrado y fácil de combinar con todo lo que ya tienes.",
+        "La cadena es fina y ajustable, con cierre de argolla. Elige entre tres largos (40, 45 o 50 cm) según cómo quieras que caiga el dije. Pesa 14 g, y se siente apenas al llevarlo. Se puede usar solo o en capas con otras cadenas."
+      ],
+      "cuidado": "Quítalo para dormir y para bañarte. Límpialo con un paño suave y guárdalo con la cadena extendida para que no se enrede."
     },
     {
       "id": "collar-piedra",
@@ -192,7 +212,12 @@
         "producto": "Collar con una piedra rodada gris verdosa sobre piedra caliza",
         "detalle": "Piedra rodada gris verdosa con su pequeña argolla de oro, de cerca, sobre lino gris",
         "puesta": "Mujer con suéter camel y un collar de piedra rodada"
-      }
+      },
+      "detalle": [
+        "Una piedra rodada de color gris verdoso, de forma irregular y superficie mate, colgada de una cadena fina. Su belleza es la de las cosas que no se pulieron de más: cada piedra conserva la forma que le dio el tiempo.",
+        "La piedra mide alrededor de 2.2 cm y la cadena, 45 cm. Pesa 22 g, lo suficiente para sentirse presente sin estorbar. Elige cadena de vermeil de oro o de plata 925 según el tono de tu piel y del resto de tus joyas."
+      ],
+      "cuidado": "Evita golpes y exposición prolongada al sol. Limpia la piedra con un paño seco y la cadena con uno suave."
     },
     {
       "id": "collar-cuentas",
@@ -231,7 +256,12 @@
         "producto": "Collar de perlas barrocas sobre lino",
         "detalle": "Perlas barrocas y cierre de oro, de cerca",
         "puesta": "Collar de perlas sobre un abrigo de lana gris"
-      }
+      },
+      "detalle": [
+        "Una hebra de perlas barrocas de agua dulce en marfil cálido. Su forma irregular es justamente su valor: no hay dos iguales, y el lustro cambia suavemente con la luz del día.",
+        "Cada perla va anudada con hilo de seda, y el cierre de vermeil de oro es pequeño y discreto. La hebra mide 45 cm con perlas de 5 a 7 mm, y pesa 26 g. También hay 40 y 50 cm. Es el clásico que va con un suéter de cuello redondo y con un vestido de noche."
+      ],
+      "cuidado": "Las perlas se cuidan poniéndoselas al final y quitándoselas primero. Límpialas con un paño suave y guárdalas planas, nunca colgadas."
     },
     {
       "id": "pulsera-cuerda",
@@ -268,7 +298,12 @@
         "producto": "Pulsera de cadena fina con un dije de disco sobre lino gris",
         "detalle": "Cierre y dije de disco de la pulsera, sobre nogal",
         "puesta": "Muñeca con una pulsera de cadena fina sobre un suéter de cachemira"
-      }
+      },
+      "detalle": [
+        "Una cadena veneciana muy fina con un pequeño disco liso como único detalle. Es la pulsera que casi no se nota hasta que alguien la ve, y entonces no deja de verla.",
+        "El cierre de resorte es seguro y fácil de abrochar con una sola mano. Mide entre 16 y 18 cm según el largo que elijas y pesa solo 6 g. Se lleva sola o apilada con otras, y funciona igual de bien con reloj."
+      ],
+      "cuidado": "Evita el agua y los productos de limpieza. Límpiala con un paño seco y guárdala extendida."
     },
     {
       "id": "pulsera-brazalete",
@@ -300,7 +335,12 @@
         "producto": "Brazalete abierto en oro satinado sobre piedra caliza",
         "detalle": "Extremo redondeado y superficie satinada del brazalete",
         "puesta": "Antebrazo con un brazalete ancho de oro sobre papel de algodón"
-      }
+      },
+      "detalle": [
+        "Un brazalete abierto y ancho, de una sola pieza y con los extremos redondeados. Es la pieza de declaración más tranquila que puedes tener: su presencia viene del volumen y del acabado satinado, no de adornos.",
+        "Se ajusta con la mano, abriéndolo o cerrándolo ligeramente, y se adapta a la mayoría de las muñecas. Mide 6 cm de diámetro y 0.8 cm de ancho, y pesa 28 g. Se ve igual de bien con una manga larga que con la muñeca descubierta."
+      ],
+      "cuidado": "Evita doblarlo en exceso al ajustarlo. Límpialo con un paño suave y guárdalo sin apretarlo contra otras piezas."
     },
     {
       "id": "pulsera-cuentas",
@@ -340,7 +380,12 @@
         "producto": "Pulsera de cuarzo ahumado y piedra luna en círculo sobre lino",
         "detalle": "Cuentas de cuarzo y piedra luna con el separador de oro",
         "puesta": "Muñeca con la pulsera de piedras junto a una correa de reloj de piel"
-      }
+      },
+      "detalle": [
+        "Cuarzo ahumado y piedra luna gris, alternados, con un único separador de oro. Una paleta de tonos tierra y humo que se lleva con todo y que cambia ligeramente con la luz.",
+        "Es elástica, de cuentas de 6 mm, así que se pone y se quita sin cierre. Hay tres largos (chica de 15 cm, mediana de 17 y grande de 19) y pesa 18 g. Se apila bien con una cadena fina y con un reloj de correa."
+      ],
+      "cuidado": "No la estires al ponértela. Evita golpes y el contacto con perfumes; límpiala con un paño suave."
     },
     {
       "id": "bolsa-mini",
@@ -373,7 +418,12 @@
         "producto": "Bolsa mini de cuero arena con solapa y broche dorado, sobre lino",
         "detalle": "Solapa y broche dorado de la bolsa mini de cuero arena",
         "puesta": "Mano sosteniendo la bolsa mini de cuero arena por su correa ancha"
-      }
+      },
+      "detalle": [
+        "Pequeña, estructurada y hecha para lo esencial: llaves, tarjetero, teléfono y un labial. El cuero vegetal tiene un grano suave y un tono que mejora con el uso.",
+        "Cierra con broche metálico y lleva forro de algodón. Mide 18 × 13 × 5 cm y la correa se ajusta hasta 110 cm, para llevarla al hombro o cruzada. Pesa 280 g. Disponible en arena y en café."
+      ],
+      "cuidado": "Límpiala con un paño ligeramente húmedo y déjala secar al aire. Evita el sol directo y guárdala rellena de papel para que mantenga la forma."
     },
     {
       "id": "bolsa-tote",
@@ -405,7 +455,12 @@
         "producto": "Bolsa tote de lona natural con asas de cuero café, de pie contra una pared de yeso",
         "detalle": "Asa de cuero y trama de la lona natural de la bolsa tote",
         "puesta": "Persona con camisa de lino cargando la bolsa tote de lona al hombro"
-      }
+      },
+      "detalle": [
+        "La bolsa de todos los días, sin concesiones: lona de algodón firme, asas largas de cuero vegetal y el espacio para llevar el día entero. Es sencilla a propósito, para que combine con todo.",
+        "Mide 38 × 34 × 12 cm, con asas de 60 cm que permiten llevarla al hombro incluso con abrigo, y un bolsillo interior para lo que no quieres perder. Pesa 520 g vacía. Disponible en natural y en negro."
+      ],
+      "cuidado": "La lona se limpia con un paño húmedo y jabón neutro. Las asas de cuero se cuidan con un paño seco; evita remojarlas."
     },
     {
       "id": "bolsa-cruzada",
@@ -438,7 +493,12 @@
         "producto": "Bolsa cruzada de cuero miel con solapa y bolsillo exterior, sobre papel de algodón",
         "detalle": "Borde de la solapa y bolsillo exterior de la bolsa cruzada de cuero miel",
         "puesta": "Torso con suéter café y la bolsa cruzada de cuero miel cruzada al cuerpo"
-      }
+      },
+      "detalle": [
+        "Mediana, con solapa y un bolsillo exterior para lo que necesitas a mano. Una bolsa cruzada que se ve igual de bien con jeans que con un traje sastre.",
+        "Mide 24 × 18 × 7 cm y la correa se ajusta hasta 120 cm. Es de cuero vegetal con forro de algodón y herrajes de latón, y pesa 410 g. Disponible en miel y en negro. Está hecha para usarse todos los días y verse mejor cada vez."
+      ],
+      "cuidado": "Limpia con un paño suave y ligeramente húmedo. Evita la lluvia intensa y el sol directo; guárdala con relleno."
     }
   ]
 }

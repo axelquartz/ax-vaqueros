@@ -91,6 +91,7 @@ export function CarritoVista() {
         <Totales r={r} />
         <Link href={`${base}/pago`} aria-disabled={!r.envio?.ok} onClick={e => { if (!r.envio?.ok) e.preventDefault() }} className={`${BTN_PRIMARIO} w-full ${r.envio?.ok ? '' : '!bg-elevated !text-muted'}`}>Continuar con el pago</Link>
         {!r.envio?.ok && <p className="-mt-3 text-xs text-secondary">Escribe tu código postal para continuar.</p>}
+        <p className="text-center text-xs leading-relaxed text-secondary">Compras como invitado: no necesitas crear una cuenta ni registrarte.</p>
         <Link href={base} className={`flex min-h-[44px] items-center justify-center text-sm text-secondary ${ENLACE}`}>Seguir viendo {palabras.otros}</Link>
       </aside>
     </div>

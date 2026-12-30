@@ -27,6 +27,12 @@ export interface Marca {
   pedidoPrefijo: string
   /** Cómo se llama lo que se vende: "pieza" (joyería) o "producto". */
   unidad: 'pieza' | 'producto'
+  /** Beneficios de comprar aquí (envíos, regalo…); sin ellos no se muestra la sección. */
+  beneficios?: { icono: string; titulo: string; texto: string }[]
+  /** Muestra el ícono y la pantalla de "Mi cuenta" (de muestra, sin cuentas reales). Solo Ax Joyas; las tiendas de prospectos no lo llevan. */
+  cuenta?: boolean
+  /** Suscripción al boletín del pie (de mentira: no guarda nada). */
+  newsletter?: { titulo: string; texto: string; boton: string; nota: string }
 }
 
 /** Las palabras de la unidad con su género: pieza/producto, una/un, las/los. */
@@ -52,6 +58,9 @@ export const TIENDA_MUESTRA: DatosTienda = {
     pieNota: 'Precios con todo incluido (IVA incluido). Envío, empaque de regalo y cupón de ejemplo. Fotos de muestra.',
     pedidoPrefijo: 'AXJ-MUESTRA',
     unidad: 'pieza',
+    beneficios: brand.beneficios,
+    newsletter: brand.newsletter,
+    cuenta: true,
   },
   prospecto: false,
 }
