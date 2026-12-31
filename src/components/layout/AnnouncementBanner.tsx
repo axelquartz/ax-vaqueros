@@ -21,9 +21,9 @@ export function mensajeDelAviso(demo: { menuParcial?: boolean; simulado?: { menu
   if (!demo) return base.split(nombreBase).join(nombreBase)
   const partes = ['Demo de ejemplo: todo es simulado, no se cobra nada.']
   if (demo.simulado?.menu && demo.simulado.textos) partes.push('Menú y textos de ejemplo.')
-  else if (demo.simulado?.menu) partes.push('Menú de ejemplo: platillos y precios ilustrativos.')
+  else if (demo.simulado?.menu) partes.push('Menú de ejemplo: platillos y precios ilustrativos; el menú final será mucho más completo y real.')
   else if (demo.simulado?.textos) partes.push('Algunos textos son de ejemplo.')
-  else if (demo.menuParcial) partes.push('Menú parcial.')
+  else if (demo.menuParcial) partes.push('Carta corta de ejemplo con los platillos que se encontraron: el menú final será mucho más completo y real.')
   return partes.join(' ')
 }
 
