@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { IS_DEMO } from '@/lib/demo'
 import { DEMO_SKIN } from '@/lib/basePath'
 import { GIROS } from '@/lib/giros'
@@ -15,7 +16,8 @@ export function DemoBanner({ giros = true, cta = false }: { giros?: boolean; cta
     <div role="note" data-demo-banner className="bg-brand/15 border-b border-brand/30 text-foreground text-[11px] leading-none px-3 py-1.5 flex items-center justify-between gap-x-3 gap-y-1 min-h-11">
       <div className="flex items-center gap-x-3 min-w-0">
         <strong className="shrink-0 rounded bg-foreground px-1.5 py-1 text-[10px] uppercase leading-none tracking-[0.16em] text-background">Demo</strong>
-        <RecorridosDemo />
+        {/* usePathname() necesita Suspense en las páginas que se generan de antemano */}
+        <Suspense fallback={<span className="inline-block h-8 w-56" aria-hidden />}><RecorridosDemo /></Suspense>
         {/* Enlaces completos (<a>): cada giro es una compilación distinta, no una página de ésta. En el demo de un prospecto no se muestra: ese demo abre en su giro. */}
         {giros && <nav aria-label="Giros del demo" className="hidden sm:flex gap-x-2 items-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-secondary">Giro</span>
