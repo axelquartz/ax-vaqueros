@@ -32,7 +32,7 @@ export function RecuadroValor() {
   const vence = textoVencimiento(demo.vence)
   if (!valor && !vence) return null
   return (
-    <section aria-label="Lo que ganas con tu tienda" className="max-w-[min(90vw,1200px)] mx-auto w-full px-4 pt-8">
+    <section aria-label="Lo que ganas con tu tienda" className="max-w-[min(90vw,1200px)] mx-auto w-full pt-8">
       <div className="border-y border-border py-6 space-y-2.5">
         {valor && (<>
           <h2 className="font-display text-2xl font-semibold leading-tight text-foreground">{valor.titulo}</h2>

@@ -96,7 +96,7 @@ export function PortadaDemo() {
   const izquierda = estilo === 'oscuro' || conFoto
 
   const contenido = (
-    <div className={`relative mx-auto flex w-full max-w-[min(90vw,1200px)] flex-col px-4 ${compacta ? 'gap-2 py-6 sm:py-8' : 'gap-5 py-12 sm:gap-6 sm:py-20'} ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
+    <div className={`relative mx-auto flex w-full max-w-[min(90vw,1200px)] flex-col ${compacta ? 'gap-2 py-6 sm:py-8' : 'gap-5 py-12 sm:gap-6 sm:py-20'} ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
       <p className={`${compacta ? 'hidden' : 'flex'} items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
         <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />
         Nuestra carta
