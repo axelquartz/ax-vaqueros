@@ -97,8 +97,8 @@ export function CartDrawer({ ordersPaused = false }: { ordersPaused?: boolean })
               {itemCount} {itemCount === 1 ? 'artículo' : 'artículos'}
             </span>
           </span>
-          {/* text-xs: más pequeño que el texto de los botones (text-sm) */}
-          <span className="ml-auto flex items-center gap-1 text-secondary text-xs font-medium whitespace-nowrap">
+          {/* text-[11px]: más pequeño que el texto de los botones (text-xs) */}
+          <span className="ml-auto flex items-center gap-1 text-secondary text-[11px] uppercase tracking-[0.14em] font-medium whitespace-nowrap">
             Ver pedido
             <span
               className={`text-[10px] transition-transform duration-300 ease-sheet ${expanded ? 'rotate-180' : ''}`}

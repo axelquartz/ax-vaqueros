@@ -97,7 +97,7 @@ export function ReviewCard({ folio }: { folio: string }) {
 
       {sent && isHappy(rating) && googleUrl && (
         <a href={googleUrl} target="_blank" rel="noopener noreferrer"
-           className="inline-flex items-center justify-center min-h-11 px-4 rounded-lg bg-brand text-inverse text-sm font-semibold">
+           className="inline-flex items-center justify-center min-h-11 px-5 rounded-[var(--radius-md)] bg-brand text-inverse text-xs font-semibold uppercase tracking-[0.16em]">
           Abrir reseña en Google
         </a>
       )}

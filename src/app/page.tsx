@@ -32,7 +32,7 @@ export default function MenuPage() {
 
   const menuData = useCatalogo()
   const demo = useDemo()
-  const estilo = demo?.estilo
+  const estilo = demo?.estilo ?? 'oscuro' // el diseño nuevo vale para todas las tiendas; sin estilo propio, el oscuro de la marca
   const { products: catalog, ordersPaused } = useMenu()
   const products = catalog.filter(
     p => (activeCategory === 'todos' || p.categoryId === activeCategory) && p.available

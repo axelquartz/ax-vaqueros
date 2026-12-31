@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { useDemo } from '@/lib/demoCliente'
+import { useDemo, useNegocio } from '@/lib/demoCliente'
 import { horarioCorto } from '@/lib/horarioCorto'
 import type { EstiloId } from '@/lib/estilos'
 
@@ -83,25 +83,29 @@ const TITULO: Record<EstiloId, string> = {
  */
 export function PortadaDemo() {
   const demo = useDemo()
+  const negocio = useNegocio()
+  const estilo: EstiloId = demo?.estilo ?? 'oscuro'
   const foto = useFotoDePortada(demo?.fotos[0]?.url, demo?.estilo)
   const h = useHorarioCorto(demo?.ficha.horario ?? '')
-  if (!demo?.estilo) return null
-  const { nombre, ficha, estilo } = demo
+  // La tienda real y los demos de giro (sin prospecto): misma portada, más baja, porque ahí quien llega viene a pedir.
+  const compacta = !demo
+  const nombre = demo?.nombre ?? negocio.name
+  const ficha = { vende: demo?.ficha.vende ?? negocio.tagline ?? '' }
   const conFoto = !!foto && (estilo === 'cafe' || estilo === 'oscuro')
   const oscura = conFoto || estilo === 'oscuro' || estilo === 'cafe'
   const izquierda = estilo === 'oscuro' || conFoto
 
   const contenido = (
-    <div className={`relative mx-auto flex w-full max-w-[min(90vw,1200px)] flex-col gap-5 px-4 py-12 sm:gap-6 sm:py-20 ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
-      <p className={`flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
+    <div className={`relative mx-auto flex w-full max-w-[min(90vw,1200px)] flex-col px-4 ${compacta ? 'gap-2 py-6 sm:py-8' : 'gap-5 py-12 sm:gap-6 sm:py-20'} ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
+      <p className={`${compacta ? 'hidden' : 'flex'} items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
         <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />
         Nuestra carta
         {!izquierda && <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />}
       </p>
-      <h1 className={`${TITULO[estilo]} ${oscura ? 'text-white' : 'text-foreground'} text-balance`}>{nombre}</h1>
+      <h1 className={`${compacta ? 'font-display text-3xl font-extrabold uppercase leading-none tracking-wide sm:text-4xl' : TITULO[estilo]} ${oscura ? 'text-white' : 'text-foreground'} text-balance`}>{nombre}</h1>
       <Lema texto={ficha.vende} className={`max-w-xl ${oscura ? 'text-white/85' : 'text-secondary'}`} />
       <div className={`flex flex-wrap items-center gap-3 pt-1 ${izquierda ? '' : 'justify-center'}`}>
-        <a href="#menu" className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-7 text-xs font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90" style={{ background: 'var(--brand)', color: 'var(--text-inverse, #14100D)' }}>Ver el menú</a>
+        {!compacta && <a href="#menu" className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-7 text-xs font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90" style={{ background: 'var(--brand)', color: 'var(--text-inverse, #14100D)' }}>Ver el menú</a>}
         <Chip h={h} claro={oscura} />
       </div>
     </div>

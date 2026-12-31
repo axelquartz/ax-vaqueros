@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Button } from '@/components/ui/Button'
 
-const SIZE = ['px-4', 'py-2.5', 'text-sm', 'rounded-xl', 'border']
+const SIZE = ['px-5', 'py-3', 'text-xs', 'uppercase', 'border']
 
 describe('Button', () => {
   it.each(['primary', 'ghost', 'destructive'] as const)('variante %s usa el tamaño único', variant => {

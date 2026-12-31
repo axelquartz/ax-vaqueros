@@ -277,8 +277,8 @@ describe('CartDrawer', () => {
     await userEvent.click(addButton())
 
     const label = screen.getByText('Ver pedido')
-    expect(label).toHaveClass('text-xs')
-    expect(screen.getByRole('button', { name: 'Hacer pedido' })).toHaveClass('text-sm')
+    expect(label).toHaveClass('text-[11px]')
+    expect(screen.getByRole('button', { name: 'Hacer pedido' })).toHaveClass('text-xs')
 
     const toggle = screen.getByRole('button', { name: /Ver pedido/ })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')

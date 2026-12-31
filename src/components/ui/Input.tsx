@@ -13,7 +13,7 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 }
 
 const baseClass = `
-  w-full px-3.5 py-2.5 rounded-xl
+  w-full px-3.5 py-3 rounded-[var(--radius-md)]
   bg-elevated border
   text-foreground placeholder:text-muted text-sm
   transition-colors duration-150
@@ -27,7 +27,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={inputId} className="text-xs text-secondary font-medium">
+          <label htmlFor={inputId} className="text-[11px] font-semibold uppercase tracking-[0.16em] text-secondary">
             {label}
           </label>
         )}
@@ -51,7 +51,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={inputId} className="text-xs text-secondary font-medium">
+          <label htmlFor={inputId} className="text-[11px] font-semibold uppercase tracking-[0.16em] text-secondary">
             {label}
           </label>
         )}

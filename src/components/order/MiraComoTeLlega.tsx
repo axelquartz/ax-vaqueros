@@ -14,7 +14,7 @@ export function MiraComoTeLlega({ folio }: { folio: string }) {
     <div className="rounded-xl border border-brand/50 bg-brand/10 p-4 text-center space-y-2">
       <p className="text-foreground text-sm font-semibold">Tu pedido ya está en la cocina</p>
       <p className="text-secondary text-xs leading-snug">Ábrelo en el panel de {demo.nombre} y míralo como lo vería tu cocina.</p>
-      <Link href={`/admin?pedido=${encodeURIComponent(folio)}`} className="inline-flex items-center gap-1 rounded-full bg-brand px-4 py-2 text-sm font-bold text-inverse hover:opacity-90">
+      <Link href={`/admin?pedido=${encodeURIComponent(folio)}`} className="inline-flex items-center gap-1 rounded-[var(--radius-md)] bg-brand px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-inverse hover:opacity-90">
         Mira cómo te llega este pedido <span aria-hidden>→</span>
       </Link>
     </div>

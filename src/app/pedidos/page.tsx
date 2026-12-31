@@ -90,7 +90,7 @@ export default function PedidosPage() {
             </button>
             {FUNCIONES_NUEVAS && order.items?.length ? (
               <div className="px-4 pb-3">
-                <button onClick={() => repetir(order)} className="rounded-full border border-brand px-3.5 py-1.5 text-xs font-bold text-brand-ink transition-colors hover:bg-brand hover:text-inverse">Repetir pedido</button>
+                <button onClick={() => repetir(order)} className="rounded-full border border-brand px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-ink transition-colors hover:bg-brand hover:text-inverse">Repetir pedido</button>
                 {aviso?.folio === order.folio && <p role="status" className="mt-2 text-xs text-secondary">{aviso.texto}</p>}
               </div>
             ) : null}

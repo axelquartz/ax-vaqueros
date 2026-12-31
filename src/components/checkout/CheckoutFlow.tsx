@@ -99,7 +99,7 @@ function StepIndicator({ current }: { current: StepId }) {
               ].join(' ')}>
                 {done ? '✓' : i + 1}
               </div>
-              <span className={`text-xs transition-colors duration-300 ${active ? 'text-foreground' : 'text-muted'}`}>
+              <span className={`text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 ${active ? 'text-foreground' : 'text-muted'}`}>
                 {step.label}
               </span>
             </div>
