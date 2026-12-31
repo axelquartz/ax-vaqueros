@@ -12,45 +12,47 @@ interface ProductCardProps {
   paused?: boolean
 }
 
+/**
+ * Un platillo en la carta, como en un restaurante de autor: miniatura chica, nombre con línea punteada hasta el precio y la descripción debajo.
+ * (Se llama ProductCard por compatibilidad; ya no es una tarjeta con foto grande.)
+ */
 export function ProductCard({ product, onSelect, paused = false }: ProductCardProps) {
   const menuData = useCatalogo()
-  return <TarjetaDemo product={product} onSelect={onSelect} paused={paused} emoji={menuData.categories.find(c => c.id === product.categoryId)?.emoji} />
-}
-
-/** La tarjeta en los demos de prospecto: foto limpia, nombre en la letra del estilo, filete fino y precio; sin cajas pesadas ni botón sobre la foto. */
-function TarjetaDemo({ product, onSelect, paused, emoji }: ProductCardProps & { emoji?: string }) {
+  const emoji = menuData.categories.find(c => c.id === product.categoryId)?.emoji
   return (
     <div
-      className={`group flex flex-col ${paused ? 'opacity-60' : 'cursor-pointer'}`}
+      className={`group revela flex gap-4 sm:gap-5 ${paused ? 'opacity-60' : 'cursor-pointer'}`}
       aria-disabled={paused || undefined}
       onClick={paused ? undefined : () => onSelect(product)}
     >
-      <div className="relative w-full overflow-hidden rounded-[var(--radius-lg)] bg-elevated">
+      <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[var(--radius-sm)] bg-elevated sm:h-28 sm:w-28">
         {product.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={product.image}
             alt={product.name}
             className={[
-              'aspect-[5/4] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]',
+              'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]',
               product.imagePosition === 'top' ? 'object-top' : product.imagePosition === 'bottom' ? 'object-bottom' : 'object-center',
             ].join(' ')}
           />
         ) : (
-          <div className="flex aspect-[5/4] w-full items-center justify-center"><span className="text-4xl opacity-20">{emoji ?? '🍽️'}</span></div>
+          <div className="flex h-full w-full items-center justify-center"><span className="text-3xl opacity-20">{emoji ?? '🍽️'}</span></div>
         )}
-        <SampleTag src={product.image} />
-        {product.featured && (
-          <span className="absolute left-2.5 top-2.5 bg-background/90 px-2.5 py-1.5 text-[10px] font-bold uppercase leading-none tracking-[0.18em] text-foreground backdrop-blur-sm" style={{ borderRadius: 'var(--radius-sm)' }}>Popular</span>
-        )}
+        <SampleTag src={product.image} className="!bottom-1 !left-1 !px-1 !text-[8px]" />
       </div>
-      <div className="flex flex-1 flex-col gap-1.5 pt-3.5">
-        <h3 className="font-display text-xl font-semibold leading-[1.1] text-foreground sm:text-2xl line-clamp-2">{product.name}</h3>
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
+        <div className="flex items-baseline gap-3">
+          <h3 className="font-display text-xl font-semibold leading-tight text-foreground sm:text-[1.4rem]">{product.name}</h3>
+          <span aria-hidden className="mb-1 hidden min-w-6 flex-1 border-b border-dotted border-border-strong sm:block" />
+          <p className="ml-auto shrink-0 font-display text-xl font-semibold leading-none text-brand-ink tabular sm:ml-0">${product.price}</p>
+        </div>
         {product.description && <p className="line-clamp-2 text-sm leading-relaxed text-secondary">{product.description}</p>}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3">
-          <p className="flex min-w-0 flex-wrap items-center gap-y-1.5 font-display text-xl font-semibold leading-none text-brand-ink tabular">${product.price}<EtiquetaEjemplo /></p>
+        <div className="flex items-center gap-3 pt-0.5">
+          {product.featured && <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-ink">Popular</span>}
+          <EtiquetaEjemplo />
           {!paused && (
-            <span className="inline-flex shrink-0 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground">
+            <span className="ml-auto inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground">
               <span className="hidden sm:inline">Agregar</span>
               <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full border border-border-strong text-base font-light leading-none transition-colors group-hover:border-[var(--brand)] group-hover:bg-[var(--brand)] group-hover:text-[var(--text-inverse,#14100D)]">+</span>
             </span>

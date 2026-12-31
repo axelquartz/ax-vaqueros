@@ -15,6 +15,7 @@ import type { Product } from '@/types/menu'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { PortadaDemo } from '@/components/menu/PortadaDemo'
 import { Destacados, Titulo } from '@/components/menu/Destacados'
+import { PieCarta } from '@/components/menu/PieCarta'
 import { BotonVerPlanes } from '@/components/planes/BotonVerPlanes'
 import { useDemo } from '@/lib/demoCliente'
 
@@ -37,6 +38,10 @@ export default function MenuPage() {
   const products = catalog.filter(
     p => (activeCategory === 'todos' || p.categoryId === activeCategory) && p.available
   )
+  // En "Todos" la carta va por secciones (una por categoría), como un menú impreso.
+  const grupos = (activeCategory === 'todos' ? menuData.categories.filter(c => c.id !== 'todos') : menuData.categories.filter(c => c.id === activeCategory))
+    .map(c => ({ id: c.id, label: c.label, items: products.filter(p => p.categoryId === c.id) }))
+    .filter(g => g.items.length)
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -91,26 +96,28 @@ export default function MenuPage() {
         estilo ? 'px-4 pt-10 sm:pt-14' : 'px-3 py-3',
         itemCount > 0 ? 'pb-24' : estilo ? 'pb-16' : 'pb-6',
       ].join(' ')}>
-        {estilo && (
-          <div className="mx-auto w-full max-w-[min(90vw,1200px)]">
-            <Titulo eyebrow="Platillos" titulo={activeCategory === 'todos' ? 'La carta' : (menuData.categories.find(c => c.id === activeCategory)?.label ?? 'La carta')} />
-          </div>
-        )}
-        {products.length === 0 && (
-          <p className="text-muted text-sm text-center py-10">Sin productos disponibles</p>
-        )}
-        <div className={estilo ? 'grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-9 sm:gap-x-7 sm:gap-y-12 max-w-[min(90vw,1200px)] mx-auto w-full' : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-w-[90vw] mx-auto w-full'}>
-          {products.map(product => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onSelect={setSelectedProduct}
-              paused={ordersPaused}
-            />
+        <div className="mx-auto w-full max-w-[min(90vw,1200px)]">
+          <Titulo eyebrow="Platillos" titulo="La carta" centrado />
+          {products.length === 0 && (
+            <p className="text-muted text-sm text-center py-10">Sin productos disponibles</p>
+          )}
+          {grupos.map(g => (
+            <section key={g.id} aria-label={g.label} className="mb-14 sm:mb-20">
+              <h3 className="mb-8 flex items-center gap-5 text-center font-display text-2xl font-semibold leading-none text-foreground sm:mb-10 sm:text-3xl">
+                <span aria-hidden className="h-px flex-1 bg-border" />{g.label}<span aria-hidden className="h-px flex-1 bg-border" />
+              </h3>
+              <div className="grid gap-x-16 gap-y-8 sm:gap-y-10 lg:grid-cols-2">
+                {g.items.map(product => (
+                  <ProductCard key={product.id} product={product} onSelect={setSelectedProduct} paused={ordersPaused} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
         <BotonVerPlanes />
       </main>
+
+      <PieCarta />
 
       <ProductSheet
         product={selectedProduct}

@@ -18,15 +18,17 @@ export function Destacados({ onSelect, paused }: { onSelect: (p: Product) => voi
     <div className="px-4"><div className="mx-auto w-full max-w-[min(90vw,1200px)] pt-10 sm:pt-14">
       {dest.length > 0 && (
         <section aria-label="Destacados">
-          <Titulo eyebrow="Lo que más se pide" titulo="Destacados" />
-          <div className="no-scrollbar flex gap-5 overflow-x-auto pb-1">
+          <Titulo eyebrow="Lo que más se pide" titulo="Selección de la casa" centrado />
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-6 sm:overflow-visible sm:px-0">
             {dest.map(p => (
-              <button key={p.id} type="button" onClick={() => abrir(p)} className="group w-44 shrink-0 text-left sm:w-52">
-                <span className="block overflow-hidden rounded-[var(--radius-lg)] bg-elevated">
-                  {p.image ? <img src={p.image} alt={p.name} className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" /> : <span className="block aspect-[4/5] w-full" />}
+              <button key={p.id} type="button" onClick={() => abrir(p)} className="group revela relative w-[68vw] max-w-72 shrink-0 snap-center overflow-hidden rounded-[var(--radius-lg)] bg-elevated text-left sm:w-64 lg:w-72">
+                {p.image ? <img src={p.image} alt={p.name} className="aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]" /> : <span className="block aspect-[4/5] w-full" />}
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <span className="mb-2 block h-px w-8" style={{ background: 'var(--brand)' }} />
+                  <span className="block line-clamp-2 font-display text-xl font-semibold leading-tight text-white sm:text-2xl">{p.name}</span>
+                  <span className="mt-1 block text-sm font-semibold tracking-wide text-white/80 tabular">${p.price}</span>
                 </span>
-                <span className="mt-3 block line-clamp-2 font-display text-lg font-semibold leading-tight text-foreground">{p.name}</span>
-                <span className="mt-1 block font-display text-base font-semibold text-brand-ink tabular">${p.price}</span>
               </button>
             ))}
           </div>
@@ -34,7 +36,7 @@ export function Destacados({ onSelect, paused }: { onSelect: (p: Product) => voi
       )}
       {comb.length > 0 && (
         <section aria-label="Combinaciones" className="mt-12 sm:mt-16">
-          <Titulo eyebrow="Platillos de la carta; el total es la suma de sus precios" titulo="Para armar tu pedido" />
+          <Titulo eyebrow="Platillos de la carta; el total es la suma de sus precios" titulo="Para armar tu pedido" centrado />
           <ul className="border-t border-border">
             {comb.map(c => (
               <li key={`${c.principal.id}-${c.extra.id}`} className="border-b border-border">
@@ -54,12 +56,24 @@ export function Destacados({ onSelect, paused }: { onSelect: (p: Product) => voi
   )
 }
 
-/** Encabezado de sección: línea de contexto en versalitas y título grande en la letra del estilo. */
-export function Titulo({ eyebrow, titulo }: { eyebrow: string; titulo: string }) {
+/** Hilo con rombo al centro: el adorno de la carta. */
+export function Ornamento({ className = '' }: { className?: string }) {
   return (
-    <div className="mb-6 sm:mb-8">
-      <p className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-muted"><span aria-hidden className="h-px w-6" style={{ background: 'var(--brand)' }} />{eyebrow}</p>
-      <h2 className="font-display text-3xl font-semibold leading-none text-foreground sm:text-4xl">{titulo}</h2>
+    <span aria-hidden className={`flex items-center justify-center gap-3 ${className}`}>
+      <span className="h-px w-10" style={{ background: 'var(--brand)', opacity: 0.6 }} />
+      <span className="h-1.5 w-1.5 rotate-45" style={{ background: 'var(--brand)' }} />
+      <span className="h-px w-10" style={{ background: 'var(--brand)', opacity: 0.6 }} />
+    </span>
+  )
+}
+
+/** Encabezado de sección: línea de contexto en versalitas, título grande en la letra del estilo y el adorno. */
+export function Titulo({ eyebrow, titulo, centrado = false }: { eyebrow: string; titulo: string; centrado?: boolean }) {
+  return (
+    <div className={`mb-8 sm:mb-10 ${centrado ? 'text-center' : ''}`}>
+      <p className={`mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted ${centrado ? '' : 'flex items-center gap-3'}`}>{!centrado && <span aria-hidden className="h-px w-6" style={{ background: 'var(--brand)' }} />}{eyebrow}</p>
+      <h2 className="font-display text-3xl font-semibold leading-none text-foreground sm:text-5xl">{titulo}</h2>
+      {centrado && <Ornamento className="mt-5" />}
     </div>
   )
 }

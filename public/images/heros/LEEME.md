@@ -13,3 +13,6 @@ La foto de muestra «bolsas» usa la portada de «regalos»; artesanías y vidri
 
 ## Gravitas
 `../servicios-muestra/carrusel-sala.webp` (sala de juntas al atardecer) y `carrusel-portales.webp` (portales de noche): se turnan con la portada.
+
+## Menús de comida (`menus/portada.webp`, `menus/ambiente.webp`)
+Portada genérica de los demos de menú sin foto propia y franja de ambiente del pie. Opcionales: sin el archivo, el demo se ve con portada solo tipográfica. Prompts en `src/components/menu/prompts-fotos-menu.md`.
