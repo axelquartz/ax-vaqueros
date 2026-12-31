@@ -9,6 +9,8 @@ export interface DatosServicios {
   color: string
   /** Segundo tono (filetes y acentos fríos). Sin él, el mismo color. */
   color2?: string
+  /** Tema de colores: carbón (oscuro, el de siempre), marfil (claro) o medianoche (azul oscuro). */
+  tema?: 'carbon' | 'marfil' | 'medianoche'
   tipografia: 'formal' | 'rustica' | 'moderna' | 'condensada'
   hero: { etiqueta: string; titulo: [string, string]; texto: string; tarjeta?: { k: string; v: string; s: string } }
   cinta: string[]

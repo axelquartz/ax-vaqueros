@@ -5,6 +5,7 @@ export const CSS = String.raw`.sv{
 --brass:#8e99a4;--brasslt:#c3cad1;--gold:#a8916c;
 --serif:var(--sv-serif),Georgia,serif;
 --sans:var(--font-manrope),"Helvetica Neue",system-ui,sans-serif;
+--bg-rgb:13,14,15;--ink-rgb:236,238,239;--demo-bg:#08090a;--ph-a:#24201c;--ph-b:#0d0c0b;
 --ease:cubic-bezier(.22,.61,.36,1)}
 .sv *{box-sizing:border-box;min-width:0}
 .sv{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 var(--sans);font-variant-numeric:lining-nums;overflow-x:clip;color-scheme:dark;-webkit-font-smoothing:antialiased}
@@ -29,10 +30,10 @@ export const CSS = String.raw`.sv{
 .sv .link span:first-child{border-bottom:1px solid var(--brass);padding-bottom:5px}
 .sv .link b{font-weight:300;color:var(--brass);transition:transform .5s var(--ease)}
 .sv .link:hover b{transform:translateX(6px)}
-.sv .demo{background:#08090a;color:var(--mute);text-align:center;padding:10px 20px;font:400 10.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.sv .demo{background:var(--demo-bg);color:var(--mute);text-align:center;padding:10px 20px;font:400 10.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .sv .demo a{color:var(--soft);text-underline-offset:4px;text-decoration-color:var(--brass)}
 @media(max-width:700px){.sv .demo .mid{display:none}}
-.sv header{position:sticky;top:0;z-index:30;background:rgba(13,14,15,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .4s}
+.sv header{position:sticky;top:0;z-index:30;background:rgba(var(--bg-rgb),.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .4s}
 .sv header.sc{border-bottom-color:var(--line)}
 .sv .top{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:22px max(4vw,20px);transition:padding .6s var(--ease)}
 .sv header.sc .top{padding-block:14px}
@@ -56,18 +57,18 @@ export const CSS = String.raw`.sv{
 .sv .top .btn .lg{display:none}}
 .sv .ph{position:relative;overflow:hidden;margin:0;background:
  radial-gradient(110% 80% at var(--lx,75%) var(--ly,15%),rgba(225,200,160,var(--li,.12)),transparent 60%),
- linear-gradient(var(--ang,165deg),var(--a,#24201c),var(--b,#0d0c0b))}
+ linear-gradient(var(--ang,165deg),var(--a,var(--ph-a)),var(--b,var(--ph-b)))}
 .sv .ph::before{content:"";position:absolute;inset:0;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.1;mix-blend-mode:overlay;pointer-events:none}
 .sv .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,center)}
 .sv .ph:has(img) .slot,.sv .ph:has(img) .beam,.sv .ph:has(img)::before{display:none}
-.sv .ph .tag{position:absolute;z-index:3;right:14px;bottom:12px;padding:5px 10px;background:rgba(13,14,15,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:rgba(236,238,239,.75);font:400 9.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.sv .ph .tag{position:absolute;z-index:3;right:14px;bottom:12px;padding:5px 10px;background:rgba(var(--bg-rgb),.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:rgba(var(--ink-rgb),.75);font:400 9.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}
 .sv .ph .slot{position:absolute;z-index:2;inset:clamp(14px,2vw,22px);border:1px solid rgba(200,208,216,.16);display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px}
 .sv .ph .slot .cap{font-size:9.5px;color:var(--brass)}
-.sv .ph .slot i{font:500 clamp(18px,1.8vw,23px)/1.3 var(--serif);color:rgba(236,238,239,.62);max-width:24ch}
+.sv .ph .slot i{font:500 clamp(18px,1.8vw,23px)/1.3 var(--serif);color:rgba(var(--ink-rgb),.62);max-width:24ch}
 .sv .ph .beam{position:absolute;inset:-10%;background:linear-gradient(115deg,transparent 32%,rgba(255,232,200,.045) 42%,transparent 50%,rgba(255,232,200,.03) 58%,transparent 64%);pointer-events:none}
 .sv .hero{position:relative;min-height:max(600px,calc(100svh - 120px));display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
 .sv .hero .ph{position:absolute;inset:0;--a:#2b241e;--b:#0a0908;--lx:72%;--ly:20%;--li:.16}
-.sv .hero .ph::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,14,15,.94) 0%,rgba(13,14,15,.72) 34%,rgba(13,14,15,.15) 70%),linear-gradient(0deg,rgba(13,14,15,.9) 0%,rgba(13,14,15,0) 45%)}
+.sv .hero .ph::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(var(--bg-rgb),.94) 0%,rgba(var(--bg-rgb),.72) 34%,rgba(var(--bg-rgb),.15) 70%),linear-gradient(0deg,rgba(var(--bg-rgb),.9) 0%,rgba(var(--bg-rgb),0) 45%)}
 .sv .hero .ph .tag{top:20px;bottom:auto}
 .sv .hgrid{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:clamp(60px,8vw,120px) max(4vw,20px) clamp(48px,6vw,84px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
 .sv .hero h1{font-size:clamp(42px,5.4vw,82px);margin:28px 0 30px;max-width:17ch}
@@ -77,18 +78,18 @@ export const CSS = String.raw`.sv{
 .sv .hnav{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sv .hnav .cap{color:var(--soft);font-variant-numeric:tabular-nums;min-width:62px}
 .sv .hnav .arrows{display:flex;gap:6px}
-.sv .hnav .arrows button{width:44px;height:44px;border:1px solid var(--line2);background:rgba(13,14,15,.4);color:var(--ink);font:300 16px var(--sans);cursor:pointer;transition:border-color .4s,background .4s}
-.sv .hnav .arrows button:hover{border-color:var(--brasslt);background:rgba(13,14,15,.7)}
-.sv .hero .slot{inset:auto 6% auto auto;top:22%;width:min(380px,34%);padding:34px 26px;background:rgba(13,14,15,.35)}
+.sv .hnav .arrows button{width:44px;height:44px;border:1px solid var(--line2);background:rgba(var(--bg-rgb),.4);color:var(--ink);font:300 16px var(--sans);cursor:pointer;transition:border-color .4s,background .4s}
+.sv .hnav .arrows button:hover{border-color:var(--brasslt);background:rgba(var(--bg-rgb),.7)}
+.sv .hero .slot{inset:auto 6% auto auto;top:22%;width:min(380px,34%);padding:34px 26px;background:rgba(var(--bg-rgb),.35)}
 @media(max-width:900px){.sv .hside{width:auto}
 .sv .hero .slot{display:none}}
 @media(max-width:520px){.sv .hnav .arrows{display:none}}
-.sv .hcard{width:auto;padding:24px 26px 26px;background:rgba(13,14,15,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2px solid var(--gold)}
+.sv .hcard{width:auto;padding:24px 26px 26px;background:rgba(var(--bg-rgb),.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:2px solid var(--gold)}
 .sv .hcard .cap{color:var(--brass);font-size:10px}
 .sv .hcard b{display:block;font:500 30px/1.1 var(--serif);margin:12px 0 6px}
 .sv .hcard span{color:var(--soft);font-size:14px}
 @media(max-width:900px){.sv .hgrid{grid-template-columns:minmax(0,1fr)}
-.sv .hero .ph::after{background:linear-gradient(0deg,rgba(13,14,15,.97) 0%,rgba(13,14,15,.8) 50%,rgba(13,14,15,.35) 100%)}}
+.sv .hero .ph::after{background:linear-gradient(0deg,rgba(var(--bg-rgb),.97) 0%,rgba(var(--bg-rgb),.8) 50%,rgba(var(--bg-rgb),.35) 100%)}}
 .sv .ribbon{background:var(--bg);color:var(--soft);overflow:hidden;border-bottom:1px solid var(--line)}
 .sv .track{display:flex;width:max-content;animation:mq 56s linear infinite}
 .sv .track ul{display:flex;margin:0;padding:0;list-style:none}
@@ -157,7 +158,7 @@ export const CSS = String.raw`.sv{
 .sv .fee+.fee{border-left:0;border-top:1px solid var(--line)}}
 .sv .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
 .sv .person .ph{aspect-ratio:4/5}
-.sv .person .ph .slot b{font:500 84px/1 var(--serif);color:rgba(236,238,239,.1)}
+.sv .person .ph .slot b{font:500 84px/1 var(--serif);color:rgba(var(--ink-rgb),.1)}
 .sv .person h3{font-size:30px;margin-top:28px}
 .sv .person .role{color:var(--brass);margin-top:10px;font-size:10px}
 .sv .person p{color:var(--soft);margin-top:14px;font-size:15.5px}
@@ -267,7 +268,7 @@ export const CSS = String.raw`.sv{
 .sv .gm-slide.is-on img{transform:scale(1)}
 .sv .gm-dots{display:flex;gap:10px;align-items:center}
 .sv .gm-dot{position:relative;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
-.sv .gm-dot::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(236,238,239,.28)}
+.sv .gm-dot::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(var(--ink-rgb),.28)}
 .sv .gm-dot i{position:absolute;left:4px;right:4px;top:50%;height:1px;background:var(--ink,#eceeef);transform:scaleX(0);transform-origin:left}
 .sv .gm-dot.is-on i{animation:gm-progress var(--gm-interval,7s) linear forwards}
 .sv .gm-dot.was i{transform:scaleX(1)}
@@ -281,4 +282,16 @@ export const CSS = String.raw`.sv{
 .sv.marca figure.ph{background:radial-gradient(110% 80% at 72% 20%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 64%),linear-gradient(150deg,color-mix(in srgb,var(--gold) 13%,#0b0b0b),#0a0a0a)}
 .sv.marca .ph .slot{border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
 .sv.marca .hcard,.sv.marca .fee.hl{border-color:var(--gold)}
-.sv .gm-slide.gm-on-single{opacity:1;visibility:visible}`
+.sv .gm-slide.gm-on-single{opacity:1;visibility:visible}
+/* Temas de la página (el carbón es el de arriba): solo cambian variables, así cada regla de arriba sigue valiendo. */
+.sv[data-tema=marfil]{--bg:#f6f2ea;--s1:#efe9dd;--s2:#e8e1d2;--line:rgba(38,32,26,.12);--line2:rgba(38,32,26,.26);--ink:#26201a;--soft:#5a5046;--mute:#7a6f63;--bg-rgb:246,242,234;--ink-rgb:38,32,26;--brasslt:#6b7480;--demo-bg:#e8e1d2;--ph-a:#e3dccd;--ph-b:#d3c9b5;color-scheme:light}
+.sv[data-tema=medianoche]{--bg:#0a1220;--s1:#0f1a2d;--s2:#15233a;--line:rgba(200,215,240,.11);--line2:rgba(200,215,240,.24);--ink:#e9eef7;--soft:#a3afc2;--mute:#6f7d93;--bg-rgb:10,18,32;--ink-rgb:233,238,247;--demo-bg:#060c17;--ph-a:#16233a;--ph-b:#080e1a}
+.sv[data-tema=marfil] .ph,.sv[data-tema=marfil] .hero .ph,.sv[data-tema=marfil] .cgrid .ph{--a:#e3dccd!important;--b:#d3c9b5!important}
+.sv[data-tema=medianoche] .ph,.sv[data-tema=medianoche] .hero .ph,.sv[data-tema=medianoche] .cgrid .ph{--a:#16233a!important;--b:#080e1a!important}
+.sv[data-tema=marfil] .ph .slot{border-color:rgba(38,32,26,.2)}
+.sv[data-tema=marfil] .ph .beam{display:none}
+.sv[data-tema=marfil] .float{color:#eceeef;border-color:rgba(236,238,239,.22)}
+.sv[data-tema=marfil] .btn.solid{color:#f6f2ea}
+.sv[data-tema=marfil].marca figure.ph{background:radial-gradient(110% 80% at 72% 20%,color-mix(in srgb,var(--gold) 30%,transparent),transparent 64%),linear-gradient(150deg,color-mix(in srgb,var(--gold) 14%,#f6f2ea),#e8e1d2)}
+.sv[data-tema=medianoche].marca figure.ph{background:radial-gradient(110% 80% at 72% 20%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 64%),linear-gradient(150deg,color-mix(in srgb,var(--gold) 13%,#070d19),#060b15)}
+`

@@ -226,6 +226,9 @@ const MAX_COLECCIONES_TIENDA = 12
 const MAX_PRODUCTOS_TIENDA = 60
 export const TIPOGRAFIAS_TIENDA = ['formal', 'rustica', 'moderna', 'condensada'] as const
 export const FONDOS_TIENDA = ['beige', 'blanco', 'negro'] as const
+/** Temas de la página de servicios: carbón (el de siempre, oscuro), marfil (claro) y medianoche (azul oscuro). */
+export const TEMAS_SERVICIOS = ['carbon', 'marfil', 'medianoche'] as const
+export type TemaServicios = (typeof TEMAS_SERVICIOS)[number]
 const TIPOS_PRODUCTO = ['joyeria', 'ropa', 'belleza', 'hogar', 'artesanias', 'mascotas', 'otros']
 
 /** Convierte lo que llegó de la base en un paquete de tienda seguro, o null si no sirve (formato, color, logo o productos inválidos). */
@@ -298,10 +301,14 @@ export interface PaqueteServicios {
   color: string
   /** Logo del negocio; vacío = el nombre se dibuja como logotipo de texto. */
   logo: string
+  /** Logo para el tema claro (marfil); la página usa `logo` en los temas oscuros. */
+  logoClaro?: string
   logoTexto?: boolean
   giro: TipoServicio
   ciudad: string
   perfil?: { tipografia?: (typeof TIPOGRAFIAS_TIENDA)[number] }
+  /** Tema de la página (carbón si no viene). */
+  tema?: TemaServicios
   historia: string
   servicios: { nombre: string; texto: string }[]
   ficha: { direccion: string; horario: string }
@@ -331,10 +338,12 @@ export function sanearServicios(raw: unknown): PaqueteServicios | null {
   const cta = obj(r.cta), ctaTexto = texto(cta.texto, 60), ctaUrl = typeof cta.url === 'string' ? cta.url.trim() : ''
   return {
     v: 4, tipo: 'servicios', nombre, color, logo,
+    ...(logo && typeof r.logoClaro === 'string' && logoValido(r.logoClaro.trim()) ? { logoClaro: r.logoClaro.trim() } : {}),
     ...(r.logoTexto === true && logo ? { logoTexto: true } : {}),
     giro: (TIPOS_SERVICIO as readonly string[]).includes(r.giro as string) ? (r.giro as TipoServicio) : 'otros',
     ciudad: limpiarNotas(texto(r.ciudad, 60), false),
     ...(tipografia ? { perfil: { tipografia } } : {}),
+    ...((TEMAS_SERVICIOS as readonly string[]).includes(r.tema as string) && r.tema !== 'carbon' ? { tema: r.tema as TemaServicios } : {}),
     historia: limpiarNotas(texto(r.historia, 500), false),
     servicios,
     ficha: { direccion: limpiarNotas(texto(f.direccion, 240)), horario: limpiarNotas(texto(f.horario, 240)) },

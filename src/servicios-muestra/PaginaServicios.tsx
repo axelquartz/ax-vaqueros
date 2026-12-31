@@ -188,7 +188,7 @@ export function PaginaServicios({ x }: { x: DatosServicios }) {
   const cinta = x.cinta.map(t => <li key={t}>{t}</li>)
 
   return (
-    <div ref={raiz} className={`sv gm${x.fotos.retratos.length ? '' : ' marca'}`} style={temaServicios(x) as React.CSSProperties}>
+    <div ref={raiz} data-tema={x.tema ?? 'carbon'} className={`sv gm${x.fotos.retratos.length ? '' : ' marca'}`} style={temaServicios(x) as React.CSSProperties}>
       {/* Si el movimiento no arranca (sin JavaScript o falla), a los 2.5 s se quita para que nada quede oculto. */}
       <script dangerouslySetInnerHTML={{ __html: "setTimeout(function(){if(!window.GravitasMotion)document.querySelectorAll('.sv.gm').forEach(function(e){e.classList.remove('gm')})},2500)" }} />
       <div className="demo">{x.aviso.arriba}<span className="mid"> · {x.aviso.medio}</span> · <a href="https://axrobles.com/paginas">Quiero una página así</a></div>

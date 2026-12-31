@@ -3,7 +3,7 @@
  * nunca envía a ningún servidor. La página /previa lo lee, lo valida con sanearPaquete (igual que un demo publicado) y lo dibuja en tu propio navegador.
  * Nada se guarda en la nube y la liga no sirve para nadie más (no hay clave ni registro).
  */
-import { sanearPaquete, type PaqueteDemo } from '@/lib/demoPaquete'
+import { sanearPaquete, sanearServicios, sanearTienda, FONDOS_TIENDA, TEMAS_SERVICIOS, type PaqueteDemo, type PaqueteServicios, type PaqueteTienda } from '@/lib/demoPaquete'
 import { estiloValido } from '@/lib/estilos'
 
 /** Tope de lo que se descomprime (el paquete real pesa unos cientos de KB como mucho). */
@@ -47,5 +47,36 @@ export async function paqueteDeHash(hash: string): Promise<PaqueteDemo | null> {
   try {
     const paquete = sanearPaquete(JSON.parse(await gunzip(deBase64Url(h.p))))
     return paquete && h.e ? { ...paquete, estilo: h.e } : paquete
+  } catch { return null }
+}
+
+/** Partes del hash para tiendas y páginas de servicios: #p=<paquete>[&e=<fondo o tema que se fuerza>][&s=<sugerido, solo para rotular el comparador>]. */
+function partesLibres(hash: string, validos: readonly string[]): { p: string; e: string | null; s: string | null } | null {
+  const q = new URLSearchParams(hash.replace(/^#/, ''))
+  const p = q.get('p') ?? ''
+  if (!/^[A-Za-z0-9_-]+$/.test(p)) return null
+  const ok = (v: string | null) => (v && validos.includes(v) ? v : null)
+  return { p, e: ok(q.get('e')), s: ok(q.get('s')) }
+}
+export const partesDeHashTienda = (hash: string) => partesLibres(hash, FONDOS_TIENDA)
+export const partesDeHashServicios = (hash: string) => partesLibres(hash, TEMAS_SERVICIOS)
+
+async function crudoDeHash(p: string): Promise<unknown> { return JSON.parse(await gunzip(deBase64Url(p))) }
+
+/** Paquete de tienda de la vista previa, validado como uno publicado; el fondo de &e= manda sobre el del paquete. */
+export async function tiendaDeHash(hash: string): Promise<PaqueteTienda | null> {
+  const h = partesDeHashTienda(hash)
+  if (!h) return null
+  try { const t = sanearTienda(await crudoDeHash(h.p)); return t && h.e ? { ...t, fondo: h.e as PaqueteTienda['fondo'] } : t } catch { return null }
+}
+/** Paquete de servicios de la vista previa, validado como uno publicado; el tema de &e= manda sobre el del paquete. */
+export async function serviciosDeHash(hash: string): Promise<PaqueteServicios | null> {
+  const h = partesDeHashServicios(hash)
+  if (!h) return null
+  try {
+    const t = sanearServicios(await crudoDeHash(h.p))
+    if (!t || !h.e) return t
+    const { tema: _antes, ...sin } = t; void _antes
+    return h.e === 'carbon' ? sin : { ...sin, tema: h.e as PaqueteServicios['tema'] }
   } catch { return null }
 }

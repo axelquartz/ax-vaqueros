@@ -20,9 +20,10 @@ export function datosDeServicios(p: PaqueteServicios): DatosServicios {
   return {
     nombre: p.nombre,
     marca: { principal: p.nombre.toUpperCase(), sub: v.que },
-    ...(p.logo ? { logo: p.logo } : {}),
+    ...(p.logo ? { logo: p.tema === 'marfil' && p.logoClaro ? p.logoClaro : p.logo } : {}),
     ...(p.logoTexto ? { logoTexto: true } : {}),
     color: p.color,
+    ...(p.tema ? { tema: p.tema } : {}),
     tipografia: p.perfil?.tipografia ?? 'formal',
     hero: { etiqueta: p.ciudad ? `${v.que} · ${p.ciudad}` : v.que, titulo: v.titulo, texto: p.historia || v.texto },
     cinta: [...p.servicios.slice(0, 5).map(s => s.nombre), 'Página de muestra hecha por Ax Robles'],
