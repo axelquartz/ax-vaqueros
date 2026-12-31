@@ -15,42 +15,51 @@ export function Destacados({ onSelect, paused }: { onSelect: (p: Product) => voi
   if (!dest.length && !comb.length) return null
   const abrir = (p: Product) => { if (!paused) onSelect(p) }
   return (
-    <div className="mx-auto w-full max-w-[90vw] px-3 pt-4">
+    <div className="px-4"><div className="mx-auto w-full max-w-[min(90vw,1200px)] pt-10 sm:pt-14">
       {dest.length > 0 && (
         <section aria-label="Destacados">
-          <h2 className="mb-2 font-display text-lg font-bold text-foreground">Destacados</h2>
-          <div className="no-scrollbar -mx-3 flex gap-3 overflow-x-auto px-3 pb-1">
+          <Titulo eyebrow="Lo que más se pide" titulo="Destacados" />
+          <div className="no-scrollbar flex gap-5 overflow-x-auto pb-1">
             {dest.map(p => (
-              <button key={p.id} type="button" onClick={() => abrir(p)} className="w-40 shrink-0 overflow-hidden rounded-2xl border border-[var(--card-borde,transparent)] bg-surface text-left shadow-[var(--card-sombra,none)]">
-                {p.image ? <img src={p.image} alt={p.name} className="aspect-[4/3] w-full object-cover" /> : <div className="aspect-[4/3] w-full bg-elevated" />}
-                <div className="p-2.5">
-                  <p className="line-clamp-2 font-display text-base font-bold leading-tight text-foreground">{p.name}</p>
-                  <p className="mt-1 font-display text-base font-bold text-brand-ink tabular">${p.price}</p>
-                </div>
+              <button key={p.id} type="button" onClick={() => abrir(p)} className="group w-44 shrink-0 text-left sm:w-52">
+                <span className="block overflow-hidden rounded-[var(--radius-lg)] bg-elevated">
+                  {p.image ? <img src={p.image} alt={p.name} className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" /> : <span className="block aspect-[4/5] w-full" />}
+                </span>
+                <span className="mt-3 block line-clamp-2 font-display text-lg font-semibold leading-tight text-foreground">{p.name}</span>
+                <span className="mt-1 block font-display text-base font-semibold text-brand-ink tabular">${p.price}</span>
               </button>
             ))}
           </div>
         </section>
       )}
       {comb.length > 0 && (
-        <section aria-label="Combinaciones" className="mt-4">
-          <h2 className="font-display text-lg font-bold text-foreground">Para armar tu pedido</h2>
-          <p className="mb-2 text-xs text-muted">Platillos de la carta; el total es la suma de sus precios.</p>
-          <ul className="flex flex-col gap-2">
+        <section aria-label="Combinaciones" className="mt-12 sm:mt-16">
+          <Titulo eyebrow="Platillos de la carta; el total es la suma de sus precios" titulo="Para armar tu pedido" />
+          <ul className="border-t border-border">
             {comb.map(c => (
-              <li key={`${c.principal.id}-${c.extra.id}`}>
-                <button type="button" onClick={() => abrir(c.principal)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--card-borde,var(--border))] bg-surface px-3 py-2.5 text-left shadow-[var(--card-sombra,none)]">
+              <li key={`${c.principal.id}-${c.extra.id}`} className="border-b border-border">
+                <button type="button" onClick={() => abrir(c.principal)} className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-brand-ink">
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-foreground">{c.principal.name}</span>
-                    <span className="block truncate text-xs text-muted">+ {c.extra.name}</span>
+                    <span className="block truncate font-display text-lg font-semibold text-foreground">{c.principal.name}</span>
+                    <span className="block truncate text-sm text-muted">+ {c.extra.name}</span>
                   </span>
-                  <span className="shrink-0 font-display text-lg font-bold text-brand-ink tabular">${c.total}</span>
+                  <span className="shrink-0 font-display text-xl font-semibold text-brand-ink tabular">${c.total}</span>
                 </button>
               </li>
             ))}
           </ul>
         </section>
       )}
+    </div></div>
+  )
+}
+
+/** Encabezado de sección: línea de contexto en versalitas y título grande en la letra del estilo. */
+export function Titulo({ eyebrow, titulo }: { eyebrow: string; titulo: string }) {
+  return (
+    <div className="mb-6 sm:mb-8">
+      <p className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-muted"><span aria-hidden className="h-px w-6" style={{ background: 'var(--brand)' }} />{eyebrow}</p>
+      <h2 className="font-display text-3xl font-semibold leading-none text-foreground sm:text-4xl">{titulo}</h2>
     </div>
   )
 }

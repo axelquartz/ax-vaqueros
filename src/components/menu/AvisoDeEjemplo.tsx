@@ -6,5 +6,5 @@ import { useDemo } from '@/lib/demoCliente'
 export function EtiquetaEjemplo() {
   const demo = useDemo()
   if (!demo?.simulado?.menu) return null
-  return <span className="ml-2 rounded bg-warning/15 px-1.5 py-0.5 align-middle font-sans text-[10px] font-semibold uppercase leading-none tracking-wide text-warning">Ejemplo</span>
+  return <span className="ml-2.5 rounded-full border border-border-strong px-2 py-1 align-middle font-sans text-[9px] font-semibold uppercase leading-none tracking-[0.16em] text-muted">Ejemplo</span>
 }

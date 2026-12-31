@@ -8,7 +8,7 @@ import { textoVencimiento, valorDelDemo } from '@/lib/valorDemo'
 export function BotonEstaTienda({ className = '' }: { className?: string }) {
   const demo = useDemo()
   return (
-    <a href={urlEmpezar(demo?.nombre)} target="_blank" rel="noopener" className={`inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-inverse hover:opacity-90 ${className}`}>
+    <a href={urlEmpezar(demo?.nombre)} target="_blank" rel="noopener" className={`inline-flex min-h-11 items-center justify-center rounded-[var(--radius-md)] bg-brand px-6 text-xs font-bold uppercase tracking-[0.18em] text-inverse hover:opacity-90 ${className}`}>
       Quiero esta tienda con mi menú
     </a>
   )
@@ -32,10 +32,10 @@ export function RecuadroValor() {
   const vence = textoVencimiento(demo.vence)
   if (!valor && !vence) return null
   return (
-    <section aria-label="Lo que ganas con tu tienda" className="max-w-[90vw] mx-auto w-full px-3 pt-3">
-      <div className="rounded-2xl border border-border bg-surface p-4 space-y-2">
+    <section aria-label="Lo que ganas con tu tienda" className="max-w-[min(90vw,1200px)] mx-auto w-full px-4 pt-8">
+      <div className="border-y border-border py-6 space-y-2.5">
         {valor && (<>
-          <h2 className="font-display text-xl font-bold leading-tight text-foreground">{valor.titulo}</h2>
+          <h2 className="font-display text-2xl font-semibold leading-tight text-foreground">{valor.titulo}</h2>
           <p className="text-sm text-secondary">{valor.texto}</p>
           {valor.nota && <p className="text-xs text-muted">{valor.nota}</p>}
         </>)}

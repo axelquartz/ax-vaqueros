@@ -14,7 +14,7 @@ import { useMenu } from '@/hooks/useMenu'
 import type { Product } from '@/types/menu'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { PortadaDemo } from '@/components/menu/PortadaDemo'
-import { Destacados } from '@/components/menu/Destacados'
+import { Destacados, Titulo } from '@/components/menu/Destacados'
 import { BotonVerPlanes } from '@/components/planes/BotonVerPlanes'
 import { useDemo } from '@/lib/demoCliente'
 
@@ -60,23 +60,22 @@ export default function MenuPage() {
       <PortadaDemo />
       <RecuadroValor />
 
-      {/* Categorías */}
+      {/* Categorías: en los demos de prospecto, rótulos en versalitas con filete (sin emojis), centrados cuando caben */}
       <div className="sticky top-[var(--alto-encabezado,3.5rem)] z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">
         <div className="max-w-[90vw] mx-auto px-4">
-          <div className="flex gap-1 overflow-x-auto py-3 no-scrollbar">
+          <div className={['flex overflow-x-auto no-scrollbar', estilo ? 'gap-6 py-1 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto' : 'gap-1 py-3'].join(' ')}>
             {menuData.categories.map(cat => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={[
-                  'shrink-0 flex items-center gap-2 text-sm font-semibold transition-colors',
-                  estilo === 'cafe' ? 'border-b-2 px-2 pb-1.5 pt-1.5 rounded-none' : estilo === 'mesa' ? 'border-b px-2 pb-1.5 pt-1.5 rounded-none uppercase tracking-[0.12em] text-xs' : 'px-4 py-2 rounded-full border',
-                  activeCategory === cat.id
-                    ? (estilo === 'cafe' || estilo === 'mesa' ? 'border-brand text-foreground' : 'bg-brand text-inverse border-brand')
-                    : (estilo === 'cafe' || estilo === 'mesa' ? 'border-transparent text-muted hover:text-foreground' : 'bg-surface border-border text-secondary hover:border-border-strong'),
+                  'shrink-0 flex items-center gap-2 transition-colors',
+                  estilo
+                    ? `min-h-12 border-b-2 px-1 text-xs font-bold uppercase tracking-[0.2em] ${activeCategory === cat.id ? 'border-brand text-foreground' : 'border-transparent text-muted hover:text-foreground'}`
+                    : `px-4 py-2 rounded-full border text-sm font-semibold ${activeCategory === cat.id ? 'bg-brand text-inverse border-brand' : 'bg-surface border-border text-secondary hover:border-border-strong'}`,
                 ].join(' ')}
               >
-                <span>{cat.emoji}</span>
+                {!estilo && <span>{cat.emoji}</span>}
                 {cat.label}
               </button>
             ))}
@@ -87,14 +86,20 @@ export default function MenuPage() {
       {activeCategory === 'todos' && <Destacados onSelect={setSelectedProduct} paused={ordersPaused} />}
 
       {/* Productos */}
-      <main className={[
-        'flex-1 w-full px-3 py-3',
-        itemCount > 0 ? 'pb-24' : 'pb-6',
+      <main id="menu" className={[
+        'flex-1 w-full scroll-mt-28',
+        estilo ? 'px-4 pt-10 sm:pt-14' : 'px-3 py-3',
+        itemCount > 0 ? 'pb-24' : estilo ? 'pb-16' : 'pb-6',
       ].join(' ')}>
+        {estilo && (
+          <div className="mx-auto w-full max-w-[min(90vw,1200px)]">
+            <Titulo eyebrow="Platillos" titulo={activeCategory === 'todos' ? 'La carta' : (menuData.categories.find(c => c.id === activeCategory)?.label ?? 'La carta')} />
+          </div>
+        )}
         {products.length === 0 && (
           <p className="text-muted text-sm text-center py-10">Sin productos disponibles</p>
         )}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-w-[90vw] mx-auto w-full">
+        <div className={estilo ? 'grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-9 sm:gap-x-7 sm:gap-y-12 max-w-[min(90vw,1200px)] mx-auto w-full' : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-w-[90vw] mx-auto w-full'}>
           {products.map(product => (
             <ProductCard
               key={product.id}

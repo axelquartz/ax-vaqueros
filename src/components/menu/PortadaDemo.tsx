@@ -45,33 +45,41 @@ function useHorarioCorto(horario: string): { abierto: boolean | null; texto: str
 function Chip({ h, claro }: { h: { abierto: boolean | null; texto: string } | null; claro?: boolean }) {
   if (!h) return null
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none ${claro ? 'border-white/30 text-white/90' : 'border-border-strong text-secondary'}`}>
+    <span className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] ${claro ? 'border-white/35 text-white/90' : 'border-border-strong text-secondary'}`}>
       {h.abierto !== null && <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${h.abierto ? 'bg-success' : 'bg-muted'}`} />}
       {h.texto}
     </span>
   )
 }
 
-/** Una línea con "Ver más" (solo si de verdad no cabe). */
-function Descripcion({ texto, className = '' }: { texto: string; className?: string }) {
+/** El lema del negocio: hasta tres líneas y "Ver más" solo si de verdad no cabe. */
+function Lema({ texto, className = '' }: { texto: string; className?: string }) {
   const [abierta, setAbierta] = useState(false)
   const [desborda, setDesborda] = useState(false)
   const ref = useRef<HTMLParagraphElement>(null)
-  useEffect(() => { const el = ref.current; if (el && !abierta) setDesborda(el.scrollWidth > el.clientWidth + 1) }, [texto, abierta])
+  useEffect(() => { const el = ref.current; if (el && !abierta) setDesborda(el.scrollHeight > el.clientHeight + 1) }, [texto, abierta])
   if (!texto) return null
   return (
-    <div className={`flex items-baseline gap-2 ${abierta ? 'flex-wrap' : ''} ${className}`}>
-      <p ref={ref} className={`text-xs leading-snug sm:text-sm ${abierta ? '' : 'min-w-0 flex-1 truncate'}`}>{texto}</p>
+    <div className={className}>
+      <p ref={ref} className={`text-base leading-relaxed sm:text-lg ${abierta ? '' : 'line-clamp-3'}`}>{texto}</p>
       {(desborda || abierta) && (
-        <button type="button" onClick={() => setAbierta(a => !a)} aria-expanded={abierta} className="shrink-0 text-xs font-semibold underline underline-offset-2">{abierta ? 'Ver menos' : 'Ver más'}</button>
+        <button type="button" onClick={() => setAbierta(a => !a)} aria-expanded={abierta} className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] underline underline-offset-4">{abierta ? 'Ver menos' : 'Ver más'}</button>
       )}
     </div>
   )
 }
 
+/** Cómo se ve el título en cada estilo: la voz de la marca está en la letra. */
+const TITULO: Record<EstiloId, string> = {
+  cremoso: 'font-display text-[2.6rem] font-extrabold leading-[1] tracking-tight sm:text-6xl',
+  cafe: 'font-display text-[2.6rem] font-extrabold leading-[1] tracking-tight sm:text-6xl',
+  mesa: 'font-display text-[2.7rem] font-medium italic leading-[1] tracking-tight sm:text-7xl',
+  oscuro: 'font-display text-5xl font-extrabold uppercase leading-[0.92] tracking-wide sm:text-7xl',
+}
+
 /**
- * Portada compacta del demo de un prospecto (una franja, no un bloque): nombre y horario corto en una línea y la descripción en otra, con "Ver más".
- * Distinta en cada estilo, pero del mismo alto. Solo muestra lo que se encontró (el texto ya viene sin notas internas).
+ * Portada del demo de un prospecto: la presentación del negocio, no una franja. Una línea de contexto, el nombre grande en la letra de su estilo, su lema, el horario
+ * y el paso a la carta. Mucho aire y filetes finos; con una foto propia buena, de fondo. Solo muestra lo que se encontró (el texto ya viene sin notas internas).
  */
 export function PortadaDemo() {
   const demo = useDemo()
@@ -79,46 +87,42 @@ export function PortadaDemo() {
   const h = useHorarioCorto(demo?.ficha.horario ?? '')
   if (!demo?.estilo) return null
   const { nombre, ficha, estilo } = demo
+  const conFoto = !!foto && (estilo === 'cafe' || estilo === 'oscuro')
+  const oscura = conFoto || estilo === 'oscuro' || estilo === 'cafe'
+  const izquierda = estilo === 'oscuro' || conFoto
 
-  const contenido = (titulo: string, claro = false): ReactNode => (
-    <div className="mx-auto flex w-full max-w-[90vw] flex-col gap-1 px-4 py-3">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className={titulo}>{nombre}</h1>
-        <Chip h={h} claro={claro} />
+  const contenido = (
+    <div className={`relative mx-auto flex w-full max-w-[min(90vw,1200px)] flex-col gap-5 px-4 py-12 sm:gap-6 sm:py-20 ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
+      <p className={`flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
+        <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />
+        Nuestra carta
+        {!izquierda && <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />}
+      </p>
+      <h1 className={`${TITULO[estilo]} ${oscura ? 'text-white' : 'text-foreground'} text-balance`}>{nombre}</h1>
+      <Lema texto={ficha.vende} className={`max-w-xl ${oscura ? 'text-white/85' : 'text-secondary'}`} />
+      <div className={`flex flex-wrap items-center gap-3 pt-1 ${izquierda ? '' : 'justify-center'}`}>
+        <a href="#menu" className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-7 text-xs font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90" style={{ background: 'var(--brand)', color: 'var(--text-inverse, #14100D)' }}>Ver el menú</a>
+        <Chip h={h} claro={oscura} />
       </div>
-      <Descripcion texto={ficha.vende} className={claro ? 'text-white/85' : 'text-secondary'} />
     </div>
   )
 
-  if (estilo === 'cremoso') {
+  const fondoOscuro = estilo === 'oscuro'
+    ? 'radial-gradient(120% 160% at 85% 0%, color-mix(in srgb, var(--brand-2, var(--brand)) 26%, var(--bg-base)) 0%, var(--bg-base) 62%)'
+    : 'var(--text)'
+  if (oscura) {
     return (
-      <section aria-label={nombre} className="mx-3 mt-3 max-w-[90vw] overflow-hidden rounded-[1.5rem] sm:mx-auto sm:w-full" style={{ background: 'linear-gradient(140deg, color-mix(in srgb, var(--brand) 34%, #fff), color-mix(in srgb, var(--brand-2, var(--brand)) 14%, #fff))' }}>
-        {contenido('font-display text-xl font-extrabold leading-tight text-foreground sm:text-2xl')}
-      </section>
-    )
-  }
-  if (estilo === 'cafe') {
-    return (
-      <section aria-label={nombre} className="relative overflow-hidden" style={{ background: 'var(--text)', color: 'var(--bg-base)' }}>
-        {foto && <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
-        {foto && <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/20" />}
-        <div className="relative">{contenido('font-display text-xl font-extrabold leading-tight sm:text-2xl', true)}</div>
-        <div className="h-1" style={{ background: 'linear-gradient(90deg, var(--brand), var(--brand-2, var(--brand)))' }} />
-      </section>
-    )
-  }
-  if (estilo === 'oscuro') {
-    return (
-      <section aria-label={nombre} className="relative overflow-hidden border-b-[3px]" style={{ borderColor: 'var(--brand)', background: 'radial-gradient(120% 220% at 90% 0%, color-mix(in srgb, var(--brand-2, var(--brand)) 30%, var(--bg-base)) 0%, var(--bg-base) 62%)' }}>
-        {foto && <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />}
-        {foto && <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent" />}
-        <div className="relative">{contenido('font-display text-2xl font-extrabold uppercase leading-none tracking-wide text-foreground sm:text-3xl')}</div>
+      <section aria-label={nombre} className="relative isolate overflow-hidden border-b" style={{ background: fondoOscuro, borderColor: 'var(--brand)' }}>
+        {conFoto && <img src={foto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />}
+        {conFoto && <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/50 to-black/10" />}
+        {estilo === 'cafe' && !conFoto && <div aria-hidden className="absolute inset-0 -z-10 opacity-30" style={{ background: 'radial-gradient(90% 140% at 50% 0%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 70%)' }} />}
+        {contenido}
       </section>
     )
   }
   return (
-    <section aria-label={nombre} className="mx-auto w-full max-w-[90vw] border-y-2 text-foreground" style={{ borderColor: 'var(--brand)' }}>
-      {contenido('font-display text-2xl font-semibold italic leading-none text-foreground sm:text-3xl')}
+    <section aria-label={nombre} className="relative isolate overflow-hidden border-b border-border" style={{ background: estilo === 'cremoso' ? 'linear-gradient(160deg, color-mix(in srgb, var(--brand) 22%, var(--bg-base)), var(--bg-base) 70%)' : 'var(--bg-base)' }}>
+      {contenido}
     </section>
   )
 }

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useDemo } from '@/lib/demoCliente'
 
 export const NAV_LINKS = [
   { href: '/',         label: 'Menú' },
@@ -22,6 +23,7 @@ export function isActiveLink(href: string, pathname: string): boolean {
  */
 export function SiteNav() {
   const pathname = usePathname()
+  const enDemo = !!useDemo()?.estilo
   return (
     <nav aria-label="Principal" className="flex items-center">
       {NAV_LINKS.map(link => {
@@ -32,8 +34,9 @@ export function SiteNav() {
             href={link.href}
             aria-current={active ? 'page' : undefined}
             className={[
-              'min-h-11 px-2 sm:px-3 inline-flex items-center rounded-lg text-sm transition-colors whitespace-nowrap',
-              active ? 'text-foreground font-semibold bg-elevated' : 'text-muted hover:text-foreground',
+              'min-h-11 px-2 sm:px-3 inline-flex items-center transition-colors whitespace-nowrap',
+              enDemo ? 'text-[11px] font-semibold uppercase tracking-[0.16em]' : 'rounded-lg text-sm',
+              active ? (enDemo ? 'text-foreground' : 'text-foreground font-semibold bg-elevated') : 'text-muted hover:text-foreground',
             ].join(' ')}
           >
             {link.label}
