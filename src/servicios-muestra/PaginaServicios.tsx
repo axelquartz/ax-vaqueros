@@ -46,14 +46,16 @@ function Cuenta({ texto, reducido }: { texto: string; reducido: boolean }) {
 }
 
 /** Foto con la etiqueta «Foto de muestra». Sin foto real, un recuadro de la marca que dice dónde irá. `cortina`: se abre de abajo hacia arriba al entrar. */
+/** Una foto guardada en el bucket de AxOps es del propio negocio: no lleva la etiqueta de muestra. */
+const esReal = (src: string | null) => !!src && /\.supabase\.co\/storage\/v1\/object\/public\/demo-fotos\//.test(src)
 function Ph({ src, alt, extra, ini, cortina, retraso = 0, paralaje }: { src: string | null; alt: string; extra?: string; ini?: string; cortina?: boolean; retraso?: number; paralaje?: boolean }) {
   return (
     <figure className="ph" {...(cortina ? { 'data-gm': 'curtain', style: d(retraso) } : {})} {...(paralaje ? { 'data-gm-parallax': '' } : {})}>
       {src
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={src} alt={`${alt} (foto de muestra)`} loading="lazy" decoding="async" />
+        ? <img src={src} alt={esReal(src) ? alt : `${alt} (foto de muestra)`} loading="lazy" decoding="async" />
         : <div className="slot" role="img" aria-label="Aquí irá una foto real de tu negocio">{ini ? <b>{ini}</b> : <span className="cap">Tu foto aquí</span>}<i>{extra ?? 'Aquí irá una foto real de tu negocio'}</i></div>}
-      <span className="tag">Foto de muestra</span>
+      {!esReal(src) && <span className="tag">Foto de muestra</span>}
     </figure>
   )
 }

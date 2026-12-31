@@ -58,6 +58,12 @@ describe('paquete de tienda (v: 3): validación', () => {
     ] }))!
     expect(p.productos.map(x => x.foto)).toEqual([null, null, FOTO, null])
   })
+  it('la portada con foto real solo vale si está en el bucket de AxOps', () => {
+    expect(sanearTienda(tienda({ portada: FOTO }))!.portada).toBe(FOTO)
+    expect(sanearTienda(tienda({ portada: 'https://evil.example/p.webp' }))!.portada).toBeUndefined()
+    expect(sanearTienda(tienda({ portada: 'https://abcdefgh.supabase.co/storage/v1/object/public/otro-bucket/x/y.webp' }))!.portada).toBeUndefined()
+    expect(sanearTienda(tienda({}))!.portada).toBeUndefined()
+  })
   it('un producto sin la marca "ejemplo: false" se considera de ejemplo (nunca se hace pasar por real)', () => {
     const p = sanearTienda(tienda({ productos: [{ id: 'a', coleccion: 'collares', nombre: 'A', precio: 100 }] }))!
     expect(p.productos[0].ejemplo).toBe(true)

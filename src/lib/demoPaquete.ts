@@ -212,6 +212,8 @@ export interface PaqueteTienda {
   fondo?: (typeof FONDOS_TIENDA)[number]
   /** Giro de la foto de muestra para los productos sin foto real (solo si el negocio lo admite). Sin él, esos productos llevan el recuadro "Aquí va la foto real de tu producto". */
   placeholder?: GiroPlaceholder
+  /** Portada con una foto REAL del negocio (guardada en el bucket demo-fotos). Si viene, sustituye a la portada genérica de muestra. */
+  portada?: string
   /** Tipo de producto (joyeria, ropa…), solo para el lema de la tienda. */
   tipoProducto: string
   colecciones: { id: string; nombre: string }[]
@@ -272,6 +274,7 @@ export function sanearTienda(raw: unknown): PaqueteTienda | null {
     ...(perfil ? { perfil } : {}),
     fondo: (FONDOS_TIENDA as readonly string[]).includes(r.fondo as string) ? (r.fondo as (typeof FONDOS_TIENDA)[number]) : 'beige',
     ...(esGiroPlaceholder(r.placeholder) ? { placeholder: r.placeholder } : {}),
+    ...(typeof r.portada === 'string' && FOTO_PRODUCTO.test(r.portada) ? { portada: r.portada } : {}),
     tipoProducto: TIPOS_PRODUCTO.includes(r.tipoProducto as string) ? (r.tipoProducto as string) : 'otros',
     colecciones: colecciones.filter(c => usadas.has(c.id)),
     productos,

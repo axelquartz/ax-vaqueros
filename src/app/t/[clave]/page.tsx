@@ -28,7 +28,14 @@ export default async function InicioTienda({ params }: { params: Promise<{ clave
         </p>
       </section>
 
-      {hero && (
+      {paquete.portada ? (
+        <section aria-label="Portada" className={`${CONTENEDOR} axj-rise pt-2`}>
+          <div className="relative aspect-[16/8] overflow-hidden bg-[var(--bg-elevated)] sm:aspect-[21/9]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={paquete.portada} alt={`Foto de ${marca.nombre}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+        </section>
+      ) : hero && (
         <section aria-label="Portada de muestra" className={`${CONTENEDOR} axj-rise pt-2`}>
           <div className="relative aspect-[16/8] overflow-hidden bg-[var(--bg-elevated)] sm:aspect-[21/9]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
