@@ -1,17 +1,19 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element */
-import { useNegocio } from '@/lib/demoCliente'
+import { useDemo, useNegocio } from '@/lib/demoCliente'
+import { IS_DEMO } from '@/lib/demo'
+import { ambienteDeMenu, giroDeMenu } from '@/lib/herosMenu'
 import { useImagenOpcional } from '@/lib/useImagenOpcional'
 import { Ornamento } from './Destacados'
-
-/** Ambiente genérico (de muestra) para la franja del pie; si el archivo todavía no existe, la franja no aparece. */
-export const AMBIENTE_GENERICO = '/images/heros/menus/ambiente.webp'
 
 /** Cierre de la carta: una franja de ambiente (opcional) y "Visítanos" con lo que se sepa del negocio (dirección, horario). Lo que no se encontró no se muestra. */
 export function PieCarta() {
   const negocio = useNegocio()
-  const ambiente = useImagenOpcional(AMBIENTE_GENERICO)
+  const demo = useDemo()
+  // La franja de muestra es solo de los demos (nunca de la tienda real).
+  const giro = demo ? giroDeMenu({ nombre: demo.nombre, vende: demo.ficha.vende, categorias: demo.menu?.categories.map(c => c.label), platillos: demo.menu?.products.map(x => x.name) }) : null
+  const ambiente = useImagenOpcional(IS_DEMO ? ambienteDeMenu(giro) : undefined)
   const direccion = (negocio.address ?? '').trim()
   const horario = (negocio.horarioTexto ?? '').trim()
   if (!direccion && !horario && !ambiente) return null

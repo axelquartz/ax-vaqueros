@@ -8,8 +8,7 @@ import type { EstiloId } from '@/lib/estilos'
 import { useImagenOpcional } from '@/lib/useImagenOpcional'
 import { Ornamento } from './Destacados'
 
-/** Portada genérica (de muestra) para los demos sin foto propia; si el archivo todavía no existe, la portada es solo tipográfica. */
-export const PORTADA_GENERICA = '/images/heros/menus/portada.webp'
+import { giroDeMenu, portadaDeMenu } from '@/lib/herosMenu'
 
 /**
  * ¿Esta foto sirve de fondo de la portada? La foto de un platillo (casi cuadrada y chica) estirada a lo ancho se ve borrosa y gigante en pantallas grandes,
@@ -91,7 +90,9 @@ export function PortadaDemo() {
   const negocio = useNegocio()
   const estilo: EstiloId = demo?.estilo ?? 'oscuro'
   const propia = useFotoDePortada(demo?.fotos[0]?.url, demo?.estilo)
-  const generica = useImagenOpcional(demo ? PORTADA_GENERICA : undefined)
+  // Sin foto propia: la portada de muestra del giro (tacos, cortes, café…), deducido de lo que dice y vende el negocio.
+  const giro = demo ? giroDeMenu({ nombre: demo.nombre, vende: demo.ficha.vende, categorias: demo.menu?.categories.map(c => c.label), platillos: demo.menu?.products.map(x => x.name) }) : null
+  const generica = useImagenOpcional(demo ? portadaDeMenu(giro) : undefined)
   const foto = propia ?? generica
   const h = useHorarioCorto(demo?.ficha.horario ?? '')
   // La tienda real y los demos de giro (sin prospecto): misma portada, más baja, porque ahí quien llega viene a pedir.
@@ -103,7 +104,7 @@ export function PortadaDemo() {
   const izquierda = estilo === 'oscuro' && !conFoto
 
   const contenido = (
-    <div className={`relative mx-auto flex w-full ${compacta ? '' : 'min-h-[68svh] justify-center sm:min-h-[74svh]'} max-w-[min(90vw,1200px)] flex-col ${compacta ? 'gap-2 py-6 sm:py-8' : 'gap-5 py-12 sm:gap-6 sm:py-20'} ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
+    <div className={`relative mx-auto flex w-full ${compacta ? '' : 'min-h-[68svh] justify-center sm:min-h-[74svh]'} max-w-[min(90vw,1200px)] flex-col ${compacta ? 'gap-2 py-6 sm:py-8' : (conFoto ? 'gap-5 pb-28 pt-12 sm:gap-6 sm:pb-44 sm:pt-20' : 'gap-5 py-12 sm:gap-6 sm:py-20')} ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
       <p className={`${compacta ? 'hidden' : 'flex'} items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
         <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />
         Nuestra carta

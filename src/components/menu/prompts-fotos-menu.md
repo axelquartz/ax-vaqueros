@@ -1,6 +1,6 @@
 # Menús de comida — prompts de las portadas genéricas (restaurante boutique de cortes selectos)
 
-Son 2 imágenes, 16:9, 1920 px de ancho, guardadas como WebP en `public/images/heros/menus/`:
+Son 12 imágenes WebP de 1920 px en `public/images/heros/menus/`: 8 portadas por giro (`portada-<giro>.webp`: cortes, tacos, pizza, hamburguesas, sushi, alitas, cafe, postres) y 4 de ambiente (`ambiente-<tipo>.webp`: general, barra, cocina, terraza). El giro se deduce solo del texto del negocio (`src/lib/herosMenu.ts`).
 
 - `portada.webp` — fondo de la portada de todos los demos de menú sin foto propia.
 - `ambiente.webp` — franja de ambiente arriba de "Visítanos", al final de la carta.
