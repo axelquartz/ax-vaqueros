@@ -44,3 +44,15 @@ describe('recorridos del demo', () => {
     expect(RECORRIDOS.map(r => r.id)).toEqual(['cliente', 'panel', 'repartidor'])
   })
 })
+
+describe('bienvenida de los demos publicados', () => {
+  it('muestra el nombre (y el logo solo si viene), oculta a los lectores de pantalla y usa los colores que se le dan', async () => {
+    const { Bienvenida } = await import('@/components/layout/Bienvenida')
+    const { container, rerender } = render(<Bienvenida nombre="Cortes Selectos" />)
+    const raiz = container.firstElementChild as HTMLElement
+    expect(raiz).toHaveAttribute('aria-hidden', 'true'); expect(raiz).toHaveTextContent('Cortes Selectos'); expect(container.querySelector('img')).toBeNull()
+    rerender(<Bienvenida nombre="Gravitas" logo="data:image/png;base64,AAAA" colores={{ fondo: 'rgb(13, 13, 15)', tinta: 'rgb(241, 238, 232)', acento: 'rgb(200, 160, 90)' }} />)
+    expect(container.querySelector('img')).toHaveAttribute('src', 'data:image/png;base64,AAAA')
+    expect((container.firstElementChild as HTMLElement).style.background).toContain('rgb(13, 13, 15)')
+  })
+})
