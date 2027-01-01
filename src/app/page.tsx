@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { ProductCard } from '@/components/menu/ProductCard'
 import { ProductSheet } from '@/components/menu/ProductSheet'
 import { CartDrawer } from '@/components/cart/CartDrawer'
-import { RecuadroValor } from '@/components/demo/RecuadroValor'
+import { RecuadroValor, CierreDemo } from '@/components/demo/RecuadroValor'
 import { AnnouncementBanner } from '@/components/layout/AnnouncementBanner'
 import { TopBanner } from '@/components/layout/TopBanner'
 import { useCart } from '@/context/CartContext'
@@ -144,6 +144,8 @@ export default function MenuPage() {
         </div>
         <BotonVerPlanes />
       </main>
+
+      <CierreDemo />
 
       <PieCarta />
 

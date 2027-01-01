@@ -61,3 +61,23 @@ export function PasoSiguienteDemo() {
     </div>
   )
 }
+
+/**
+ * Cierre de la carta en un demo publicado (con fecha de vencimiento): después de haberla recorrido, el paso siguiente a un clic. Honesto: dice que es una muestra y con qué se completaría.
+ * No aparece en la tienda real, ni en vistas previas, ni en demos de giro.
+ */
+export function CierreDemo() {
+  const demo = useDemo()
+  if (!demo?.vence || demo.previa) return null
+  return (
+    <section aria-label="Tu menú así" className="mx-auto w-full max-w-[min(90vw,720px)] px-4 pb-20 pt-4 text-center">
+      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">¿Te gusta cómo se ve?</p>
+      <h2 className="font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Así se vería {demo.nombre} con su menú real</h2>
+      <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-secondary sm:text-base">Esto es una muestra armada con lo que se encontró en línea. Con tus platillos, tus precios y tus fotos, tus clientes pedirían directo desde aquí.</p>
+      <div className="mt-7 flex flex-col items-center gap-3">
+        <BotonEstaTienda className="cta-brillo" />
+        <VenceMuestra />
+      </div>
+    </section>
+  )
+}
