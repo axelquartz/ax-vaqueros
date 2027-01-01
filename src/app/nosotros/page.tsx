@@ -7,6 +7,7 @@ import { useNegocio, useDemo } from '@/lib/demoCliente'
 import hoursData from '@/data/hours.json'
 import { ALWAYS_OPEN } from '@/lib/storeHours'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { Ornamento } from '@/components/menu/Destacados'
 
 const LocationMap = dynamic(
   () => import('@/components/maps/LocationMap').then(m => m.LocationMap),
@@ -58,10 +59,21 @@ export default function NosotrosPage() {
 
       <SiteHeader />
 
-      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pb-16 space-y-8 mt-6">
+      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pb-20 space-y-12 mt-8">
+
+        {/* Encabezado tipográfico cuando no hay fotos del local */}
+        {!heroPhotos.length && (
+          <header className="ent pt-6 text-center sm:pt-12">
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.32em] text-muted">Nosotros</p>
+            <h1 className="font-display text-[2.6rem] font-semibold leading-[1] text-foreground sm:text-6xl">{businessData.name}</h1>
+            {businessData.tagline && <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-secondary sm:text-lg">{businessData.tagline}</p>}
+            <Ornamento className="mt-6" />
+          </header>
+        )}
 
         {/* Hero: fotos del local (la fachada primero) */}
-        <div className={['relative max-w-3xl mx-auto w-full', heroPhotos.length ? '' : 'min-h-[8rem] rounded-2xl border border-border bg-surface'].join(' ')}>
+        {heroPhotos.length > 0 && (
+        <div className="relative max-w-3xl mx-auto w-full">
           <div className={['grid gap-2', heroPhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'].join(' ')}>
             {heroPhotos.map((photo, i) => (
               <div key={photo.src} className="relative">
@@ -90,6 +102,7 @@ export default function NosotrosPage() {
             <p className="text-brand-ink text-sm font-medium mt-1">{businessData.tagline}</p>
           </div>
         </div>
+        )}
 
         {(businessData as { galleryIsSample?: boolean }).galleryIsSample && (
           <p className="text-muted text-xs text-center -mt-4">Imágenes de ejemplo generadas con IA.</p>
@@ -97,9 +110,13 @@ export default function NosotrosPage() {
 
         {/* Descripción (en el demo, solo si hay historia verificable) */}
         {businessData.description && (
-        <div className="space-y-3 px-1">
-          <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">Nuestra historia</h2>
-          <p className="text-secondary text-sm sm:text-base leading-relaxed max-w-xl">{businessData.description}</p>
+        <div className="mx-auto max-w-2xl space-y-4 px-1">
+          <div className="text-center">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">Quiénes somos</p>
+            <h2 className="font-display text-3xl font-semibold leading-none text-foreground sm:text-4xl">Nuestra historia</h2>
+            <Ornamento className="mt-5" />
+          </div>
+          <p className="text-secondary text-base sm:text-lg leading-[1.85] first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-brand-ink">{businessData.description}</p>
           {ejemplo && <p role="note" className="max-w-xl rounded-[var(--radius-md)] border border-warning/50 bg-warning/10 px-3 py-2 text-xs text-foreground"><strong>Texto de ejemplo.</strong> Algunos textos de esta página (historia, qué vende u horario) son ilustrativos porque no se encontraron los reales.</p>}
           {businessData.founded && <p className="text-muted text-xs">Fundado en {businessData.founded}</p>}
         </div>
@@ -132,12 +149,13 @@ export default function NosotrosPage() {
         )}
 
         {/* Contacto + Horario */}
-        <div className="grid sm:grid-cols-2 gap-4 px-1">
+        <div className="grid gap-10 border-t border-border px-1 pt-10 sm:grid-cols-2 sm:gap-16">
           {(businessData.address || businessData.phone || businessData.whatsapp) && (
-          <div className="bg-surface border border-border rounded-2xl px-4 py-4 space-y-3">
-            <h3 className="text-foreground font-semibold text-sm">Contacto</h3>
-            <div className="space-y-2 text-xs">
+          <div className="space-y-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">Contacto</h3>
+            <div className="space-y-2 text-base">
               {businessData.address && <p className="text-secondary">{businessData.address}</p>}
+              {businessData.address && businessData.demo && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${businessData.name} ${businessData.address}`)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-ink hover:opacity-80">Cómo llegar <span aria-hidden>→</span></a>}
               {businessData.phone && <a
                 href={`tel:${businessData.phone}`}
                 className="flex items-center gap-2 text-secondary hover:text-foreground transition-colors"
@@ -156,12 +174,12 @@ export default function NosotrosPage() {
           </div>
           )}
 
-          <div className="bg-surface border border-border rounded-2xl px-4 py-4 space-y-3">
-            <h3 className="text-foreground font-semibold text-sm">Horario</h3>
+          <div className="space-y-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.3em] text-muted">Horario</h3>
             {businessData.demo ? (
               businessData.horarioTexto
-                ? <p className="text-xs text-foreground">{businessData.horarioTexto}</p>
-                : <p className="text-xs text-muted">Horario no disponible</p>
+                ? <p className="text-base text-foreground">{businessData.horarioTexto}</p>
+                : <p className="text-base text-muted">Horario no disponible</p>
             ) : ALWAYS_OPEN ? (
               <p className="text-xs text-foreground">Abierto 24 horas</p>
             ) : (

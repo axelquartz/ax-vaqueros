@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ambienteDeMenu, giroDeMenu, portadaDeMenu } from '@/lib/herosMenu'
+import { ambienteDeMenu, giroDeMenu, portadaDeMenu, portadasDeMenu, GIROS_CON_FOTO } from '@/lib/herosMenu'
 
 describe('giro del menú para su portada de muestra', () => {
   it.each([
@@ -11,6 +11,12 @@ describe('giro del menú para su portada de muestra', () => {
     ['Vaquero Wings', 'Alitas y boneless en Zapopan', 'alitas'],
     ['Café Grano', 'Café de especialidad y desayunos', 'cafe'],
     ['Dulce Tentación', 'Postres, pasteles y helados', 'postres'],
+    ['Mariscos El Güero', 'Ceviche, aguachiles y camarones', 'mariscos'],
+    ['Jukino Ramen', 'Ramen y dumplings', 'ramen'],
+    ['Pollos Asados El Petacón', 'Pollo asado y rostizado', 'pollo'],
+    ['La Lupita', 'Desayunos, chilaquiles y molletes', 'desayunos'],
+    ['La Cantina', 'Cervecería y botanas', 'cantina'],
+    ['Nevería Polar', 'Helados, paletas y nieves', 'helados'],
   ])('%s → %s', (nombre, vende, giro) => expect(giroDeMenu({ nombre, vende })).toBe(giro))
 
   it('el nombre y lo que vende pesan más que un platillo suelto de la carta', () => {
@@ -25,10 +31,14 @@ describe('giro del menú para su portada de muestra', () => {
     expect(portadaDeMenu(g)).toBe('/images/heros/menus/ambiente-general.webp')
     expect(ambienteDeMenu(g)).toBe('/images/heros/menus/ambiente-general.webp')
   })
-  it('cada giro apunta a su portada y a un ambiente que existe', async () => {
+  it('cada giro con foto apunta a su portada y a un ambiente que existen; los demás caen al interior general', async () => {
     const { existsSync } = await import('node:fs'); const { join } = await import('node:path')
-    for (const g of ['cortes', 'tacos', 'pizza', 'hamburguesas', 'sushi', 'alitas', 'cafe', 'postres'] as const) {
+    for (const g of GIROS_CON_FOTO) {
       for (const ruta of [portadaDeMenu(g), ambienteDeMenu(g)]) expect(existsSync(join(process.cwd(), 'public', ruta)), ruta).toBe(true)
+    }
+    for (const g of ['mariscos', 'ramen', 'pollo', 'desayunos', 'cantina', 'helados'] as const) {
+      expect(portadasDeMenu(g)).toEqual(['/images/heros/menus/ambiente-general.webp'])
+      expect(existsSync(join(process.cwd(), 'public', ambienteDeMenu(g))), ambienteDeMenu(g)).toBe(true)
     }
   })
 })

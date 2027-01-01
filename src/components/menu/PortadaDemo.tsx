@@ -8,7 +8,7 @@ import type { EstiloId } from '@/lib/estilos'
 import { useImagenOpcional } from '@/lib/useImagenOpcional'
 import { Ornamento } from './Destacados'
 
-import { giroDeMenu, portadaDeMenu } from '@/lib/herosMenu'
+import { giroDeMenu, portadasDeMenu } from '@/lib/herosMenu'
 
 /**
  * ¿Esta foto sirve de fondo de la portada? La foto de un platillo (casi cuadrada y chica) estirada a lo ancho se ve borrosa y gigante en pantallas grandes,
@@ -92,7 +92,7 @@ export function PortadaDemo() {
   const propia = useFotoDePortada(demo?.fotos[0]?.url, demo?.estilo)
   // Sin foto propia: la portada de muestra del giro (tacos, cortes, café…), deducido de lo que dice y vende el negocio.
   const giro = demo ? giroDeMenu({ nombre: demo.nombre, vende: demo.ficha.vende, categorias: demo.menu?.categories.map(c => c.label), platillos: demo.menu?.products.map(x => x.name) }) : null
-  const generica = useImagenOpcional(demo ? portadaDeMenu(giro) : undefined)
+  const generica = useImagenOpcional(demo ? portadasDeMenu(giro) : undefined)
   const foto = propia ?? generica
   const h = useHorarioCorto(demo?.ficha.horario ?? '')
   // La tienda real y los demos de giro (sin prospecto): misma portada, más baja, porque ahí quien llega viene a pedir.
