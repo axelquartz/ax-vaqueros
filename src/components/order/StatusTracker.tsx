@@ -6,18 +6,33 @@ import { formatStatusTime, statusCopy } from '@/lib/orders/statusCopy'
 // Pasos visibles en el tracker (sin 'cancelled')
 const TRACKER_STEPS = ['pending', 'confirmed', 'preparing', 'ready', 'delivered']
 
-const STEP_META: Record<string, { label: string; icon: string }> = {
-  pending:   { label: 'Recibido',   icon: '📋' },
-  confirmed: { label: 'Confirmado', icon: '✓'  },
-  preparing: { label: 'Preparando', icon: '👨‍🍳' },
-  ready:     { label: 'Listo',      icon: '🔔' },
-  delivered: { label: 'Entregado',  icon: '✓'  },
+type Icono = 'recibo' | 'palomita' | 'llama' | 'campana' | 'ruta'
+const STEP_META: Record<string, { label: string; icon: Icono }> = {
+  pending:   { label: 'Recibido',   icon: 'recibo' },
+  confirmed: { label: 'Confirmado', icon: 'palomita' },
+  preparing: { label: 'Preparando', icon: 'llama' },
+  ready:     { label: 'Listo',      icon: 'campana' },
+  delivered: { label: 'Entregado',  icon: 'palomita' },
 }
 
 // Para 'delivery', el último paso se llama 'En camino' en vez de 'Listo'
-const DELIVERY_OVERRIDES: Partial<Record<string, { label: string; icon: string }>> = {
-  ready:     { label: 'En camino', icon: '🛵' },
-  delivered: { label: 'Entregado', icon: '✓'  },
+const DELIVERY_OVERRIDES: Partial<Record<string, { label: string; icon: Icono }>> = {
+  ready:     { label: 'En camino', icon: 'ruta' },
+  delivered: { label: 'Entregado', icon: 'palomita' },
+}
+
+/** Íconos de línea fina (en vez de emojis): van con el color de la etapa. */
+function IconoPaso({ nombre }: { nombre: Icono }) {
+  const trazo = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden {...trazo}>
+      {nombre === 'recibo' && <><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></>}
+      {nombre === 'palomita' && <path d="m5 12.5 4.5 4.5L19 7.5" />}
+      {nombre === 'llama' && <path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2.3C11 8.5 11 5.5 12 3z" />}
+      {nombre === 'campana' && <><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></>}
+      {nombre === 'ruta' && <><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7" /></>}
+    </svg>
+  )
 }
 
 interface StatusTrackerProps {
@@ -64,7 +79,7 @@ export function StatusTracker({ currentStatus, isDelivery = false, deliveryMetho
                       !done && !active ? 'bg-elevated border-border text-muted' : '',
                     ].join(' ')}
                   >
-                    {done ? '✓' : meta.icon}
+                    {done ? <IconoPaso nombre="palomita" /> : <IconoPaso nombre={meta.icon} />}
                   </div>
                 </div>
                 <span className={`text-center leading-tight ${
