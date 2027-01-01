@@ -11,12 +11,12 @@ export type GiroMenu = (typeof GIROS_MENU)[number]
 const PALABRAS: Record<GiroMenu, RegExp> = {
   cortes: /\b(cortes?|carnicer[ií]a|asador|steak|ribeye|arrachera|t-?bone|picanha|parrilla|costill(?:a|ar)|filete|angus|wagyu)\b/gi,
   tacos: /\b(tacos?|taquer[ií]a|carnitas|birria|pastor|barbacoa|quesadillas?|tortas? ahogadas?|gorditas?|tlayudas?|cochinita)\b/gi,
-  pizza: /\b(pizzas?|pizzer[ií]a|calzone|focaccia|pasta|italian[oa])\b/gi,
+  pizza: /\b(pizzas?|pizzer[ií]a|pepperoni|calzone|focaccia|pasta|italian[oa])\b/gi,
   hamburguesas: /\b(hamburguesas?|burgers?|hot ?dogs?|sandwich(?:es)?|papas)\b/gi,
-  sushi: /\b(sushi|rolls?|sashimi|nigiri|japon[eé]s[a]?|poke|teriyaki|culichi)\b/gi,
+  sushi: /\b(sushi|rolls?|rollos?|sashimi|nigiri|japon[eé]s[a]?|poke|teriyaki|culichi)\b/gi,
   alitas: /\b(alitas?|wings?|boneless|banderillas?)\b/gi,
-  cafe: /\b(caf[eé]s?|cafeter[ií]a|espresso|capuchino|latte|panader[ií]a|croissants?|t[eé]s?)\b/gi,
-  postres: /\b(postres?|reposter[ií]a|pasteler[ií]a|pasteles?|cheesecake|brownies?|galletas?|donas?|dulcer[ií]a|crepas?)\b/gi,
+  cafe: /\b(caf[eé]s?|cafeter[ií]a|espresso|capuchino|latte|panader[ií]a|croissants?|t[eé] (?:helado|chai|verde|negro)|matcha|chai)\b/gi,
+  postres: /\b(postres?|reposter[ií]a|pasteler[ií]a|pasteles?|cheesecake|brownies?|galletas?|donas?|dulcer[ií]a|crepas?|alfajores?|chocolater[ií]a|bombones)\b/gi,
   mariscos: /\b(mariscos?|marisquer[ií]a|ceviches?|aguachiles?|camarones?|pescado|pulpo|ostiones?|callos?|langosta|tostadas de mariscos)\b/gi,
   ramen: /\b(ramen|dumplings?|gyozas?|udon|pho|fideos|bao|asi[aá]tic[oa]|tailand[eé]s[a]?|coreano|wok)\b/gi,
   pollo: /\b(pollos?|rosticer[ií]a|rostizados?|pollo asado|pollo frito|pechuga|costillas? bbq)\b/gi,
@@ -29,14 +29,26 @@ const PALABRAS: Record<GiroMenu, RegExp> = {
 const sinAcentos = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const cuenta = (texto: string, g: GiroMenu) => (sinAcentos(texto).match(PALABRAS[g]) ?? []).length
 
-/** Giro del menú a partir de su texto. El nombre y lo que dice vender pesan el triple que las categorías y los platillos. null si nada coincide. */
+/** Dónde aparece por primera vez una palabra de ese giro en el texto (Infinity si no aparece). */
+const posicion = (texto: string, g: GiroMenu) => { const t = sinAcentos(texto); PALABRAS[g].lastIndex = 0; const m = PALABRAS[g].exec(t); PALABRAS[g].lastIndex = 0; return m ? m.index : Infinity }
+
+/** Giros que casi cualquier carta trae como complemento (postres, café, bebidas): solo cuentan si el negocio lo dice en su nombre o en lo que vende, no por tener una categoría así. */
+const DE_ACOMPANAMIENTO: readonly GiroMenu[] = ['postres', 'cafe', 'cantina', 'helados']
+
+/** Giro del menú a partir de su texto: el nombre y lo que dice vender pesan más (y su primera frase, el doble); categorías y platillos suman como máximo 4. null si nada coincide. */
 export function giroDeMenu(p: { nombre?: string; vende?: string; categorias?: string[]; platillos?: string[] }): GiroMenu | null {
   const fuerte = `${p.nombre ?? ''} ${p.vende ?? ''}`
+  // Lo primero que un negocio dice que vende es lo principal: la primera frase de su "vende" suma otro tanto.
+  const primera = `${p.nombre ?? ''} ${(p.vende ?? '').split(/[,:;.(]/)[0]}`
   const suave = `${(p.categorias ?? []).join(' ')} ${(p.platillos ?? []).join(' ')}`
-  let mejor: GiroMenu | null = null, max = 0
+  let mejor: GiroMenu | null = null, max = 0, mejorPos = Infinity
   for (const g of GIROS_MENU) {
-    const puntos = cuenta(fuerte, g) * 3 + cuenta(suave, g)
-    if (puntos > max) { max = puntos; mejor = g }
+    // Lo que dice el negocio pesa el triple; las categorías y platillos suman hasta 4 (una lista larga de bebidas no debe tapar lo que vende).
+    const ayuda = DE_ACOMPANAMIENTO.includes(g) && !cuenta(fuerte, g) ? 0 : Math.min(4, cuenta(suave, g))
+    const puntos = cuenta(fuerte, g) * 3 + cuenta(primera, g) * 3 + ayuda
+    // Con los mismos puntos gana el que el negocio menciona primero.
+    const pos = puntos ? posicion(fuerte, g) : Infinity
+    if (puntos > max || (puntos === max && puntos > 0 && pos < mejorPos)) { max = puntos; mejor = g; mejorPos = pos }
   }
   return mejor
 }

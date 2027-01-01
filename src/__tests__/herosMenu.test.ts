@@ -19,6 +19,17 @@ describe('giro del menú para su portada de muestra', () => {
     ['Nevería Polar', 'Helados, paletas y nieves', 'helados'],
   ])('%s → %s', (nombre, vende, giro) => expect(giroDeMenu({ nombre, vende })).toBe(giro))
 
+  it('un sushi que también vende alitas sigue siendo sushi; una parrilla coreana con muchas bebidas sigue siendo de cortes', () => {
+    expect(giroDeMenu({ nombre: 'Monchoso Roll', vende: 'Sushi culichi a domicilio: rollos empanizados y gratinados, alitas y boneless' })).toBe('sushi')
+    expect(giroDeMenu({ nombre: 'K Grill', vende: 'Parrilla coreana con buffet de cortes de res y cerdo', categorias: ['Cervezas', 'Cocteles'], platillos: ['Cerveza clara', 'Cerveza oscura', 'Michelada', 'Mezcal', 'Tequila', 'Soju'] })).toBe('cortes')
+  })
+  it('con los mismos puntos gana lo que el negocio menciona primero (un bar de alitas con tacos de arrachera no es de cortes)', () => {
+    expect(giroDeMenu({ nombre: 'Ala Negra Bar', vende: 'Alitas y boneless con seis salsas, hamburguesas, tacos (arrachera, ribeye y más)' })).toBe('alitas')
+  })
+  it('la palabra "te" (pronombre) no es té, y una categoría "Postres" no vuelve de postres a un restaurante', () => {
+    expect(giroDeMenu({ nombre: 'Casa Lupe', vende: 'Te esperamos con comida casera', categorias: ['Postres'], platillos: ['Flan', 'Pastel', 'Brownie', 'Galletas'] })).toBeNull()
+    expect(giroDeMenu({ nombre: 'Alasú Alfajores Argentinos', vende: 'Alfajores artesanales de chocolate y almendra' })).toBe('postres')
+  })
   it('el nombre y lo que vende pesan más que un platillo suelto de la carta', () => {
     expect(giroDeMenu({ nombre: 'La Parrilla del Sur', vende: 'Cortes y asado', platillos: ['Hamburguesa', 'Papas fritas'] })).toBe('cortes')
   })
