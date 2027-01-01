@@ -21,7 +21,7 @@ export function ProductCard({ product, onSelect, paused = false }: ProductCardPr
   const emoji = menuData.categories.find(c => c.id === product.categoryId)?.emoji
   return (
     <div
-      className={`group revela flex gap-4 sm:gap-5 ${paused ? 'opacity-60' : 'cursor-pointer'}`}
+      className={`group revela -mx-3 flex gap-4 rounded-[var(--radius-lg)] px-3 py-2.5 transition-colors duration-300 sm:gap-5 ${paused ? 'opacity-60' : 'cursor-pointer hover:bg-[color-mix(in_srgb,var(--brand)_7%,transparent)]'}`}
       aria-disabled={paused || undefined}
       onClick={paused ? undefined : () => onSelect(product)}
     >
@@ -32,7 +32,7 @@ export function ProductCard({ product, onSelect, paused = false }: ProductCardPr
             src={product.image}
             alt={product.name}
             className={[
-              'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]',
+              'foto-suave h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]',
               product.imagePosition === 'top' ? 'object-top' : product.imagePosition === 'bottom' ? 'object-bottom' : 'object-center',
             ].join(' ')}
           />
@@ -45,7 +45,7 @@ export function ProductCard({ product, onSelect, paused = false }: ProductCardPr
         <div className="flex items-baseline gap-3">
           <h3 className="font-display text-xl font-semibold leading-tight text-foreground sm:text-[1.4rem]">{product.name}</h3>
           <span aria-hidden className="mb-1 hidden min-w-6 flex-1 border-b border-dotted border-border-strong sm:block" />
-          <p className="ml-auto shrink-0 font-display text-xl font-semibold leading-none text-brand-ink tabular sm:ml-0">${product.price}</p>
+          <p className="precio ml-auto shrink-0 font-display text-xl font-semibold leading-none text-brand-ink tabular sm:ml-0">${product.price}</p>
         </div>
         {product.description && <p className="line-clamp-2 text-sm leading-relaxed text-secondary">{product.description}</p>}
         <div className="flex items-center gap-3 pt-0.5">

@@ -13,6 +13,9 @@ export function DemoBanner({ giros = true, cta = false }: { giros?: boolean; cta
   if (!IS_DEMO) return null
   const actual = DEMO_SKIN || 'vaquero'
   return (
+    <>
+    {/* Transición suave entre páginas del demo (los navegadores que no la soportan simplemente cambian de página) */}
+    <style>{'@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}'}</style>
     <div role="note" data-demo-banner className="bg-brand/15 border-b border-brand/30 text-foreground text-[11px] leading-none px-3 py-1.5 flex items-center justify-between gap-x-3 gap-y-1 min-h-11">
       <div className="flex items-center gap-x-3 min-w-0">
         <strong className="shrink-0 rounded bg-foreground px-1.5 py-1 text-[10px] uppercase leading-none tracking-[0.16em] text-background">Demo</strong>
@@ -32,5 +35,6 @@ export function DemoBanner({ giros = true, cta = false }: { giros?: boolean; cta
       {/* Solo en el demo publicado de un prospecto: el paso siguiente a un clic */}
       {cta && <DemoCta />}
     </div>
+    </>
   )
 }

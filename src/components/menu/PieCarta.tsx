@@ -33,6 +33,7 @@ export function PieCarta() {
           <Ornamento className="my-6" />
           {direccion && <p className="text-base leading-relaxed text-secondary sm:text-lg">{direccion}</p>}
           {horario && <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{horario}</p>}
+          {direccion && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${negocio.name} ${direccion}`)}`} target="_blank" rel="noopener" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-border-strong px-6 text-xs font-bold uppercase tracking-[0.2em] text-foreground transition-colors hover:border-[var(--brand)] hover:bg-[var(--brand)] hover:text-[var(--text-inverse,#14100D)]">Cómo llegar <span aria-hidden>→</span></a>}
         </div>
       )}
     </footer>

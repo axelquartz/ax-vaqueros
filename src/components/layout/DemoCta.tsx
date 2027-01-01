@@ -23,7 +23,7 @@ export function DemoCta() {
       target="_blank"
       rel="noopener"
       aria-label="Quiero esto en mi negocio"
-      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3 py-1 text-[11px] font-bold text-inverse shadow-sm transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+      className="cta-brillo inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-3.5 py-1.5 text-[11px] font-bold text-inverse shadow-sm transition-[opacity,transform] hover:-translate-y-px hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
     >
       <span aria-hidden className="sm:hidden">Quiero esto →</span>
       <span aria-hidden className="hidden sm:inline">Quiero esto en mi negocio →</span>

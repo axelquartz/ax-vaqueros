@@ -103,18 +103,20 @@ export function PortadaDemo() {
   const oscura = conFoto || estilo === 'oscuro' || estilo === 'cafe'
   const izquierda = estilo === 'oscuro' && !conFoto
 
+  // Entrada escalonada de la portada (no en la tienda real: ahí quien llega viene a pedir).
+  const ent = (n: number) => (compacta ? {} : { className: 'ent', style: { ['--i' as string]: n } })
   const contenido = (
     <div className={`relative mx-auto flex w-full ${compacta ? '' : 'min-h-[68svh] justify-center sm:min-h-[74svh]'} max-w-[min(90vw,1200px)] flex-col ${compacta ? 'gap-2 py-6 sm:py-8' : (conFoto ? 'gap-5 pb-28 pt-12 sm:gap-6 sm:pb-44 sm:pt-20' : 'gap-5 py-12 sm:gap-6 sm:py-20')} ${izquierda ? 'items-start text-left' : 'items-center text-center'}`}>
-      <p className={`${compacta ? 'hidden' : 'flex'} items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
+      <p {...ent(0)} className={`${compacta ? 'hidden' : 'flex ent'} items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] ${oscura ? 'text-white/75' : 'text-secondary'}`}>
         <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />
         Nuestra carta
         {!izquierda && <span aria-hidden className="h-px w-8" style={{ background: 'var(--brand)' }} />}
       </p>
-      <h1 className={`${compacta ? 'font-display text-3xl font-extrabold uppercase leading-none tracking-wide sm:text-4xl' : TITULO[estilo]} ${oscura ? 'text-white' : 'text-foreground'} text-balance`}>{nombre}</h1>
-      <Lema texto={ficha.vende} className={`max-w-xl ${oscura ? 'text-white/85' : 'text-secondary'}`} />
-      {!compacta && !izquierda && <Ornamento />}
-      <div className={`flex flex-wrap items-center gap-3 pt-1 ${izquierda ? '' : 'justify-center'}`}>
-        {!compacta && <a href="#menu" className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-7 text-xs font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90" style={{ background: 'var(--brand)', color: 'var(--text-inverse, #14100D)' }}>Ver el menú</a>}
+      <h1 {...ent(1)} className={`${compacta ? ''  : 'ent'} ${compacta ? 'font-display text-3xl font-extrabold uppercase leading-none tracking-wide sm:text-4xl' : TITULO[estilo]} ${oscura ? 'text-white' : 'text-foreground'} text-balance`}>{nombre}</h1>
+      <div {...ent(2)} className={compacta ? '' : 'ent'}><Lema texto={ficha.vende} className={`max-w-xl ${oscura ? 'text-white/85' : 'text-secondary'}`} /></div>
+      {!compacta && !izquierda && <div className="trazo" style={{ ['--i' as string]: 3 }}><Ornamento /></div>}
+      <div {...ent(4)} className={`${compacta ? '' : 'ent'} flex flex-wrap items-center gap-3 pt-1 ${izquierda ? '' : 'justify-center'}`}>
+        {!compacta && <a href="#menu" className="cta-brillo inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-7 text-xs font-bold uppercase tracking-[0.2em] transition-[opacity,transform] duration-300 hover:-translate-y-0.5 hover:opacity-90" style={{ background: 'var(--brand)', color: 'var(--text-inverse, #14100D)' }}>Ver el menú</a>}
         <Chip h={h} claro={oscura} />
       </div>
     </div>
@@ -126,12 +128,13 @@ export function PortadaDemo() {
   if (oscura) {
     return (
       <section aria-label={nombre} className="relative isolate overflow-hidden border-b" style={{ background: fondoOscuro, borderColor: 'var(--brand)' }}>
-        {conFoto && <img src={foto} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />}
+        {conFoto && <img src={foto} alt="" className="kb absolute inset-0 -z-10 h-full w-full object-cover opacity-70" />}
         {conFoto && <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/45 to-black/75" />}
         {conFoto && !propia && <span className="absolute bottom-2 left-3 z-10 rounded bg-black/55 px-1.5 py-0.5 text-[10px] leading-none text-white/80 backdrop-blur-sm">Foto de muestra</span>}
         {!compacta && <span aria-hidden className="pointer-events-none absolute inset-3.5 -z-10 border sm:inset-6" style={{ borderColor: 'color-mix(in srgb, var(--brand) 35%, transparent)' }} />}
-        {!compacta && <a href="#menu" aria-label="Ir a la carta" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:flex">Descubre<span aria-hidden className="h-8 w-px bg-white/40" /></a>}
+        {!compacta && <a href="#menu" aria-label="Ir a la carta" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:flex">Descubre<span aria-hidden className="flota h-8 w-px bg-white/40" /></a>}
         {estilo === 'cafe' && !conFoto && <div aria-hidden className="absolute inset-0 -z-10 opacity-30" style={{ background: 'radial-gradient(90% 140% at 50% 0%, color-mix(in srgb, var(--brand) 55%, transparent), transparent 70%)' }} />}
+        {!compacta && <span aria-hidden className="grano pointer-events-none absolute inset-0 -z-10" />}
         {contenido}
       </section>
     )

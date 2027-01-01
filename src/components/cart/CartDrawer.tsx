@@ -82,7 +82,7 @@ export function CartDrawer({ ordersPaused = false }: { ordersPaused?: boolean })
       {/* Barra persistente — siempre visible y clickeable. El padding inferior
           deja libre la zona del gesto de inicio (iPhone) y la insignia del hosting. */}
       <div
-        className="bg-surface border-t border-border px-4 pt-3 flex items-center gap-3"
+        className="border-t border-border bg-surface/90 px-4 pt-3 backdrop-blur-xl flex items-center gap-3 shadow-[0_-18px_40px_-24px_rgba(0,0,0,0.6),0_-1px_0_color-mix(in_srgb,var(--brand)_45%,transparent)]"
         style={{ paddingBottom: 'calc(0.75rem + max(var(--host-badge-inset, 0px), env(safe-area-inset-bottom, 0px)))' }}
       >
         {/* Resumen — toca para expandir/colapsar */}
@@ -92,7 +92,7 @@ export function CartDrawer({ ordersPaused = false }: { ordersPaused?: boolean })
           className="flex items-center gap-2 flex-1 min-w-0"
         >
           <span className="flex flex-col items-start leading-none text-left">
-            <span className="font-display text-xl font-bold text-foreground tabular">${total}</span>
+            <span key={itemCount} className="latido precio font-display text-xl font-bold text-foreground tabular">${total}</span>
             <span className="text-muted text-xs mt-1">
               {itemCount} {itemCount === 1 ? 'artículo' : 'artículos'}
             </span>

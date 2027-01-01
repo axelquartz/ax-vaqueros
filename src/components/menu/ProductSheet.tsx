@@ -136,57 +136,65 @@ export function ProductSheet({ product: incoming, onClose }: ProductSheetProps) 
         onClick={onClose}
       />
 
-      {/* Sheet */}
+      {/* Sheet: en celular sube desde abajo; en escritorio es una tarjeta centrada */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-[70] bg-surface rounded-t-2xl max-h-[85vh] flex flex-col shadow-[0_-8px_32px_rgba(0,0,0,0.5)] will-change-transform ${closing ? 'animate-sheet-out pointer-events-none' : 'animate-sheet-in'}`}
+        className={`fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-surface shadow-[0_-12px_48px_rgba(0,0,0,0.55)] will-change-transform md:bottom-8 md:max-w-xl md:rounded-[1.75rem] ${closing ? 'animate-sheet-out pointer-events-none' : 'animate-sheet-in'}`}
         onAnimationEnd={e => {
           if (closing && e.target === e.currentTarget) setProduct(null)
         }}
       >
 
-        {/* Handle + close */}
-        <div className="relative flex justify-center items-center pt-3 pb-2 px-4 shrink-0">
-          <div className="w-10 h-1 rounded-full bg-border-strong" />
-          <button
-            onClick={onClose}
-            className="absolute right-4 w-7 h-7 rounded-full bg-elevated flex items-center justify-center text-muted hover:text-foreground transition-colors text-sm"
-          >
-            ✕
-          </button>
-        </div>
+        {/* Foto de cabecera (si hay) con el botón de cerrar encima; sin foto, el asa de siempre */}
+        {product.image ? (
+          <div className="relative shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={product.image}
+              alt={product.name}
+              className={['foto-suave h-52 w-full object-cover md:h-64', product.imagePosition === 'top' ? 'object-top' : product.imagePosition === 'bottom' ? 'object-bottom' : 'object-center'].join(' ')}
+            />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-black/35" />
+            <SampleTag src={product.image} label="Foto de muestra" className="left-3 bottom-3" />
+            <button
+              onClick={onClose}
+              aria-label="Cerrar"
+              className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/45 text-sm text-white backdrop-blur-md transition-colors hover:bg-black/65"
+            >
+              ✕
+            </button>
+          </div>
+        ) : (
+          <div className="relative flex shrink-0 items-center justify-center px-4 pb-2 pt-3">
+            <div className="h-1 w-10 rounded-full bg-border-strong" />
+            <button
+              onClick={onClose}
+              aria-label="Cerrar"
+              className="absolute right-4 flex h-8 w-8 items-center justify-center rounded-full bg-elevated text-sm text-muted transition-colors hover:text-foreground"
+            >
+              ✕
+            </button>
+          </div>
+        )}
 
         {/* Scrollable content */}
         <div className="overflow-y-auto overscroll-contain px-4 pb-4 space-y-4 min-h-0">
 
           {/* Producto */}
-          <div className="flex gap-3 items-start pt-1">
-            {product.image && (
-              <div className="relative shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className={[
-                    'w-24 h-24 rounded-xl object-cover',
-                    product.imagePosition === 'top' ? 'object-top' : 'object-center',
-                  ].join(' ')}
-                />
-                <SampleTag src={product.image} label="Muestra" className="left-1 bottom-1" />
-              </div>
-            )}
-            <div className="flex-1">
-              <h2 className="font-display text-[1.625rem] font-bold leading-none text-foreground">{product.name}</h2>
-              {product.description && (
-                <p className="text-secondary text-sm leading-relaxed mt-2">{product.description}</p>
-              )}
-              <p className="font-display text-xl font-bold leading-none text-brand-ink tabular mt-2.5">${product.price}</p>
+          <div className="pt-1">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="font-display text-3xl font-semibold leading-none text-foreground">{product.name}</h2>
+              <p className="precio shrink-0 font-display text-2xl font-semibold leading-none text-brand-ink tabular">${product.price}</p>
             </div>
+            <span aria-hidden className="mt-3 block h-px w-12" style={{ background: 'var(--brand)' }} />
+            {product.description && (
+              <p className="mt-3 text-sm leading-relaxed text-secondary">{product.description}</p>
+            )}
           </div>
 
           {/* Variantes */}
           {variantGroups.map(group => (
             <div key={group.id}>
-              <p className="text-xs text-secondary font-medium mb-2.5">
+              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-secondary">
                 {group.label}
                 {group.required && <span className="text-error ml-1">*</span>}
                 {group.multi && <span className="text-muted ml-1 font-normal">(varios)</span>}
