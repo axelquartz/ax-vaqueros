@@ -20,18 +20,25 @@ export function fotoSirveDePortada(ancho: number, alto: number, estilo: EstiloId
   return ancho >= 1400 && ancho / alto >= 1.5
 }
 
-/** Devuelve la URL solo cuando la imagen ya cargó y cumple; mientras tanto (o si no cumple) no hay foto. */
-function useFotoDePortada(url: string | undefined, estilo: EstiloId | undefined): string | undefined {
+/** De las fotos del negocio, la primera que ya cargó y sirve de portada (horizontal y grande); mientras tanto, o si ninguna cumple, no hay foto. Prueba hasta 6. */
+function useFotoDePortada(urls: string[], estilo: EstiloId | undefined): string | undefined {
   const [ok, setOk] = useState<string | undefined>()
+  const clave = urls.slice(0, 6).join('|')
   useEffect(() => {
     setOk(undefined)
-    if (!url || !estilo) return
+    const lista = clave ? clave.split('|') : []
+    if (!lista.length || !estilo) return
     let vivo = true
-    const img = new Image()
-    img.onload = () => { if (vivo && fotoSirveDePortada(img.naturalWidth, img.naturalHeight, estilo)) setOk(url) }
-    img.src = url
+    const probar = (i: number) => {
+      if (!vivo || i >= lista.length) return
+      const img = new Image()
+      img.onload = () => { if (!vivo) return; if (fotoSirveDePortada(img.naturalWidth, img.naturalHeight, estilo)) setOk(lista[i]); else probar(i + 1) }
+      img.onerror = () => probar(i + 1)
+      img.src = lista[i]
+    }
+    probar(0)
     return () => { vivo = false }
-  }, [url, estilo])
+  }, [clave, estilo])
   return ok
 }
 
@@ -89,7 +96,7 @@ export function PortadaDemo() {
   const demo = useDemo()
   const negocio = useNegocio()
   const estilo: EstiloId = demo?.estilo ?? 'oscuro'
-  const propia = useFotoDePortada(demo?.fotos[0]?.url, demo?.estilo)
+  const propia = useFotoDePortada((demo?.fotos ?? []).map(f => f.url), demo?.estilo)
   // Sin foto propia: la portada de muestra del giro (tacos, cortes, café…), deducido de lo que dice y vende el negocio.
   const giro = demo ? giroDeMenu({ nombre: demo.nombre, vende: demo.ficha.vende, categorias: demo.menu?.categories.map(c => c.label), platillos: demo.menu?.products.map(x => x.name) }) : null
   const generica = useImagenOpcional(demo ? portadasDeMenu(giro) : undefined)
