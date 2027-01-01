@@ -56,3 +56,15 @@ describe('bienvenida de los demos publicados', () => {
     expect((container.firstElementChild as HTMLElement).style.background).toContain('rgb(13, 13, 15)')
   })
 })
+
+describe('vencimiento de los demos publicados antes de que el paquete lo llevara', () => {
+  it('toma la fecha de la base si el paquete no trae la suya; si ya la trae, no la cambia', async () => {
+    const { conVencimiento } = await import('@/lib/demoPaquete')
+    const menu = (vence?: string) => ({ tipo: 'menu', paquete: { v: 2, nombre: 'X', ...(vence ? { vence } : {}) } }) as never
+    expect((conVencimiento(menu(), '2027-01-14T18:00:00.000Z') as { paquete: { vence?: string } }).paquete.vence).toBe('2027-01-14T18:00:00.000Z')
+    expect((conVencimiento(menu('2027-02-01T00:00:00.000Z'), '2027-01-14T18:00:00.000Z') as { paquete: { vence?: string } }).paquete.vence).toBe('2027-02-01T00:00:00.000Z')
+    expect(conVencimiento(null, '2027-01-14T18:00:00.000Z')).toBeNull()
+    expect((conVencimiento(menu(), 'no es fecha') as { paquete: { vence?: string } }).paquete.vence).toBeUndefined()
+    expect((conVencimiento(menu(), undefined) as { paquete: { vence?: string } }).paquete.vence).toBeUndefined()
+  })
+})

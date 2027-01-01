@@ -363,6 +363,12 @@ export function sanearCualquiera(raw: unknown): PaqueteCualquiera | null {
   return m ? { tipo: 'menu', paquete: m } : null
 }
 
+/** Los demos publicados antes de que el paquete llevara su fecha de vencimiento la tienen en la base (`expira`): se usa esa, para que también tengan bienvenida, cierre y aviso de vigencia. */
+export function conVencimiento(dato: PaqueteCualquiera | null, expira: string | undefined): PaqueteCualquiera | null {
+  if (!dato || dato.paquete.vence || !expira || Number.isNaN(Date.parse(expira)) || expira.length > 40) return dato
+  return { ...dato, paquete: { ...dato.paquete, vence: expira } } as PaqueteCualquiera
+}
+
 export type LecturaDemo =
   | { estado: 'ok'; paquete: PaqueteDemo; abiertoVeces: number }
   | { estado: 'no_existe' }
@@ -449,12 +455,12 @@ export async function leerPaqueteLocal(clave: string, c = conexion(), ahora?: Da
 
 async function leerBase(clave: string, c: NonNullable<ReturnType<typeof conexion>>, ahora?: Date): Promise<LecturaCualquiera> {
   try {
-    const q = `clave=eq.${clave}&activo=eq.true&expira=gt.${encodeURIComponent((ahora ?? new Date()).toISOString())}&select=paquete,abierto_veces&limit=1`
+    const q = `clave=eq.${clave}&activo=eq.true&expira=gt.${encodeURIComponent((ahora ?? new Date()).toISOString())}&select=paquete,abierto_veces,expira&limit=1`
     const res = await fetch(`${c.url}/rest/v1/demos_publicados?${q}`, { headers: cabeceras(c.llave), cache: 'no-store' })
     if (!res.ok) return { estado: 'error' }
-    const filas = (await res.json()) as { paquete: unknown; abierto_veces?: number }[]
+    const filas = (await res.json()) as { paquete: unknown; abierto_veces?: number; expira?: string }[]
     if (!Array.isArray(filas) || !filas.length) return { estado: 'no_existe' }
-    const dato = sanearCualquiera(filas[0].paquete)
+    const dato = conVencimiento(sanearCualquiera(filas[0].paquete), filas[0].expira)
     return dato ? { estado: 'ok', dato, abiertoVeces: Number(filas[0].abierto_veces ?? 0) } : { estado: 'no_existe' }
   } catch {
     return { estado: 'error' }
