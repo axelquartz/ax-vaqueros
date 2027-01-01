@@ -31,14 +31,13 @@ describe('giro del menú para su portada de muestra', () => {
     expect(portadaDeMenu(g)).toBe('/images/heros/menus/ambiente-general.webp')
     expect(ambienteDeMenu(g)).toBe('/images/heros/menus/ambiente-general.webp')
   })
-  it('cada giro con foto apunta a su portada y a un ambiente que existen; los demás caen al interior general', async () => {
+  it('cada giro apunta a su portada y a un ambiente que existen; sin foto de giro, el interior general', async () => {
     const { existsSync } = await import('node:fs'); const { join } = await import('node:path')
     for (const g of GIROS_CON_FOTO) {
       for (const ruta of [portadaDeMenu(g), ambienteDeMenu(g)]) expect(existsSync(join(process.cwd(), 'public', ruta)), ruta).toBe(true)
     }
-    for (const g of ['mariscos', 'ramen', 'pollo', 'desayunos', 'cantina', 'helados'] as const) {
-      expect(portadasDeMenu(g)).toEqual(['/images/heros/menus/ambiente-general.webp'])
-      expect(existsSync(join(process.cwd(), 'public', ambienteDeMenu(g))), ambienteDeMenu(g)).toBe(true)
-    }
+  })
+  it('sin giro reconocido, la portada cae al interior general', () => {
+    expect(portadasDeMenu(null)).toEqual(['/images/heros/menus/ambiente-general.webp'])
   })
 })

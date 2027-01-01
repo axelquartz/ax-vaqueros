@@ -4,8 +4,8 @@
  * Solo para demos de prospecto: la tienda real nunca muestra fotos de muestra.
  */
 export const GIROS_MENU = ['cortes', 'tacos', 'pizza', 'hamburguesas', 'sushi', 'alitas', 'cafe', 'postres', 'mariscos', 'ramen', 'pollo', 'desayunos', 'cantina', 'helados'] as const
-/** Los giros con foto de portada ya generada; los demás usan el interior general hasta que exista su foto (ver prompts-fotos-menu.md). */
-export const GIROS_CON_FOTO: readonly GiroMenu[] = ['cortes', 'tacos', 'pizza', 'hamburguesas', 'sushi', 'alitas', 'cafe', 'postres']
+/** Los giros con foto de portada ya generada; si algún giro nuevo aún no la tiene, usa el interior general hasta que exista su foto (ver prompts-fotos-menu.md). */
+export const GIROS_CON_FOTO: readonly GiroMenu[] = ['cortes', 'tacos', 'pizza', 'hamburguesas', 'sushi', 'alitas', 'cafe', 'postres', 'mariscos', 'ramen', 'pollo', 'desayunos', 'cantina', 'helados']
 export type GiroMenu = (typeof GIROS_MENU)[number]
 
 const PALABRAS: Record<GiroMenu, RegExp> = {

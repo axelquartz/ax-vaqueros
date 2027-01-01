@@ -35,10 +35,9 @@ Avoid: people's faces, text, logos, signage, menus with legible words, glossy CG
 - **El centro y la mitad de arriba deben quedar oscuros y limpios**: ahí va el nombre del negocio.
 - Tras generarlas, comprímelas a WebP (~1920 px) y guárdalas con esos nombres.
 
-## 5. Giros nuevos (pendientes de generar)
+## 5. Giros nuevos (generados el 1 de enero de 2027)
 
-Mientras no existan sus archivos, el demo usa el interior general como portada (no se rompe nada). Formato y nombres: `public/images/heros/menus/portada-<giro>.webp`, 16:9, 1920 px, WebP.
-Tras generarlas, agrega el giro a `GIROS_CON_FOTO` en `src/lib/herosMenu.ts`.
+Ya existen los seis archivos y están en GIROS_CON_FOTO; si falta alguno, el demo usa el interior general. Formato y nombres: `public/images/heros/menus/portada-<giro>.webp`, 16:9, 1920 px, WebP.
 
 Pega el bloque de estilo (sección 1) al inicio de cada prompt y el negativo (sección 2) al final.
 
