@@ -36,6 +36,14 @@ export function ProductSheet({ product: incoming, onClose }: ProductSheetProps) 
     return () => clearTimeout(t)
   }, [closing])
 
+  // Escape cierra la hoja
+  useEffect(() => {
+    if (!incoming) return
+    const alTeclear = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', alTeclear)
+    return () => window.removeEventListener('keydown', alTeclear)
+  }, [incoming, onClose])
+
   const [quantity, setQuantity] = useState(1)
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({})
 
@@ -138,6 +146,9 @@ export function ProductSheet({ product: incoming, onClose }: ProductSheetProps) 
 
       {/* Sheet: en celular sube desde abajo; en escritorio es una tarjeta centrada */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={product.name}
         className={`fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-surface shadow-[0_-12px_48px_rgba(0,0,0,0.55)] will-change-transform md:bottom-8 md:max-w-xl md:rounded-[1.75rem] ${closing ? 'animate-sheet-out pointer-events-none' : 'animate-sheet-in'}`}
         onAnimationEnd={e => {
           if (closing && e.target === e.currentTarget) setProduct(null)

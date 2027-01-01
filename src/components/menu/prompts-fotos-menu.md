@@ -34,3 +34,28 @@ Avoid: people's faces, text, logos, signage, menus with legible words, glossy CG
 - **Luz de una sola fuente.** Si sale pareja y sin sombras, descártala.
 - **El centro y la mitad de arriba deben quedar oscuros y limpios**: ahí va el nombre del negocio.
 - Tras generarlas, comprímelas a WebP (~1920 px) y guárdalas con esos nombres.
+
+## 5. Giros nuevos (pendientes de generar)
+
+Mientras no existan sus archivos, el demo usa el interior general como portada (no se rompe nada). Formato y nombres: `public/images/heros/menus/portada-<giro>.webp`, 16:9, 1920 px, WebP.
+Tras generarlas, agrega el giro a `GIROS_CON_FOTO` en `src/lib/herosMenu.ts`.
+
+Pega el bloque de estilo (sección 1) al inicio de cada prompt y el negativo (sección 2) al final.
+
+### portada-mariscos
+`[ESTILO] A whole grilled red snapper and a few large shrimp on a dark slate board in the lower third of the frame, a halved lime, flaky salt and a small bowl of dark salsa beside it, a dim coastal dining room with warm lamps softly blurred in the far background, the upper two thirds calm, dark and uncluttered. [NEGATIVO]`
+
+### portada-ramen
+`[ESTILO] A deep black ceramic bowl of tonkotsu ramen with a soft egg, thin slices of pork and scallions, steam rising gently, on a dark walnut counter in the lower third of the frame, wooden chopsticks resting on a stone rest, a quiet dark ramen bar with a single paper lantern blurred far behind, the upper two thirds calm, dark and uncluttered. [NEGATIVO]`
+
+### portada-pollo
+`[ESTILO] A whole golden spit-roasted chicken resting on an oiled walnut board in the lower third of the frame, charred lemon halves, sprigs of thyme and a small dish of salsa beside it, a dark rustic rotisserie kitchen with warm embers glowing softly out of focus far behind, the upper two thirds calm, dark and uncluttered. [NEGATIVO]`
+
+### portada-desayunos
+`[ESTILO] A ceramic plate of chilaquiles rojos with a fried egg, crumbled cheese and a little crema, next to a dark clay mug of coffee, on a worn dark wood table in the lower third of the frame, soft low morning window light from the left, a quiet café interior blurred far behind, the upper two thirds calm, dark and uncluttered. [NEGATIVO]`
+
+### portada-cantina
+`[ESTILO] Two cold dark beers in chilled glasses with a little condensation and a small dish of salted peanuts and lime on a dark walnut bar top in the lower third of the frame, brass taps and rows of bottles glowing faintly out of focus far behind, the upper two thirds calm, dark and uncluttered. [NEGATIVO]`
+
+### portada-helados
+`[ESTILO] Three scoops of artisanal gelato (pistachio, dark chocolate, vanilla) in a small ceramic cup with a brass spoon, resting on a dark stone counter in the lower third of the frame, a little melting on the rim, a dim elegant gelateria with warm pendant lights blurred far behind, the upper two thirds calm, dark and uncluttered. [NEGATIVO]`

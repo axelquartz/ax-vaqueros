@@ -4,8 +4,9 @@ import { connection } from 'next/server'
 import { cssDeMarca } from '@/lib/brand'
 import { cssDeEstilo } from '@/lib/estilos'
 import { DemoProvider } from '@/lib/demoCliente'
-import { COOKIE_DEMO, claveValida, leerPaquete } from '@/lib/demoPaquete'
+import { COOKIE_DEMO, claveValida, leerPaquete, logoDelPaquete } from '@/lib/demoPaquete'
 import { DemoBanner } from '@/components/layout/DemoBanner'
+import { Bienvenida } from '@/components/layout/Bienvenida'
 
 /**
  * Solo en el sitio de demos (se usa únicamente con IS_DEMO): si el visitante abrió /d/<clave>, aplica la marca de ese prospecto
@@ -26,6 +27,7 @@ export async function DemoShell({ children }: { children: ReactNode }) {
   return (
     <>
       <DemoBanner giros={false} cta />
+      {lectura.paquete.vence && <Bienvenida nombre={lectura.paquete.nombre} logo={(() => { const l = logoDelPaquete(lectura.paquete); return l && l.length < 120_000 ? l : undefined })()} />}
       {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
       <DemoProvider paquete={lectura.paquete}>{children}</DemoProvider>
     </>

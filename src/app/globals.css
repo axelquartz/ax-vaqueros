@@ -207,6 +207,14 @@ body {
 /* Encabezado: al desplazarse gana sombra y más fondo (lo activa ScrollEstado) */
 .enc-sticky { transition: background-color 0.4s ease, box-shadow 0.4s ease; }
 :root[data-scrolled='1'] .enc-sticky { background-color: color-mix(in srgb, var(--bg-base) 96%, transparent); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.55); }
+/* Bienvenida: entra, se sostiene y se desvanece sola (termina en visibility:hidden, así nunca tapa la página) */
+@keyframes bv-fuera { to { opacity: 0; visibility: hidden; } }
+@keyframes bv-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bienvenida { animation: bv-fuera 0.75s ease 1.7s forwards; }
+.bv-1 { animation: ent 0.9s var(--ease-luxe) 0.1s both; }
+.bv-linea { transform-origin: center; animation: bv-linea 0.9s var(--ease-luxe) 0.45s both; }
+.bv-2 { animation: ent 0.9s var(--ease-luxe) 0.55s both; }
+@media (prefers-reduced-motion: reduce) { .bienvenida { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .ent, .fundido, .kb, .foto-suave, .trazo, .latido, .flota, .cta-brillo { animation: none !important; }
 }

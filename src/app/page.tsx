@@ -74,7 +74,7 @@ export default function MenuPage() {
       {/* Categorías: en los demos de prospecto, rótulos en versalitas con filete (sin emojis), centrados cuando caben */}
       <div className="sticky top-[var(--alto-encabezado,3.5rem)] z-20 bg-background/90 backdrop-blur-md border-b border-border-subtle">
         <div className="max-w-[90vw] mx-auto flex items-center gap-2 px-4">
-          <div className={['min-w-0 flex-1 flex overflow-x-auto no-scrollbar', estilo ? 'gap-6 py-1 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto' : 'gap-1 py-3'].join(' ')}>
+          <div className={['min-w-0 flex-1 flex overflow-x-auto no-scrollbar max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)]', estilo ? 'gap-6 py-1 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto' : 'gap-1 py-3'].join(' ')}>
             {menuData.categories.map(cat => (
               <button
                 key={cat.id}

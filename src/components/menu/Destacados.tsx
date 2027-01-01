@@ -22,7 +22,7 @@ export function Destacados({ onSelect, paused }: { onSelect: (p: Product) => voi
           <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-6 sm:overflow-visible sm:px-0">
             {dest.map(p => (
               <button key={p.id} type="button" onClick={() => abrir(p)} className="group revela relative w-[68vw] max-w-72 shrink-0 snap-center overflow-hidden rounded-[var(--radius-lg)] bg-elevated text-left ring-1 ring-transparent transition-[transform,box-shadow] duration-500 ease-[var(--ease-luxe)] hover:-translate-y-1.5 hover:shadow-[0_24px_40px_-24px_rgba(0,0,0,0.7)] hover:ring-[color-mix(in_srgb,var(--brand)_55%,transparent)] sm:w-64 lg:w-72">
-                {p.image ? <img src={p.image} alt={p.name} className="foto-suave aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]" /> : <span className="block aspect-[4/5] w-full" />}
+                {p.image ? <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="foto-suave aspect-[4/5] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]" /> : <span className="block aspect-[4/5] w-full" />}
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                   <span className="mb-2 block h-px w-8" style={{ background: 'var(--brand)' }} />
